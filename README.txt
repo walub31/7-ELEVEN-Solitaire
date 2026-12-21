@@ -22,7 +22,7 @@ GITHUB PAGES
 
 UPDATES
 - Die sichtbare Spielversion bleibt 1.0.0.
-- Der interne Service-Worker-Cache wurde auf build4 gesetzt, damit bereits installierte Browser die neue Gestaltung abrufen.
+- Der interne Service-Worker-Cache wurde auf build5 gesetzt, damit bereits installierte Browser die neue Gestaltung abrufen.
 - Für spätere Updates Versionsnummer in index.html und CACHE_NAME in sw.js entsprechend anpassen.
 - Geänderte Dateien erneut in dasselbe GitHub-Repository hochladen.
 
@@ -38,3 +38,8 @@ BEDIENUNG
 - Karten mit dem Finger direkt auf eine passende Reihe oder einen Zielstapel ziehen.
 - Alternativ Karte antippen und anschließend das Ziel auswählen.
 - Eine Update-Meldung erscheint oben im Spiel; Antippen installiert die bereitgestellte Version.
+
+LAYOUT-ANPASSUNG
+- Der Titel steht bewusst in zwei Zeilen: 7-Eleven / Solitaire.
+- Die Kartenfronten verwenden das klassische Spielkarten-Seitenverhältnis von 2,5:3,5.
+- Die sichtbaren Kartenabschnitte im Tableau passen sich proportional an die Kartengröße an.

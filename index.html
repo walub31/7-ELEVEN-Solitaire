@@ -28,8 +28,9 @@
       --one-baht-sheet: url("https://p16-lemon8-cross-sign.tiktokcdn.com/tos-alisg-v-a3e477-sg/oEFJqEI0TeGAbBA707AZLyXDeQoAEVQ7TAI9fd~tplv-tej9nj120t-wap-logo%3AQGtpbm5haXNldmVu%3A1080%3A0.webp?lk3s=66c60501&source=wap_large_logo_image&x-expires=1798502400&x-signature=oOi5Hgj89HPF7KN8vp7fBU3z8Jg%3D");
       --three-baht-sheet: url("https://p16-lemon8-cross-sign.tiktokcdn.com/tos-alisg-v-a3e477-sg/o4AIAEoAb0gEVJpfLA0FC0pLf9KD7EFeod4D0M~tplv-tej9nj120t-wap-logo%3AQGtpbm5haXNldmVu%3A1080%3A0.webp?lk3s=66c60501&source=wap_large_logo_image&x-expires=1798502400&x-signature=fwHKnxIG8ICluInoS50v0OfCfH0%3D");
       --muted: #d3e2d9;
-      --cw: clamp(48px, 15vw, 66px);
-      --ch: calc(var(--cw) * 1.72);
+      --cw: min(93px, calc((min(100vw, 680px) - 32px) / 7));
+      --ch: calc(var(--cw) * 1.4);
+      --back-ch: clamp(20px, calc(var(--ch) * .38), 44px);
       --gap: clamp(2px, .55vw, 3px);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -75,7 +76,7 @@
     .tableau { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:var(--gap); align-items:start; flex:1; min-height:0; }
     .column { min-width:0; position:relative; min-height:var(--ch); border:1px dashed #e1efdf35; border-radius:7px; }
     .playing-card { position:absolute; left:0; width:100%; height:var(--ch); border-radius:6px; overflow:hidden; user-select:none; -webkit-user-select:none; box-shadow:0 3px 6px #001d14a8; border:1px solid #e9dfcc; touch-action:none; }
-    .playing-card.face-down { height:46px; border:1px solid #f1e2bd; background:linear-gradient(135deg,#0c754e,#064d39); cursor:pointer; }
+    .playing-card.face-down { height:var(--back-ch); border:1px solid #f1e2bd; background:linear-gradient(135deg,#0c754e,#064d39); cursor:pointer; }
     .playing-card.face-down::before { content:""; position:absolute; inset:3px; border:1px solid #f6e6c6a8; border-radius:3px; }
     .playing-card.face-down::after { content:""; position:absolute; inset:0; display:none; }
     .playing-card.face-down.mini-back::after { content:""; }
@@ -125,8 +126,8 @@
     #rotateNotice h2 { font-size:22px; margin:0 0 8px; }
     #rotateNotice p { font-size:14px; opacity:.85; line-height:1.5; }
     @media (orientation:landscape) { #app { display:none; } #rotateNotice { display:flex; } }
-    @media (min-width:520px) { #app { padding-left:8px; padding-right:8px; } .playing-card.face-down { height:46px; } }
-    @media (max-height:700px) and (orientation:portrait) { #app { padding-top:max(3px, env(safe-area-inset-top)); } .topbar { padding-bottom:4px; } .stats { margin-bottom:5px; } .toolbar { margin-bottom:5px; } .board { padding-top:5px; } .playing-card.face-down { height:34px; } .bottom-note { padding-top:4px; } }
+    @media (min-width:520px) { #app { padding-left:8px; padding-right:8px; } }
+    @media (max-height:700px) and (orientation:portrait) { #app { padding-top:max(3px, env(safe-area-inset-top)); } .topbar { padding-bottom:4px; } .stats { margin-bottom:5px; } .toolbar { margin-bottom:5px; } .board { padding-top:5px; } .playing-card.face-down { height:var(--back-ch); } .bottom-note { padding-top:4px; } }
   </style>
 </head>
 <body>
@@ -135,7 +136,7 @@
     <header class="topbar">
       <img class="brand-mark" src="icon.svg" alt="7-Eleven-Emblem" width="50" height="50">
       <div class="brand-copy">
-        <h1>7-Eleven Solitaire</h1>
+        <h1>7-Eleven<br>Solitaire</h1>
       </div>
       <div class="christmas"><strong>Frohe Weihnachten, Sandra!</strong>Eine Erinnerung an unseren gemeinsamen Urlaub in Thailand ♥</div>
     </header>
@@ -383,7 +384,7 @@
           if(!card.faceUp) { el.dataset.pile='tableau'; el.dataset.column=col; el.dataset.index=index; el.dataset.cardId=card.id; }
           el.style.top=`${top}px`; el.style.zIndex=String(index+1);
           column.appendChild(el);
-          top += window.innerHeight < 700 ? (card.faceUp ? 30 : 34) : (card.faceUp ? 43 : 45);
+          top += Math.max(card.faceUp ? 27 : 21, Math.round(cardHeight * (card.faceUp ? 0.48 : 0.38)));
         });
         column.style.height=`${Math.max(cardHeight, top + cardHeight)}px`;
         tableau.appendChild(column);
