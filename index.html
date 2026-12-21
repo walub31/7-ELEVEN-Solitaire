@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#0c4d39">
-  <meta name="description" content="7-Eleven Solitaire – Thailand Edition. Ein persönliches Solitaire-Spiel für Sandra.">
+  <meta name="description" content="7-Eleven Solitaire – klassisches Klondike im Thailand-Look.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="7-Eleven Solitaire">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <title>7-Eleven Solitaire – Thailand Edition</title>
+  <title>7-Eleven Solitaire</title>
   <style>
     :root {
       color-scheme: dark;
@@ -28,9 +28,9 @@
       --one-baht-sheet: url("https://p16-lemon8-cross-sign.tiktokcdn.com/tos-alisg-v-a3e477-sg/oEFJqEI0TeGAbBA707AZLyXDeQoAEVQ7TAI9fd~tplv-tej9nj120t-wap-logo%3AQGtpbm5haXNldmVu%3A1080%3A0.webp?lk3s=66c60501&source=wap_large_logo_image&x-expires=1798502400&x-signature=oOi5Hgj89HPF7KN8vp7fBU3z8Jg%3D");
       --three-baht-sheet: url("https://p16-lemon8-cross-sign.tiktokcdn.com/tos-alisg-v-a3e477-sg/o4AIAEoAb0gEVJpfLA0FC0pLf9KD7EFeod4D0M~tplv-tej9nj120t-wap-logo%3AQGtpbm5haXNldmVu%3A1080%3A0.webp?lk3s=66c60501&source=wap_large_logo_image&x-expires=1798502400&x-signature=fwHKnxIG8ICluInoS50v0OfCfH0%3D");
       --muted: #d3e2d9;
-      --cw: clamp(42px, 13.2vw, 58px);
-      --ch: calc(var(--cw) * 1.58);
-      --gap: clamp(3px, .9vw, 5px);
+      --cw: clamp(48px, 15vw, 66px);
+      --ch: calc(var(--cw) * 1.72);
+      --gap: clamp(2px, .55vw, 3px);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; min-height: 100%; background: var(--green); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; overscroll-behavior: none; }
@@ -44,38 +44,38 @@
       background-attachment: fixed;
     }
     button { font: inherit; }
-    #app { min-height: 100svh; display:flex; flex-direction:column; padding: max(8px, env(safe-area-inset-top)) 8px max(10px, env(safe-area-inset-bottom)); max-width: 620px; margin: 0 auto; }
-    .topbar { display:flex; align-items:center; gap:9px; padding:5px 1px 10px; }
-    .brand-mark { width:50px; height:50px; flex:none; border-radius:11px; background:#00693e; display:block; object-fit:cover; box-shadow:0 3px 10px #001c1466; border:1px solid #ffffff85; }
+    #app { min-height: 100svh; height: 100svh; display:flex; flex-direction:column; padding: max(4px, env(safe-area-inset-top)) 4px max(5px, env(safe-area-inset-bottom)); max-width: 680px; width:100%; margin: 0 auto; gap:0; }
+    .topbar { display:flex; align-items:center; gap:8px; padding:3px 1px 7px; flex:none; }
+    .brand-mark { width:52px; height:52px; flex:none; border-radius:11px; background:#00693e; display:block; object-fit:cover; box-shadow:0 3px 10px #001c1466; border:1px solid #ffffff85; }
     .brand-mark svg { width:100%; height:100%; }
     .brand-copy { min-width:0; flex:1; }
     .brand-copy h1 { margin:0; font-size:clamp(18px,5.25vw,23px); letter-spacing:.15px; line-height:1.08; font-weight:850; }
-    .brand-copy .sub { margin-top:4px; color:#f3d9a1; font-size:10px; letter-spacing:1.3px; text-transform:uppercase; font-weight:750; }
-    .christmas { color:#f7e5c4; font-size:10px; text-align:right; line-height:1.35; white-space:nowrap; }
-    .christmas strong { color:#ffe1a0; display:block; font-size:11px; }
-    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin:0 0 11px; }
-    .stat { border:1px solid #ffffff30; background:#052f257d; border-radius:11px; padding:8px 8px; text-align:center; box-shadow:inset 0 1px #ffffff10; }
+    .brand-copy .sub { display:none; }
+    .christmas { color:#f7e5c4; font-size:clamp(9px,2.55vw,11px); text-align:right; line-height:1.35; white-space:normal; flex:none; max-width:43%; }
+    .christmas strong { color:#ffe1a0; display:block; font-size:clamp(10px,2.8vw,12px); }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin:0 0 7px; flex:none; }
+    .stat { border:1px solid #ffffff30; background:#052f257d; border-radius:10px; padding:6px 6px; text-align:center; box-shadow:inset 0 1px #ffffff10; }
     .stat .label { display:block; color:#c7ded1; font-size:9px; letter-spacing:1.15px; text-transform:uppercase; }
     .stat b { display:block; font-size:17px; line-height:1.2; margin-top:3px; font-variant-numeric:tabular-nums; }
-    .toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
-    .tool-btn { min-height:38px; border:1px solid #ffffff40; color:#fff8e9; background:#ffffff14; border-radius:10px; padding:8px 11px; font-size:12px; font-weight:750; box-shadow:0 2px 5px #0023183b; }
+    .toolbar { display:grid; grid-template-columns:1.32fr .82fr .82fr .48fr .72fr .78fr; align-items:stretch; gap:5px; margin-bottom:7px; flex:none; }
+    .tool-btn { min-width:0; min-height:39px; border:1px solid #ffffff40; color:#fff8e9; background:#ffffff14; border-radius:9px; padding:7px 4px; font-size:clamp(10px,2.7vw,12px); font-weight:750; box-shadow:0 2px 5px #0023183b; }
     .tool-btn:active { transform:translateY(1px); background:#ffffff25; }
     .tool-btn.primary { background:#f18a2a; border-color:#ffb15e; color:#2f2c22; }
     .tool-btn.active { background:#f8e9c9; border-color:#fff1d3; color:#18563f; }
-    .toolbar .spacer { flex:1; }
-    .board { flex:1; min-height:54svh; display:flex; flex-direction:column; border:1px solid #ffffff38; border-radius:17px; padding:11px 6px 18px; background:linear-gradient(145deg,#0b7048d9 0%,#07543edb 62%,#064633e6 100%); box-shadow:0 14px 28px #001f1670,inset 0 1px #ffffff22; overflow:hidden; }
-    .top-piles { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:var(--gap); margin-bottom:17px; }
-    .slot { position:relative; width:100%; min-width:0; height:var(--ch); border:1px dashed #e1efdf70; border-radius:8px; background:#043d2d35; }
+    .toolbar .spacer { display:none; }
+    .board { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; border:1px solid #ffffff38; border-radius:15px; padding:7px 3px 8px; background:linear-gradient(145deg,#0b7048d9 0%,#07543edb 62%,#064633e6 100%); box-shadow:0 14px 28px #001f1670,inset 0 1px #ffffff22; overflow:hidden; }
+    .top-piles { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:var(--gap); margin-bottom:15px; flex:none; }
+    .slot { position:relative; width:100%; min-width:0; height:var(--ch); border:1px dashed #e1efdf70; border-radius:7px; background:#043d2d35; }
     .slot.stock-slot { border-style:solid; border-color:#ffffff40; background:#ffffff0d; }
     .slot.waste-slot { border-color:#ffffff50; }
     .slot.foundation-slot { border-color:#f6e2b160; }
     .slot-label { position:absolute; left:0; right:0; bottom:-14px; text-align:center; color:#e0eee4; font-size:9px; line-height:1; opacity:.82; letter-spacing:.35px; }
     .pile-hint { position:absolute; inset:0; display:grid; place-items:center; color:#e4eedf6b; font-size:22px; font-weight:800; pointer-events:none; }
     .draw-count { position:absolute; right:3px; bottom:3px; z-index:8; color:#fff4d8; font-size:9px; font-weight:800; text-shadow:0 1px 3px #002; }
-    .tableau { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:var(--gap); align-items:start; flex:1; min-height:calc(var(--ch) + 15px); }
+    .tableau { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:var(--gap); align-items:start; flex:1; min-height:0; }
     .column { min-width:0; position:relative; min-height:var(--ch); border:1px dashed #e1efdf35; border-radius:7px; }
-    .playing-card { position:absolute; left:0; width:100%; height:var(--ch); border-radius:7px; overflow:hidden; user-select:none; -webkit-user-select:none; box-shadow:0 3px 6px #001d14a8; border:1px solid #e9dfcc; touch-action:pan-y; }
-    .playing-card.face-down { height:24px; border:1px solid #f1e2bd; background:linear-gradient(135deg,#0c754e,#064d39); cursor:pointer; }
+    .playing-card { position:absolute; left:0; width:100%; height:var(--ch); border-radius:6px; overflow:hidden; user-select:none; -webkit-user-select:none; box-shadow:0 3px 6px #001d14a8; border:1px solid #e9dfcc; touch-action:none; }
+    .playing-card.face-down { height:46px; border:1px solid #f1e2bd; background:linear-gradient(135deg,#0c754e,#064d39); cursor:pointer; }
     .playing-card.face-down::before { content:""; position:absolute; inset:3px; border:1px solid #f6e6c6a8; border-radius:3px; }
     .playing-card.face-down::after { content:""; position:absolute; inset:0; display:none; }
     .playing-card.face-down.mini-back::after { content:""; }
@@ -83,26 +83,26 @@
     .playing-card.red { color:#c72e32; }
     .playing-card.black { color:#27352f; }
     .playing-card.selected { outline:3px solid #ffd36e; outline-offset:1px; z-index:90 !important; transform:translateY(-3px); box-shadow:0 0 0 3px #f4ba4e55,0 6px 12px #00231899; }
-    .playing-card .corner { position:absolute; z-index:3; top:2px; left:3px; display:flex; flex-direction:column; align-items:center; line-height:.9; font-weight:900; text-shadow:0 1px #fff9; }
-    .playing-card .rank { font-size:clamp(9px,2.7vw,12px); }
+    .playing-card .corner { position:absolute; z-index:4; top:2px; left:2px; display:flex; flex-direction:column; align-items:center; line-height:.9; font-weight:950; text-shadow:0 1px #fff9; background:#fff8e9e8; border-radius:3px; padding:2px 2px 1px; min-width:10px; }
+    .playing-card .rank { font-size:clamp(10px,2.85vw,13px); }
     .playing-card .suit-mini { font-size:clamp(8px,2.3vw,10px); margin-top:2px; }
-    .playing-card .corner.bottom { left:auto; top:auto; bottom:2px; right:3px; transform:rotate(180deg); }
-    .stamp-art { position:absolute; inset:18px 3px 12px; background:#fff; border:1px dotted #d68f75; border-radius:5px; overflow:hidden; }
+    .playing-card .corner.bottom { left:auto; top:auto; bottom:2px; right:2px; transform:rotate(180deg); }
+    .stamp-art { position:absolute; inset:3px; background:#fff; border:1px solid #e6d9c3; border-radius:4px; overflow:hidden; }
     .stamp-art img { width:100%; height:100%; display:block; object-fit:cover; }
     .stamp-art .coupon-sheet { position:absolute; inset:0; z-index:1; background-repeat:no-repeat; }
     .stamp-art .coupon-sheet.one-baht { background-size:1220% 1220%; background-image:var(--one-baht-sheet); background-position:var(--coupon-x) var(--coupon-y); }
     .stamp-art .coupon-sheet.three-baht { background-size:500% 417%; background-image:var(--three-baht-sheet); background-position:var(--coupon-x) var(--coupon-y); }
     .stamp-art .coupon-sheet::after { content:""; position:absolute; inset:0; border:1px solid #fff9; border-radius:3px; pointer-events:none; }
-    .stamp-tag { position:absolute; z-index:2; top:3px; right:3px; font-size:5px; letter-spacing:.25px; color:#ab483e; font-weight:900; background:#fff8e9db; border-radius:3px; padding:2px 3px; }
-    .rank-plaque { position:absolute; z-index:2; bottom:4px; left:4px; right:4px; background:#fff8e9eb; border:1px solid #dcbf91; text-align:center; border-radius:3px; color:#425c4d; font-size:6px; font-weight:900; letter-spacing:.4px; padding:2px 0; }
+    .stamp-tag { display:none !important; }
+    .rank-plaque { display:none !important; }
     .playing-card.face-up .pip-watermark { position:absolute; inset:0; display:grid; place-items:center; font-size:15px; opacity:.13; pointer-events:none; }
     .slot .playing-card { position:absolute; inset:0; width:100%; height:var(--ch); }
     .waste-slot .playing-card { width:100%; }
     .waste-slot .playing-card.fan { left:0; }
     .column .playing-card { left:0; }
     .empty-note { position:absolute; inset:0; display:grid; place-items:center; font-size:17px; color:#e7ecd38a; pointer-events:none; }
-    .bottom-note { color:#e0eee4; text-align:center; font-size:11px; padding:12px 4px 0; line-height:1.55; }
-    .footer { margin-top:9px; color:#d1e4d7b8; font-size:10px; text-align:center; letter-spacing:.3px; padding-bottom:2px; }
+    .bottom-note { color:#e0eee4; text-align:center; font-size:10px; padding:6px 3px 0; line-height:1.35; flex:none; }
+    .footer { margin-top:5px; color:#d1e4d7b8; font-size:10px; text-align:center; letter-spacing:.3px; padding-bottom:1px; flex:none; }
     .footer b { color:#ffe1a0; font-weight:800; }
     .modal-backdrop { position:fixed; z-index:1000; inset:0; background:#001b14c9; backdrop-filter:blur(5px); display:none; align-items:center; justify-content:center; padding:20px; }
     .modal-backdrop.show { display:flex; }
@@ -115,27 +115,29 @@
     .modal .tool-btn.primary { background:#f18a2a; color:#2e2a21; border-color:#e67c20; }
     .toast { position:fixed; z-index:900; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:#fff8e9; color:#244638; box-shadow:0 6px 24px #001a13aa; border-radius:12px; padding:10px 14px; font-size:12px; font-weight:750; text-align:center; display:none; width:max-content; max-width:90vw; }
     .toast.show { display:block; }
-    #updateToast { bottom:calc(64px + env(safe-area-inset-bottom)); display:none; align-items:center; gap:9px; }
-    #updateToast.show { display:flex; }
+    .update-banner { display:none; flex:none; width:100%; margin:0 0 6px; padding:9px 10px; border:1px solid #ffbd65; border-radius:10px; color:#2d2b22; background:linear-gradient(90deg,#ffb14d,#f28a27); font-size:12px; font-weight:850; text-align:center; box-shadow:0 3px 10px #001c1466; }
+    .update-banner.show { display:block; }
+    .drag-ghost { position:fixed !important; z-index:3000 !important; pointer-events:none !important; opacity:.96; transform:rotate(2deg) scale(1.03); box-shadow:0 12px 28px #00170f99 !important; }
+    .drag-target { outline:3px solid #ffce75 !important; outline-offset:1px; background-color:#f5bf5a24 !important; }
     #rotateNotice { display:none; position:fixed; inset:0; z-index:2000; background:#0b4d38; color:#fff6e3; align-items:center; justify-content:center; text-align:center; padding:30px; }
     #rotateNotice .inner { max-width:300px; }
     #rotateNotice .phone { font-size:45px; margin-bottom:10px; }
     #rotateNotice h2 { font-size:22px; margin:0 0 8px; }
     #rotateNotice p { font-size:14px; opacity:.85; line-height:1.5; }
     @media (orientation:landscape) { #app { display:none; } #rotateNotice { display:flex; } }
-    @media (min-width:520px) { #app { padding-left:12px; padding-right:12px; } .playing-card.face-down { height:25px; } }
-    @media (max-height:700px) and (orientation:portrait) { #app { padding-top:max(5px, env(safe-area-inset-top)); } .topbar { padding-bottom:6px; } .stats { margin-bottom:7px; } .toolbar { margin-bottom:7px; } .board { min-height:48svh; padding-top:8px; } .playing-card.face-down { height:21px; } }
+    @media (min-width:520px) { #app { padding-left:8px; padding-right:8px; } .playing-card.face-down { height:46px; } }
+    @media (max-height:700px) and (orientation:portrait) { #app { padding-top:max(3px, env(safe-area-inset-top)); } .topbar { padding-bottom:4px; } .stats { margin-bottom:5px; } .toolbar { margin-bottom:5px; } .board { padding-top:5px; } .playing-card.face-down { height:34px; } .bottom-note { padding-top:4px; } }
   </style>
 </head>
 <body>
   <div id="app">
+    <button class="update-banner" id="updateToast" type="button" aria-label="Update installieren">⬆　Update verfügbar – hier tippen zum Aktualisieren</button>
     <header class="topbar">
       <img class="brand-mark" src="icon.svg" alt="7-Eleven-Emblem" width="50" height="50">
       <div class="brand-copy">
         <h1>7-Eleven Solitaire</h1>
-        <div class="sub">Thailand Edition · Klondike</div>
       </div>
-      <div class="christmas"><strong>Frohe Weihnachten, Sandra!</strong>Eine Erinnerung an Thailand ♥</div>
+      <div class="christmas"><strong>Frohe Weihnachten, Sandra!</strong>Eine Erinnerung an unseren gemeinsamen Urlaub in Thailand ♥</div>
     </header>
 
     <section class="stats" aria-label="Spielstatistik">
@@ -162,12 +164,11 @@
         <div class="slot foundation-slot" data-target="foundation" data-suit="diamonds" aria-label="Karo-Zielstapel"><div class="empty-note">♦</div><span class="slot-label">Ziel</span></div>
         <div class="slot foundation-slot" data-target="foundation" data-suit="clubs" aria-label="Kreuz-Zielstapel"><div class="empty-note">♣</div><span class="slot-label">Ziel</span></div>
         <div class="slot foundation-slot" data-target="foundation" data-suit="spades" aria-label="Pik-Zielstapel"><div class="empty-note">♠</div><span class="slot-label">Ziel</span></div>
-        <div class="slot" style="border-color:transparent;background:transparent"><div class="pile-hint" style="font-size:10px;color:#f5e5c29c">TH</div><span class="slot-label">Thailand</span></div>
       </div>
       <div class="tableau" id="tableau" aria-label="Sieben Kartenreihen"></div>
     </main>
 
-    <div class="bottom-note">Karte antippen und danach das passende Zielfeld antippen.<br>Einfach, leise und für das Hochformat gemacht.</div>
+    <div class="bottom-note">Karten direkt mit dem Finger ziehen oder antippen und das Zielfeld auswählen.</div>
     <footer class="footer"><b>7-Eleven Solitaire</b> · Version <span id="appVersion">1.0.0</span> · © 2026</footer>
   </div>
 
@@ -186,8 +187,8 @@
         <li><strong>Ablage:</strong> Die oberste offene Karte des Ablagestapels kann ins Tableau oder auf einen passenden Zielstapel gelegt werden.</li>
         <li><strong>Rückgängig:</strong> Mit ↶ machst du den letzten Zug rückgängig. Der Spielstand wird automatisch gespeichert.</li>
       </ol>
-      <p><strong>Bedienung:</strong> Tippe zuerst eine Karte und dann auf den Zielstapel. Ein legaler Zug wird sofort ausgeführt. Es gibt keinen Ton.</p>
-      <p><strong>Kartenmotive:</strong> Die Vorderseiten zeigen Monchhichi-Motive aus den 1-Baht- und 3-Baht-Sammelbögen der thailändischen 7-Eleven-Aktion 2026. Für das erste Laden der Motive ist eine Internetverbindung erforderlich.</p>
+      <p><strong>Bedienung:</strong> Ziehe eine offene Karte oder Kartenfolge mit dem Finger auf eine passende Reihe oder tippe die Karte und anschließend das Zielfeld an. Es gibt keinen Ton.</p>
+      <p><strong>Kartenmotive:</strong> Die Vorderseiten zeigen Motive aus den thailändischen 7-Eleven-Sammelmarken. Die Kartenwerte und Symbole bleiben sichtbar; zusätzliche Beschriftungen sind bewusst weggelassen.</p>
       <p><strong>Hinweis:</strong> Dies ist eine eigenständige Solitaire-Umsetzung und keine offizielle 7-Eleven-Anwendung.</p>
       <div class="modal-actions"><button class="tool-btn primary" id="closeRules">Alles klar</button></div>
     </div>
@@ -211,7 +212,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="toast" id="updateToast"><span>Ein Update für Solitaire ist verfügbar.</span><button class="tool-btn primary" id="applyUpdate">Aktualisieren</button></div>
 
   <script>
   (() => {
@@ -243,6 +243,8 @@
     let toastTimer = null;
     let timerId = null;
     let swRegistration = null;
+    let dragState = null;
+    let suppressClickUntil = 0;
 
     function deepCopy(value) { return JSON.parse(JSON.stringify(value)); }
     function rankText(rank) { return ({1:'A',11:'J',12:'Q',13:'K'})[rank] || String(rank); }
@@ -304,7 +306,7 @@
     function suitName(suit) { return SYMBOL[suit]; }
     function makeBackCard(extraClass='') {
       const el=document.createElement('div'); el.className=`playing-card face-down ${extraClass}`;
-      el.innerHTML='<div class="back-inner"><img class="back-brand" src="icon.svg" alt="7-Eleven"><span class="back-thai">THAILAND</span></div>';
+      el.innerHTML='<div class="back-inner"><img class="back-brand" src="icon.svg" alt="7-Eleven"></div>';
       return el;
     }
     function createFaceCard(card, pile, details={}) {
@@ -318,7 +320,6 @@
       if(selected && selected.cardId===card.id) el.classList.add('selected');
       const suitIndex=SUITS.indexOf(card.suit);
       const artIndex=(card.rank*3 + suitIndex*2 + (card.rank>10?1:0))%ART.length;
-      const title=card.rank===13?'MONCHHICHI KÖNIG':card.rank===12?'MONCHHICHI DAME':card.rank===11?'MONCHHICHI BUBE':'MONCHHICHI';
       // 1-Baht-Bogen: 10 x 10 Coupons. 3-Baht-Bogen: acht sichtbare Designfelder.
       const isThreeBaht=card.rank>=11;
       const couponIndex=isThreeBaht ? ((suitIndex*3 + card.rank-11)%8) : (suitIndex*13 + card.rank-1);
@@ -337,9 +338,7 @@
       const fallbackArt=ART[artIndex];
       el.innerHTML=`
         <span class="corner"><span class="rank">${rankText(card.rank)}</span><span class="suit-mini">${suitName(card.suit)}</span></span>
-        <span class="stamp-tag">${title} · ${isThreeBaht?'3฿':'1฿'}</span>
-        <div class="stamp-art"><img src="${fallbackArt}" alt="Monchhichi-Sammelkarte" draggable="false"><div class="coupon-sheet ${sheetClass}" style="--coupon-x:${couponX.toFixed(2)}%;--coupon-y:${couponY.toFixed(2)}%" aria-hidden="true"></div></div>
-        <span class="rank-plaque">7-ELEVEN · THAILAND</span>
+        <div class="stamp-art"><img src="${fallbackArt}" alt="Sammelmotiv" draggable="false"><div class="coupon-sheet ${sheetClass}" style="--coupon-x:${couponX.toFixed(2)}%;--coupon-y:${couponY.toFixed(2)}%" aria-hidden="true"></div></div>
         <span class="corner bottom"><span class="rank">${rankText(card.rank)}</span><span class="suit-mini">${suitName(card.suit)}</span></span>`;
       return el;
     }
@@ -384,7 +383,7 @@
           if(!card.faceUp) { el.dataset.pile='tableau'; el.dataset.column=col; el.dataset.index=index; el.dataset.cardId=card.id; }
           el.style.top=`${top}px`; el.style.zIndex=String(index+1);
           column.appendChild(el);
-          top += card.faceUp ? 29 : 22;
+          top += window.innerHeight < 700 ? (card.faceUp ? 30 : 34) : (card.faceUp ? 43 : 45);
         });
         column.style.height=`${Math.max(cardHeight, top + cardHeight)}px`;
         tableau.appendChild(column);
@@ -480,6 +479,7 @@
       return false;
     }
     function handleClick(event) {
+      if(performance.now() < suppressClickUntil) { event.preventDefault(); event.stopPropagation(); return; }
       const cardEl=event.target.closest('.playing-card');
       if(cardEl && cardEl.dataset.pile) { selectCard(cardEl); return; }
       const target=event.target.closest('[data-target]');
@@ -500,6 +500,80 @@
         return;
       }
     }
+
+    // Touch- und Maus-Drag-and-Drop: gezogene Karte(n) folgen dem Finger.
+    function sourceFromCardElement(cardEl) {
+      const pile=cardEl.dataset.pile;
+      if(pile==='tableau') return {pile:'tableau',column:Number(cardEl.dataset.column),index:Number(cardEl.dataset.index),cardId:cardEl.dataset.cardId};
+      if(pile==='waste') return {pile:'waste',cardId:cardEl.dataset.cardId};
+      if(pile==='foundation') return {pile:'foundation',suit:cardEl.dataset.suit,cardId:cardEl.dataset.cardId};
+      return null;
+    }
+    function beginDragGhost(state, x, y) {
+      const source=state.element;
+      const ghost=source.cloneNode(true);
+      ghost.classList.remove('selected');
+      ghost.classList.add('drag-ghost');
+      const rect=source.getBoundingClientRect();
+      ghost.style.width=`${rect.width}px`; ghost.style.height=`${rect.height}px`;
+      ghost.style.left=`${x-rect.width/2}px`; ghost.style.top=`${y-rect.height/2}px`;
+      document.body.appendChild(ghost);
+      state.ghost=ghost; state.started=true;
+    }
+    function clearDragVisuals() {
+      document.querySelectorAll('.drag-target').forEach(el=>el.classList.remove('drag-target'));
+      if(dragState?.ghost) dragState.ghost.remove();
+    }
+    function updateDragTarget(x,y) {
+      document.querySelectorAll('.drag-target').forEach(el=>el.classList.remove('drag-target'));
+      const hit=document.elementFromPoint(x,y);
+      const target=hit?.closest('.column, .foundation-slot');
+      if(target) target.classList.add('drag-target');
+    }
+    document.addEventListener('dragstart', event=>{ if(event.target.closest?.('.playing-card')) event.preventDefault(); });
+    document.addEventListener('contextmenu', event=>{ if(event.target.closest?.('.playing-card')) event.preventDefault(); });
+    document.addEventListener('pointerdown', event=>{
+      if(event.button!==undefined && event.button!==0) return;
+      const cardEl=event.target.closest?.('.playing-card.face-up');
+      if(!cardEl || !cardEl.dataset.pile) return;
+      const source=sourceFromCardElement(cardEl); if(!source) return;
+      dragState={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,x:event.clientX,y:event.clientY,source,element:cardEl,started:false,ghost:null};
+    }, {passive:true});
+    document.addEventListener('pointermove', event=>{
+      if(!dragState || event.pointerId!==dragState.pointerId) return;
+      dragState.x=event.clientX; dragState.y=event.clientY;
+      const distance=Math.hypot(event.clientX-dragState.startX,event.clientY-dragState.startY);
+      if(!dragState.started && distance>7) beginDragGhost(dragState,event.clientX,event.clientY);
+      if(dragState.started) {
+        event.preventDefault();
+        const rect=dragState.ghost.getBoundingClientRect();
+        dragState.ghost.style.left=`${event.clientX-rect.width/2}px`;
+        dragState.ghost.style.top=`${event.clientY-rect.height/2}px`;
+        updateDragTarget(event.clientX,event.clientY);
+      }
+    }, {passive:false});
+    document.addEventListener('pointerup', event=>{
+      if(!dragState || event.pointerId!==dragState.pointerId) return;
+      const state=dragState;
+      if(!state.started) { dragState=null; return; } // Normaler Tap wird vom Click-Handler verarbeitet.
+      suppressClickUntil=performance.now()+550;
+      clearDragVisuals();
+      dragState=null;
+      selected=state.source;
+      const hit=document.elementFromPoint(event.clientX,event.clientY);
+      const tableauTarget=hit?.closest('.column');
+      const foundationTarget=hit?.closest('.foundation-slot');
+      let moved=false;
+      if(tableauTarget) moved=tryMoveToTableau(Number(tableauTarget.dataset.column));
+      else if(foundationTarget) moved=tryMoveToFoundation(foundationTarget.dataset.suit);
+      if(!moved) { selected=null; render(); showToast('Dort passt diese Karte nicht.'); }
+    }, {passive:true});
+    document.addEventListener('pointercancel', event=>{
+      if(!dragState || event.pointerId!==dragState.pointerId) return;
+      const started=dragState.started; clearDragVisuals(); dragState=null;
+      if(started) { suppressClickUntil=performance.now()+400; selected=null; render(); }
+    }, {passive:true});
+
     function findHint() {
       // 1) A free foundation move from the waste or tableau top.
       const candidateSources=[];
@@ -588,7 +662,7 @@
     if(timerId) clearInterval(timerId);
     timerId=setInterval(()=>{ if(game && !game.won) { game.elapsed=(game.elapsed||0)+1; updateStats(); saveGame(); } },1000);
 
-    // Keep this version number aligned with the package footer and service-worker cache.
+    // App-Version bleibt 1.0.0; der Cache-Build wird bei jedem Paket-Update intern erhöht.
     if('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', async()=>{
         try {
@@ -605,7 +679,7 @@
           });
           await swRegistration.update();
           showUpdate();
-          $('applyUpdate').addEventListener('click',()=>{ if(swRegistration?.waiting) swRegistration.waiting.postMessage({type:'SKIP_WAITING'}); });
+          $('updateToast').addEventListener('click',()=>{ if(swRegistration?.waiting) swRegistration.waiting.postMessage({type:'SKIP_WAITING'}); });
           navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload());
         } catch(e) { /* game remains playable if offline/PWA setup is unavailable */ }
       });
@@ -617,7 +691,6 @@
     .back-inner::before,.back-inner::after { content:""; position:absolute; left:0; right:0; height:5px; background:linear-gradient(90deg,#ff6c00 0 48%,#ff0017 48% 100%); }
     .back-inner::before { top:5px; } .back-inner::after { bottom:5px; }
     .back-brand { width:76%; height:auto; max-height:72%; aspect-ratio:1; object-fit:contain; border-radius:3px; z-index:1; box-shadow:0 1px 3px #00271c88; }
-    .back-thai { position:relative; z-index:2; color:#fff0cc; font-size:clamp(4px,1.15vw,6px); font-weight:900; letter-spacing:.9px; margin-top:-1px; text-shadow:0 1px 2px #003322; }
   </style>
 </body>
 </html>

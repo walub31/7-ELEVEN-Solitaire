@@ -1,4 +1,4 @@
-7-Eleven Solitaire – Thailand Edition
+7-Eleven Solitaire
 Version 1.0.0 | © 2026
 
 SPIELEN
@@ -11,8 +11,8 @@ SPIELINHALT
 - Ziehmodus mit 1 oder 3 Karten.
 - Rückgängig, Tipp-Funktion, Regeln/FAQ und automatisches Speichern.
 - Kein Ton, ausschließlich Deutsch.
-- 7-Eleven-/Thailand-Farben und Emblem auf den Kartenrückseiten.
-- Kartenfronten mit Motiven aus den 1-Baht- und 3-Baht-Monchhichi-Sammelbögen der Thailand-Aktion 2026, ergänzt durch die ursprünglichen fünf Motivbilder als Fallback.
+- 7-Eleven-Farben und Emblem auf den Kartenrückseiten, ohne Thailand-Aufdruck.
+- Kartenfronten mit vollständigen Sammelmarkenmotiven; aufgedruckte Zusatzlabels wurden aus der Spielkarten-Gestaltung entfernt. Sichtbar bleiben Kartenwert und Symbol.
 
 GITHUB PAGES
 1. Alle Dateien aus diesem Ordner in das Stammverzeichnis des GitHub-Repositories hochladen.
@@ -22,9 +22,19 @@ GITHUB PAGES
 
 UPDATES
 - Die sichtbare Spielversion bleibt 1.0.0.
-- Der interne Service-Worker-Cache wurde auf build3 gesetzt, damit bereits installierte Browser die neue Gestaltung abrufen.
+- Der interne Service-Worker-Cache wurde auf build4 gesetzt, damit bereits installierte Browser die neue Gestaltung abrufen.
 - Für spätere Updates Versionsnummer in index.html und CACHE_NAME in sw.js entsprechend anpassen.
 - Geänderte Dateien erneut in dasselbe GitHub-Repository hochladen.
 
 HINWEIS ZU DEN MOTIVEN
-Die Couponbögen sind in öffentlich zugänglichen Fotos der 2026er 7-Eleven-Monchhichi-Aktion dokumentiert. Die beiden Bildbögen werden als Bild-Sprites online geladen und vom Service Worker nach dem ersten erfolgreichen Online-Aufruf zwischengespeichert. Für den ersten Aufruf der Kartenmotive ist daher eine Internetverbindung erforderlich. Die Spielumsetzung ist nicht mit 7-Eleven verbunden und keine offizielle 7-Eleven-Anwendung.
+Die Couponbögen sind in öffentlich zugänglichen Fotos der 2026er thailändischen 7-Eleven-Sammelaktion dokumentiert. Die beiden Bildbögen werden als Bild-Sprites online geladen und vom Service Worker nach dem ersten erfolgreichen Online-Aufruf zwischengespeichert. Für den ersten Aufruf der Kartenmotive ist daher eine Internetverbindung erforderlich. Die Spielumsetzung ist nicht mit 7-Eleven verbunden und keine offizielle 7-Eleven-Anwendung.
+
+BEDIENUNG
+- Karten mit dem Finger oder der Maus direkt auf eine passende Reihe bzw. einen Zielstapel ziehen.
+- Alternativ Karte antippen und anschließend das Ziel auswählen.
+- Eine Update-Meldung erscheint oben im Spiel; Antippen installiert die bereitgestellte Version.
+
+BEDIENUNG
+- Karten mit dem Finger direkt auf eine passende Reihe oder einen Zielstapel ziehen.
+- Alternativ Karte antippen und anschließend das Ziel auswählen.
+- Eine Update-Meldung erscheint oben im Spiel; Antippen installiert die bereitgestellte Version.
