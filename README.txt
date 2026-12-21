@@ -1,5 +1,5 @@
 7-Eleven Solitaire
-Version 1.8.0 | © 2026 7-Eleven Solitaire
+Version 1.9.0 | © 2026 7-Eleven Solitaire
 
 SPIELEN
 - index.html in einem aktuellen Browser öffnen.
@@ -37,8 +37,8 @@ GITHUB PAGES
 4. Auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen.
 
 UPDATES
-- Sichtbare Version: 1.8.0 (wird im Einstellungsmenü angezeigt).
-- Interne Cache-Kennung: 7eleven-solitaire-v1.8.0-build1.
+- Sichtbare Version: 1.9.0 (wird im Einstellungsmenü angezeigt).
+- Interne Cache-Kennung: 7eleven-solitaire-v1.9.0-build2.
 - Die App prüft beim Start und beim Zurückkehren in den Vordergrund auf neue Versionen.
 - Solange die App geöffnet und sichtbar ist, wird alle 30 Sekunden nach Updates gesucht.
 - Die Service-Worker-Datei wird mit updateViaCache: none aktualisiert.
@@ -67,7 +67,15 @@ VERSION 1.7.0
 - Automatische Update-Prüfung beim Start, beim Zurückkehren in den Vordergrund, bei Online-Rückkehr und alle 30 Sekunden bleibt aktiv. Automatisch gefundene Updates werden als antippbarer Banner angezeigt.
 
 
-VERSION 1.8.0
+VERSION 1.9.0
 - Einstellungs-Zahnrad auf ein dezentes neutrales Grau umgestellt.
 - Zahnrad und Quadrat-Button mit flexibler Zentrierung und unveränderter Geometrie ausgerichtet.
 - Sonstige Spielmechanik und Gestaltung unverändert.
+
+
+VERSION 1.9.0
+- Manuelle Update-Prüfung zeigt den Status direkt im Einstellungsfenster an.
+- Ergebnis „Alles aktuell“ oder „Neues Update gefunden“ ist gut lesbar und bleibt nicht hinter dem Einstellungsdialog verborgen.
+- Bei gefundenem Update wird der wartende Service Worker direkt aktiviert; das Spiel startet nach dem Wechsel automatisch neu.
+- Fehlermeldungen zu fehlender Internetverbindung oder fehlgeschlagener Prüfung werden ebenfalls im Einstellungsfenster angezeigt.
+- Die allgemeine Toast-Meldung bleibt nur für normale Spielhinweise erhalten.

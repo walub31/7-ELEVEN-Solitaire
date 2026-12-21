@@ -1,22 +1,24 @@
 7-Eleven Solitaire
-Version 1.8.0
+Version 1.9.0
 © 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED
 
-Änderungen in Version 1.8.0:
-- Zahnrad-Icon vereinfacht und optisch exakt zentriert.
-- Manuelle Update-Prüfung im Einstellungsmenü übernimmt ein gefundenes Update direkt: Der neue Service Worker wird aktiviert und die App lädt automatisch neu.
-- Falls beim manuellen Prüfen gerade ein Update heruntergeladen wird, wartet die App auf die Installation und aktiviert es anschließend.
-- Automatische Prüfung beim Start, beim Zurückkehren in die App, bei erneuter Internetverbindung und alle 30 Sekunden im Vordergrund bleibt erhalten.
-- Automatische Update-Benachrichtigung bleibt als antippbarer Hinweis sichtbar; Antippen installiert das wartende Update direkt.
+Änderungen in Version 1.9.0:
+- Die manuelle Update-Prüfung zeigt ihren Status direkt im Einstellungsfenster.
+- Bei aktuellem Stand erscheint eine gut lesbare Meldung: „Alles aktuell – du verwendest bereits Version 1.9.0.“
+- Wenn ein Update gefunden wird, erscheint „Neues Update gefunden“ mit Hinweis auf die automatische Installation.
+- Meldungen bei fehlender Internetverbindung oder fehlgeschlagener Update-Prüfung werden ebenfalls direkt im Einstellungsfenster angezeigt.
+- Die unlesbare, hinter dem Einstellungsdialog liegende weiße Toast-Meldung wird für manuelle Update-Prüfungen nicht mehr verwendet.
+- Die allgemeine Toast-Meldung für normale Spielhinweise bleibt unverändert.
+- Service-Worker-Cachekennung auf 7eleven-solitaire-v1.9.0-build2 erhöht.
 
 Versionshistorie:
-1.0.0 Grundspiel
-1.1.0 52 individuelle Kartenmotive
-1.2.0 automatische PWA-Update-Erkennung
-1.3.0 Einstellungsmenü, Versionsanzeige und Kartenrückseiten
-1.4.0 Tipp-Funktion in der Hauptsteuerung und vereinfachte Einstellungen
-1.5.0 Klondike-Regelprüfung, Tipp-Verbesserung und Drag-and-Drop-Härtung
-1.6.0 Visuelle Tipp-Navigation mit Quelle-/Zielmarkierung und präzisen Spielanweisungen
-1.7.0 Zentriertes Zahnrad und direkte Installation bei manueller Update-Prüfung
-
-1.8.0 Graues, schlichtes und exakt zentriertes Zahnrad im quadratischen Einstellungsbutton.
+1.0.0 Grundspiel.
+1.1.0 52 individuelle Kartenmotive.
+1.2.0 Automatische PWA-Update-Erkennung.
+1.3.0 Einstellungsmenü, Versionsanzeige und Kartenrückseiten.
+1.4.0 Tipp-Funktion in der Hauptsteuerung und vereinfachte Einstellungen.
+1.5.0 Klondike-Regelprüfung, Tipp-Verbesserung und Drag-and-Drop-Härtung.
+1.6.0 Visuelle Tipp-Navigation mit Quelle-/Zielmarkierung.
+1.7.0 Zentriertes Zahnrad und direkte Installation bei manueller Update-Prüfung.
+1.8.0 Graues, schlichtes und exakt zentriertes Zahnrad.
+1.9.0 Manuelle Update-Rückmeldungen direkt im Einstellungsfenster statt verdeckter Toast-Meldung.

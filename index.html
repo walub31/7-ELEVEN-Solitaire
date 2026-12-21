@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#0c4d39">
-  <meta name="description" content="7-Eleven Solitaire – klassisches Klondike im Thailand-Look, Version 1.8.0.">
+  <meta name="description" content="7-Eleven Solitaire – klassisches Klondike im Thailand-Look, Version 1.9.0.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="7-Eleven Solitaire">
@@ -153,6 +153,12 @@
     .settings-update-note { margin:8px 0 12px; color:#435b4c; }
     .settings-actions { display:grid; grid-template-columns:1fr; gap:8px; }
     .settings-actions .tool-btn { min-height:42px; }
+    .update-status { display:none; margin:9px 0 0; padding:11px 13px; border:1px solid #b8cdbb; border-radius:11px; background:#edf4e9; color:#24513e; font-size:12px; font-weight:750; line-height:1.45; text-align:center; }
+    .update-status.show { display:block; }
+    .update-status[data-state="checking"] { background:#fff1d9; border-color:#efbd76; color:#704313; }
+    .update-status[data-state="available"] { background:#fff0d9; border-color:#eea54b; color:#6d3a08; }
+    .update-status[data-state="success"] { background:#e9f4e8; border-color:#9fc6a4; color:#145c3d; }
+    .update-status[data-state="error"] { background:#fae9e5; border-color:#dfa79c; color:#7a2c20; }
     .toast { position:fixed; z-index:900; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:#fff8e9; color:#244638; box-shadow:0 6px 24px #001a13aa; border-radius:12px; padding:10px 14px; font-size:12px; font-weight:750; text-align:center; display:none; width:max-content; max-width:90vw; }
     .toast.show { display:block; }
     .update-banner { display:none; flex:none; width:100%; margin:0 0 6px; padding:9px 10px; border:1px solid #ffbd65; border-radius:10px; color:#2d2b22; background:linear-gradient(90deg,#ffb14d,#f28a27); font-size:12px; font-weight:850; text-align:center; box-shadow:0 3px 10px #001c1466; }
@@ -232,12 +238,13 @@
   <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal settings-modal">
       <h2 id="settingsTitle">Einstellungen</h2>
-      <div class="settings-version"><span>Installierte Version</span><strong id="appVersion">1.8.0</strong></div>
+      <div class="settings-version"><span>Installierte Version</span><strong id="appVersion">1.9.0</strong></div>
       <p class="settings-copyright">© 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED</p>
       <div class="settings-actions">
         <button class="tool-btn primary" id="checkUpdatesNow" type="button">↻　Auf Updates prüfen</button>
         <button class="tool-btn" id="settingsRules" type="button">☷　Regeln &amp; FAQ</button>
       </div>
+      <div class="update-status" id="updateStatus" role="status" aria-live="polite"></div>
       <div class="modal-actions"><button class="tool-btn" id="closeSettings" type="button">Schließen</button></div>
     </div>
   </div>
@@ -284,7 +291,7 @@
   <script>
   (() => {
     'use strict';
-    const VERSION = '1.8.0';
+    const VERSION = '1.9.0';
     const SAVE_KEY = 'sevenElevenSolitaire.save.v1';
     const UI_SAVE_KEY = 'sevenElevenSolitaire.ui.v1';
     const BEST_KEY = 'sevenElevenSolitaire.best.v1';
@@ -372,6 +379,13 @@
     function showToast(message) {
       const node=$('toast'); node.textContent=message; node.classList.add('show');
       clearTimeout(toastTimer); toastTimer=setTimeout(()=>node.classList.remove('show'),2100);
+    }
+    function setUpdateStatus(message,state='success') {
+      const node=$('updateStatus');
+      if(!node) return;
+      node.textContent=message;
+      node.dataset.state=state;
+      node.classList.add('show');
     }
     function suitName(suit) { return SYMBOL[suit]; }
     function makeBackCard(extraClass='') {
@@ -793,9 +807,12 @@
     $('checkUpdatesNow').addEventListener('click',async()=>{
       const button=$('checkUpdatesNow');
       button.disabled=true; button.textContent='Prüfe auf Updates …';
+      setUpdateStatus('Die App sucht nach einer neuen Version …','checking');
       try {
         if(manualUpdateCheck) await manualUpdateCheck();
-        else showToast('Update-Prüfung wird gerade vorbereitet.');
+        else setUpdateStatus('Der Update-Dienst wird noch gestartet. Bitte gleich erneut versuchen.','error');
+      } catch(error) {
+        setUpdateStatus('Die Update-Prüfung ist fehlgeschlagen. Bitte später erneut versuchen.','error');
       } finally {
         button.disabled=false; button.textContent='↻　Auf Updates prüfen';
       }
@@ -864,32 +881,60 @@
         updateButton.classList.remove('show');
         updateButton.disabled=true;
         updateButton.textContent='⬆　Update wird installiert …';
-        showToast('Update wird installiert. Das Spiel startet gleich neu.');
+        const settingsOpen=$('settingsModal')?.classList.contains('show');
+        if(settingsOpen) setUpdateStatus('Neues Update gefunden – Installation läuft. Das Spiel startet automatisch neu.','available');
+        else showToast('Update wird installiert. Das Spiel startet gleich neu.');
         waiting.postMessage({type:'SKIP_WAITING'});
         return true;
       };
       manualUpdateCheck = async()=>{
-        if(!navigator.onLine) { showToast('Keine Internetverbindung – Update-Prüfung später erneut versuchen.'); return; }
-        if(!swRegistration) { showToast('Update-Dienst ist noch nicht bereit. Bitte erneut versuchen.'); return; }
-        if(swRegistration.waiting && activateWaitingWorker()) return;
+        if(!navigator.onLine) {
+          setUpdateStatus('Keine Internetverbindung. Bitte verbinde dich und prüfe erneut.','error');
+          return;
+        }
+        if(!swRegistration) {
+          setUpdateStatus('Der Update-Dienst ist noch nicht bereit. Bitte gleich erneut versuchen.','error');
+          return;
+        }
+        if(swRegistration.waiting) {
+          setUpdateStatus('Neues Update gefunden – Installation wird gestartet …','available');
+          activateWaitingWorker();
+          return;
+        }
 
         const registration=swRegistration;
-        showToast('Suche nach einer neuen Version …');
-        await checkForUpdate();
-        if(registration.waiting && activateWaitingWorker()) return;
+        setUpdateStatus('Verbindung zum Update-Server wird geprüft …','checking');
+        const checked=await checkForUpdate();
+        if(!checked) {
+          setUpdateStatus('Update-Prüfung nicht möglich. Prüfe bitte deine Internetverbindung und versuche es erneut.','error');
+          return;
+        }
+        if(registration.waiting) {
+          setUpdateStatus('Neues Update gefunden – Installation wird gestartet …','available');
+          activateWaitingWorker();
+          return;
+        }
 
         const installing=registration.installing;
-        if(installing && installing.state==='installing') {
-          showToast('Neue Version gefunden – Update wird heruntergeladen …');
+        if(installing && installing.state!=='redundant') {
+          setUpdateStatus('Neue Version gefunden – sie wird gerade heruntergeladen und vorbereitet …','available');
           const installed=await waitForWorkerInstall(installing,60000);
-          if(registration.waiting && activateWaitingWorker()) return;
+          if(registration.waiting) {
+            setUpdateStatus('Update ist bereit – Installation wird gestartet …','available');
+            activateWaitingWorker();
+            return;
+          }
           if(!installed || installing.state==='redundant') {
-            showToast('Update konnte nicht installiert werden. Bitte später erneut versuchen.');
+            setUpdateStatus('Das Update konnte nicht vollständig installiert werden. Bitte später erneut versuchen.','error');
             return;
           }
         }
-        if(registration.waiting && activateWaitingWorker()) return;
-        showToast(`Du verwendest bereits Version ${VERSION}.`);
+        if(registration.waiting) {
+          setUpdateStatus('Update ist bereit – Installation wird gestartet …','available');
+          activateWaitingWorker();
+          return;
+        }
+        setUpdateStatus(`Alles aktuell – du verwendest bereits Version ${VERSION}. Es ist kein Update verfügbar.`,'success');
       };
       const startUpdateChecks=()=>{
         if(updateCheckTimer) clearInterval(updateCheckTimer);
