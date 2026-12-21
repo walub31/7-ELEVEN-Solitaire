@@ -43,3 +43,11 @@ LAYOUT-ANPASSUNG
 - Der Titel steht bewusst in zwei Zeilen: 7-Eleven / Solitaire.
 - Die Kartenfronten verwenden das klassische Spielkarten-Seitenverhältnis von 2,5:3,5.
 - Die sichtbaren Kartenabschnitte im Tableau passen sich proportional an die Kartengröße an.
+
+
+KARTEN- UND LOGO-FEINSCHLIFF
+- Die Karten werden innerhalb ihrer 7 Spalten auf 88 % Breite zentriert und bleiben im klassischen 5:7-Seitenverhältnis.
+- Die Monchhichi-Figuren werden mittig und vollständig eingepasst; lokale Kartenbilder sind auch offline verfügbar.
+- Das App-Emblem nutzt die offizielle 7-Eleven-Farb- und Formensprache in einem quadratischen Schildmotiv.
+- Der Weihnachtsgruß ist dezent animiert; kleine rote Herzen schweben auf. Bewegungen werden bei reduzierter Animationseinstellung deaktiviert.
+- Interne Cache-Kennung build6; sichtbare App-Version weiterhin 1.0.0.

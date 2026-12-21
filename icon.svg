@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="88" fill="#00693e"/>
-<path d="M92 34h328c24 0 42 18 42 42v360c0 25-18 42-42 42H92c-24 0-42-17-42-42V76c0-24 18-42 42-42z" fill="#fffdf7"/>
-<path d="M122 112h286l-23 64H137z" fill="#ff6c00"/>
-<path d="M389 112h31v108c-46 33-78 76-101 126h-64c25-87 68-173 134-234z" fill="#ff0017"/>
-<path d="M388 119c-56 49-93 111-116 194" fill="none" stroke="#fffdf7" stroke-width="10" stroke-linecap="round"/>
-<path d="M112 275h288v96H112z" fill="#fffdf7"/>
-<text x="256" y="356" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="67" font-weight="900" letter-spacing="-5" fill="#00693e">ELEVEN</text>
-<path d="M222 378h68v64h-68z" fill="#ff0017"/>
-<circle cx="356" cy="366" r="11" fill="none" stroke="#00693e" stroke-width="5"/><text x="356" y="371" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#00693e">R</text>
+<rect width="512" height="512" rx="86" fill="#00693e"/>
+<rect x="34" y="28" width="444" height="456" rx="54" fill="#fffdf7"/>
+<!-- Original 7-Eleven mark proportions: orange top bar, red curved seven, green ELEVEN wordmark and red lower block. -->
+<path d="M94 91 H397 L361 174 H94 Z" fill="#ff6c00"/>
+<path d="M385 91 H424 V171 C424 196 414 216 392 234 L286 270 H211 C245 207 309 141 385 91 Z" fill="#ed1b2d"/>
+<text x="254" y="352" text-anchor="middle" textLength="312" lengthAdjust="spacingAndGlyphs" font-family="DejaVu Sans,Arial,sans-serif" font-size="72" font-weight="900" letter-spacing="-4" fill="#14734f">ELEVEN</text>
+<path d="M204 374 H307 V458 H204 Z" fill="#ed1b2d"/>
+<circle cx="374" cy="359" r="10" fill="none" stroke="#14734f" stroke-width="5"/>
+<text x="374" y="364" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" font-weight="900" fill="#14734f">R</text>
 </svg>

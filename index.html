@@ -29,8 +29,9 @@
       --three-baht-sheet: url("https://p16-lemon8-cross-sign.tiktokcdn.com/tos-alisg-v-a3e477-sg/o4AIAEoAb0gEVJpfLA0FC0pLf9KD7EFeod4D0M~tplv-tej9nj120t-wap-logo%3AQGtpbm5haXNldmVu%3A1080%3A0.webp?lk3s=66c60501&source=wap_large_logo_image&x-expires=1798502400&x-signature=fwHKnxIG8ICluInoS50v0OfCfH0%3D");
       --muted: #d3e2d9;
       --cw: min(93px, calc((min(100vw, 680px) - 32px) / 7));
-      --ch: calc(var(--cw) * 1.4);
-      --back-ch: clamp(20px, calc(var(--ch) * .38), 44px);
+      --card-w: calc(var(--cw) * .88);
+      --ch: calc(var(--card-w) * 1.4);
+      --back-ch: clamp(18px, calc(var(--ch) * .38), 32px);
       --gap: clamp(2px, .55vw, 3px);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -52,8 +53,16 @@
     .brand-copy { min-width:0; flex:1; }
     .brand-copy h1 { margin:0; font-size:clamp(18px,5.25vw,23px); letter-spacing:.15px; line-height:1.08; font-weight:850; }
     .brand-copy .sub { display:none; }
-    .christmas { color:#f7e5c4; font-size:clamp(9px,2.55vw,11px); text-align:right; line-height:1.35; white-space:normal; flex:none; max-width:43%; }
-    .christmas strong { color:#ffe1a0; display:block; font-size:clamp(10px,2.8vw,12px); }
+    .christmas { position:relative; color:#f7e5c4; font-size:clamp(9px,2.55vw,11px); text-align:right; line-height:1.35; white-space:normal; flex:none; max-width:43%; padding-right:2px; }
+    .christmas strong { color:#ffe1a0; display:block; font-size:clamp(10px,2.8vw,12px); transform-origin:right center; animation:christmas-pop 3.8s ease-in-out infinite; }
+    .christmas .greeting-line { display:block; }
+    .christmas .heart-main { display:inline-block; color:#ed1b2d; margin-left:3px; font-size:1.25em; animation:heart-beat 1.65s ease-in-out infinite; text-shadow:0 0 7px #ed1b2d66; }
+    .christmas .heart-float { position:absolute; right:12px; bottom:-2px; color:#ff3346; font-size:10px; opacity:0; pointer-events:none; animation:heart-float 3.3s ease-out infinite; }
+    .christmas .heart-float.second { right:27px; animation-delay:1.55s; font-size:8px; }
+    @keyframes christmas-pop { 0%,100% { opacity:.9; transform:scale(.985); } 12%,28% { opacity:1; transform:scale(1.035); } 38% { transform:scale(1); } }
+    @keyframes heart-beat { 0%,100% { transform:scale(1); } 14% { transform:scale(1.22); } 28% { transform:scale(1); } 42% { transform:scale(1.14); } 56% { transform:scale(1); } }
+    @keyframes heart-float { 0% { opacity:0; transform:translateY(4px) scale(.7); } 18% { opacity:.9; } 80% { opacity:.7; } 100% { opacity:0; transform:translateY(-25px) scale(1.15); } }
+    @media (prefers-reduced-motion:reduce) { .christmas strong,.christmas .heart-main,.christmas .heart-float { animation:none !important; } }
     .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin:0 0 7px; flex:none; }
     .stat { border:1px solid #ffffff30; background:#052f257d; border-radius:10px; padding:6px 6px; text-align:center; box-shadow:inset 0 1px #ffffff10; }
     .stat .label { display:block; color:#c7ded1; font-size:9px; letter-spacing:1.15px; text-transform:uppercase; }
@@ -75,8 +84,8 @@
     .draw-count { position:absolute; right:3px; bottom:3px; z-index:8; color:#fff4d8; font-size:9px; font-weight:800; text-shadow:0 1px 3px #002; }
     .tableau { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:var(--gap); align-items:start; flex:1; min-height:0; }
     .column { min-width:0; position:relative; min-height:var(--ch); border:1px dashed #e1efdf35; border-radius:7px; }
-    .playing-card { position:absolute; left:0; width:100%; height:var(--ch); border-radius:6px; overflow:hidden; user-select:none; -webkit-user-select:none; box-shadow:0 3px 6px #001d14a8; border:1px solid #e9dfcc; touch-action:none; }
-    .playing-card.face-down { height:var(--back-ch); border:1px solid #f1e2bd; background:linear-gradient(135deg,#0c754e,#064d39); cursor:pointer; }
+    .playing-card { position:absolute; left:6%; width:88%; height:var(--ch); border-radius:7px; overflow:hidden; user-select:none; -webkit-user-select:none; box-shadow:0 3px 6px #001d14a8; border:1px solid #e9dfcc; touch-action:none; }
+    .playing-card.face-down { width:88%; left:6%; height:var(--back-ch); border:1px solid #f1e2bd; background:linear-gradient(135deg,#0c754e,#064d39); cursor:pointer; }
     .playing-card.face-down::before { content:""; position:absolute; inset:3px; border:1px solid #f6e6c6a8; border-radius:3px; }
     .playing-card.face-down::after { content:""; position:absolute; inset:0; display:none; }
     .playing-card.face-down.mini-back::after { content:""; }
@@ -85,22 +94,24 @@
     .playing-card.black { color:#27352f; }
     .playing-card.selected { outline:3px solid #ffd36e; outline-offset:1px; z-index:90 !important; transform:translateY(-3px); box-shadow:0 0 0 3px #f4ba4e55,0 6px 12px #00231899; }
     .playing-card .corner { position:absolute; z-index:4; top:2px; left:2px; display:flex; flex-direction:column; align-items:center; line-height:.9; font-weight:950; text-shadow:0 1px #fff9; background:#fff8e9e8; border-radius:3px; padding:2px 2px 1px; min-width:10px; }
-    .playing-card .rank { font-size:clamp(10px,2.85vw,13px); }
-    .playing-card .suit-mini { font-size:clamp(8px,2.3vw,10px); margin-top:2px; }
+    .playing-card .rank { font-size:clamp(9px,2.65vw,12px); }
+    .playing-card .suit-mini { font-size:clamp(7px,2.1vw,9px); margin-top:2px; }
     .playing-card .corner.bottom { left:auto; top:auto; bottom:2px; right:2px; transform:rotate(180deg); }
-    .stamp-art { position:absolute; inset:3px; background:#fff; border:1px solid #e6d9c3; border-radius:4px; overflow:hidden; }
-    .stamp-art img { width:100%; height:100%; display:block; object-fit:cover; }
-    .stamp-art .coupon-sheet { position:absolute; inset:0; z-index:1; background-repeat:no-repeat; }
+    .stamp-art { position:absolute; inset:4px 5px 5px; background:#fbf5e8; border:1px solid #e6d9c3; border-radius:5px; overflow:hidden; display:grid; place-items:center; }
+    .stamp-art img { width:100%; height:100%; display:block; object-fit:contain; object-position:center center; background:#fbf5e8; }
+    .stamp-art .coupon-sheet { position:absolute; inset:0; z-index:1; background-repeat:no-repeat; background-position:center center; }
+    /* The card face keeps the illustration centered while a small cream strip hides the coupon's printed character name. */
+    .stamp-art::after { content:""; position:absolute; z-index:2; top:0; left:0; right:0; height:12%; background:linear-gradient(180deg,#fbf5e8 0%,#fbf5e8f2 100%); pointer-events:none; }
     .stamp-art .coupon-sheet.one-baht { background-size:1220% 1220%; background-image:var(--one-baht-sheet); background-position:var(--coupon-x) var(--coupon-y); }
     .stamp-art .coupon-sheet.three-baht { background-size:500% 417%; background-image:var(--three-baht-sheet); background-position:var(--coupon-x) var(--coupon-y); }
     .stamp-art .coupon-sheet::after { content:""; position:absolute; inset:0; border:1px solid #fff9; border-radius:3px; pointer-events:none; }
     .stamp-tag { display:none !important; }
     .rank-plaque { display:none !important; }
     .playing-card.face-up .pip-watermark { position:absolute; inset:0; display:grid; place-items:center; font-size:15px; opacity:.13; pointer-events:none; }
-    .slot .playing-card { position:absolute; inset:0; width:100%; height:var(--ch); }
-    .waste-slot .playing-card { width:100%; }
-    .waste-slot .playing-card.fan { left:0; }
-    .column .playing-card { left:0; }
+    .slot .playing-card { position:absolute; top:0; left:6%; width:88%; height:var(--ch); }
+    .waste-slot .playing-card { width:88%; }
+    .waste-slot .playing-card.fan { left:6%; }
+    .column .playing-card { left:6%; width:88%; }
     .empty-note { position:absolute; inset:0; display:grid; place-items:center; font-size:17px; color:#e7ecd38a; pointer-events:none; }
     .bottom-note { color:#e0eee4; text-align:center; font-size:10px; padding:6px 3px 0; line-height:1.35; flex:none; }
     .footer { margin-top:5px; color:#d1e4d7b8; font-size:10px; text-align:center; letter-spacing:.3px; padding-bottom:1px; flex:none; }
@@ -138,7 +149,7 @@
       <div class="brand-copy">
         <h1>7-Eleven<br>Solitaire</h1>
       </div>
-      <div class="christmas"><strong>Frohe Weihnachten, Sandra!</strong>Eine Erinnerung an unseren gemeinsamen Urlaub in Thailand ♥</div>
+      <div class="christmas"><strong>Frohe Weihnachten, Sandra!</strong><span class="greeting-line">Eine Erinnerung an unseren gemeinsamen Urlaub in Thailand <span class="heart-main">♥</span></span><i class="heart-float">♥</i><i class="heart-float second">♥</i></div>
     </header>
 
     <section class="stats" aria-label="Spielstatistik">
@@ -224,11 +235,11 @@
     const SYMBOL = {hearts:'♥',diamonds:'♦',clubs:'♣',spades:'♠'};
     const RED = new Set(['hearts','diamonds']);
     const ART = [
-      'monchhichi_sunglasses.jpg',
-      'monchhichi_hearts.jpg',
-      'monchhichi_smile.jpg',
-      'monchhichi_bow.jpg',
-      'monchhichi_hat.jpg'
+      'card_art_sunglasses.jpg',
+      'card_art_hearts.jpg',
+      'card_art_smile.jpg',
+      'card_art_bow.jpg',
+      'card_art_hat.jpg'
     ];
     // Öffentliche Fotos der echten 2026er 7-Eleven-Monchhichi-Couponbögen.
     // Die Bilder werden beim ersten Online-Aufruf vom Service Worker zwischengespeichert.
