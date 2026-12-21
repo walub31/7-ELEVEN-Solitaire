@@ -1,5 +1,5 @@
 7-Eleven Solitaire
-Version 1.4.0 | © 2026 7-Eleven Solitaire
+Version 1.5.0 | © 2026 7-Eleven Solitaire
 
 SPIELEN
 - index.html in einem aktuellen Browser öffnen.
@@ -9,17 +9,26 @@ SPIELEN
 SPIELINHALT
 - Klassisches Klondike-Solitaire mit 52 Karten.
 - Ziehmodus mit 1 oder 3 Karten.
-- Rückgängig, Tipp-Funktion direkt in der Hauptsteuerung, Regeln/FAQ im Einstellungsmenü und automatisches Speichern.
+- Drag-and-Drop mit Finger oder Maus; alternativ Karte antippen und Zielfeld antippen.
+- Ganze offene Kartenfolgen können gemeinsam verschoben werden.
+- Rückgängig, Tipp-Funktion in der Hauptsteuerung, Regeln & FAQ im Einstellungsmenü.
 - Kein Ton, ausschließlich Deutsch.
 - 52 individuelle Sammelmarken-Motive: Jede Karte erhält ein anderes Bild.
-- 7-Eleven-Farben und Emblem auf dem Nachziehstapel; die verdeckten Tableau-Karten haben orange/rote Streifen.
+- 7-Eleven-Farben und Emblem auf dem Nachziehstapel; verdeckte Tableau-Karten haben einen schmalen orange-roten Mittelstreifen.
 - Weihnachtsgruß für Sandra mit Lichterkette und Herz-Animation; antippbar ein-/ausblendbar.
+
+KLONDIKE-REGELN
+- Tableau: absteigend und abwechselnd rot/schwarz (z. B. rote 5 auf schwarze 6).
+- Auf eine leere Tableau-Spalte darf nur ein König oder eine gültige Kartenfolge mit König am Anfang.
+- Aufgedeckte Kartenfolgen müssen vollständig offen, absteigend und farblich abwechselnd sein.
+- Zielstapel beginnen mit dem Ass und steigen in derselben Kartenfarbe bis zum König.
+- Drei-Karten-Modus legt drei Karten in Reihenfolge auf den Ablagestapel; nur die oberste ist spielbar.
 
 SPEICHERN
 - Spielstand, Zugverlauf und Spielzeit werden in localStorage gespeichert.
 - Beim erneuten Öffnen wird der letzte Spielstand wiederhergestellt.
 - Speichern erfolgt nach Spielzügen, regelmäßig während des Spiels sowie beim Wechsel in den Hintergrund und beim Verlassen.
-- Die vorhandenen Spielstände aus Version 1.0.0 bleiben kompatibel.
+- Vorhandene Spielstände aus Version 1.0.0 bleiben kompatibel.
 
 GITHUB PAGES
 1. Alle Dateien aus diesem Ordner in das Stammverzeichnis des GitHub-Repositories hochladen.
@@ -28,13 +37,13 @@ GITHUB PAGES
 4. Auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen.
 
 UPDATES
-- Sichtbare Version: 1.4.0 (wird im Einstellungsmenü angezeigt).
-- Interne Cache-Kennung: 7eleven-solitaire-v1.4.0-build1.
+- Sichtbare Version: 1.5.0 (wird im Einstellungsmenü angezeigt).
+- Interne Cache-Kennung: 7eleven-solitaire-v1.5.0-build1.
 - Die App prüft beim Start und beim Zurückkehren in den Vordergrund auf neue Versionen.
 - Solange die App geöffnet und sichtbar ist, wird alle 30 Sekunden nach Updates gesucht.
-- Der Update-Check umgeht den HTTP-Cache für die Service-Worker-Datei (updateViaCache: none).
+- Die Service-Worker-Datei wird mit updateViaCache: none aktualisiert.
 - Ein gefundenes Update erscheint als Hinweis oben im Spiel. Antippen installiert die neue Version und lädt die App neu.
-- Beim Installieren wird die neue index.html mit einem Versionsparameter frisch abgerufen; so wird kein veralteter HTTP-Cache in den neuen App-Cache übernommen.
+- Beim Installieren wird die neue index.html mit einem Versionsparameter frisch abgerufen.
 - Der Service Worker lädt alle 52 Kartenbilder vorab und hält sie offline verfügbar.
 - Die bisherige Home-Bildschirm-Verknüpfung bleibt bestehen; sie muss nicht für jedes Update neu erstellt werden.
 
@@ -42,23 +51,10 @@ KARTENMOTIVE / HINWEIS
 - Die 52 Bilddateien card-01.jpg bis card-52.jpg sind eigens gestaltete Sammelmarken-Illustrationen für diese Spielversion. Sie sind voneinander verschieden, aber keine offiziellen 7-Eleven- oder Monchhichi-Coupon-Reproduktionen.
 - Dies ist eine eigenständige Solitaire-Umsetzung und keine offizielle 7-Eleven-Anwendung.
 
-
-VERSION 1.2.0 — UPDATE-ERKENNUNG
-- Automatische Prüfung beim App-Start, bei pageshow/focus, nach Wiederherstellung der Verbindung und beim Zurückkehren aus dem Hintergrund.
-- Wiederholte Prüfung alle 30 Sekunden, solange die App sichtbar ist.
-- Update-Hinweis oben; ein Antippen aktiviert die wartende Service-Worker-Version und lädt die App neu.
-
-
-VERSION 1.3.0 — EINSTELLUNGEN & KARTENRÜCKSEITEN
-- Neues Zahnrad oben rechts öffnet das Einstellungsmenü.
-- Im Menü: installierte Versionsnummer, manuelle Update-Prüfung und Regeln/FAQ.
-- Verdeckte Tableau-Karten erhielten einen orange-roten Mittelstreifen. Der Nachziehstapel behält sein 7-Eleven-Emblem.
-- Fußzeile: © 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED.
-
-
-VERSION 1.4.0 — TIPP & EINSTELLUNGEN
-- Die Tipp-Funktion befindet sich wieder direkt in der Hauptsteuerung.
-- Einstellungen enthalten nur installierte Version, manuelle Update-Prüfung und Regeln & FAQ.
-- Der erklärende Text zur automatischen Update-Suche wurde entfernt.
-- Tableau-Kartenrückseiten zeigen einen einzelnen schmalen orange-roten Mittelstreifen.
-- Interne PWA-Cache-Version auf 1.4.0 erhöht.
+VERSIONSHISTORIE
+1.0.0 — Grundspiel: Klondike, Spielaufbau, Regeln/FAQ, Speicherung und erstes 7-Eleven-Kartenmotiv.
+1.1.0 — 52 individuelle Kartenmotive und Copyright-Fußzeile.
+1.2.0 — automatische PWA-Update-Erkennung beim Start, Vordergrundwechsel, Online-Rückkehr und alle 30 Sekunden.
+1.3.0 — Einstellungsmenü mit Versionsanzeige, manueller Update-Prüfung und Regeln/FAQ; überarbeitete Kartenrückseiten.
+1.4.0 — Tipp-Funktion zurück in die Hauptsteuerung; vereinfachtes Einstellungsmenü und schmaler Tableau-Streifen.
+1.5.0 — zentriertes SVG-Zahnrad; strengere Prüfung kompletter Kartenfolgen; erweiterte Tipp-Suche einschließlich Ablagestapel und Foundation; Pointer Capture für zuverlässigeres Ziehen.

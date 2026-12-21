@@ -1,10 +1,18 @@
 7-Eleven Solitaire
-Version 1.4.0
+Version 1.5.0
 © 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED
 
-Änderungen in Version 1.4.0:
-- Tipp-Funktion zurück in die Hauptsteuerung des Spiels verschoben.
-- Einstellungsmenü vereinfacht: installierte Version, manuelle Update-Prüfung und Regeln & FAQ bleiben.
-- Erklärungstext zur automatischen Update-Suche aus dem Einstellungsmenü entfernt.
-- Verdeckte Tableau-Karten zeigen jetzt einen einzelnen schmalen orange-roten Mittelstreifen in der Größe des schmalen Akzentstreifens am Nachziehstapel.
-- PWA-Service-Worker- und Cache-Version auf 1.4.0 angehoben.
+Änderungen in Version 1.5.0:
+- Zahnrad-Symbol als zentriertes SVG statt Emoji für saubere Ausrichtung.
+- Klondike-Zugprüfung erweitert: ganze offene Kartenfolgen werden vor dem Verschieben auf absteigende Reihenfolge und abwechselnde Farben geprüft.
+- Tipp-Suche erkennt legale Züge vom Ablagestapel und von Zielstapeln auf Tableau-Spalten und prüft gültige Kartenfolgen.
+- Drag-and-Drop erhält Pointer Capture, sofern vom Browser unterstützt, damit Fingerbewegungen zuverlässiger verfolgt werden.
+- PWA-Service-Worker- und Cache-Version auf 1.5.0 angehoben.
+
+Versionshistorie:
+1.0.0 Grundspiel
+1.1.0 52 individuelle Kartenmotive
+1.2.0 automatische PWA-Update-Erkennung
+1.3.0 Einstellungsmenü, Versionsanzeige und Kartenrückseiten
+1.4.0 Tipp-Funktion in der Hauptsteuerung und vereinfachte Einstellungen
+1.5.0 Klondike-Regelprüfung, Tipp-Verbesserung und Drag-and-Drop-Härtung

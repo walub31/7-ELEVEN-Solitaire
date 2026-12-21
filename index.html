@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#0c4d39">
-  <meta name="description" content="7-Eleven Solitaire – klassisches Klondike im Thailand-Look.">
+  <meta name="description" content="7-Eleven Solitaire – klassisches Klondike im Thailand-Look, Version 1.5.0.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="7-Eleven Solitaire">
@@ -46,7 +46,8 @@
     button { font: inherit; }
     #app { min-height: 100svh; height: 100svh; display:flex; flex-direction:column; padding: max(4px, env(safe-area-inset-top)) 4px max(5px, env(safe-area-inset-bottom)); max-width: 680px; width:100%; margin: 0 auto; gap:0; }
     .topbar { display:flex; align-items:center; gap:8px; padding:3px 1px 7px; flex:none; }
-    .settings-btn { flex:none; width:36px; height:36px; display:grid; place-items:center; border:1px solid #ffffff45; border-radius:11px; color:#fff4d8; background:#ffffff16; font-size:22px; line-height:1; box-shadow:0 2px 6px #001c1450; }
+    .settings-btn { flex:none; width:38px; height:38px; padding:0; display:grid; place-items:center; border:1px solid #ffffff45; border-radius:11px; color:#fff4d8; background:#ffffff16; box-shadow:0 2px 6px #001c1450; }
+    .settings-btn svg { display:block; width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
     .settings-btn:active { transform:rotate(24deg) scale(.96); background:#ffffff2a; }
     .brand-mark { width:52px; height:52px; flex:none; border-radius:11px; background:#00693e; display:block; object-fit:cover; box-shadow:0 3px 10px #001c1466; border:1px solid #ffffff85; }
     .brand-mark svg { width:100%; height:100%; }
@@ -171,7 +172,7 @@
       <div class="brand-copy">
         <h1>7-Eleven Solitaire</h1>
       </div>
-      <button class="settings-btn" id="openSettings" type="button" aria-label="Einstellungen öffnen" title="Einstellungen">⚙</button>
+      <button class="settings-btn" id="openSettings" type="button" aria-label="Einstellungen öffnen" title="Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8.1a3.9 3.9 0 1 0 0 7.8 3.9 3.9 0 0 0 0-7.8Z"/><path d="m19.4 13.5 1.1.9-1.1 1.9-1.4-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.5h-2.2l-.4-1.4a7.7 7.7 0 0 1-1.7 0l-.7 1.3-2-.9.3-1.5a7.8 7.8 0 0 1-1.2-1.3l-1.5.2-.8-2.1 1.2-.8a7.8 7.8 0 0 1-.1-1.7l-1.3-.7.8-2 1.5.3a7.8 7.8 0 0 1 1.3-1.2l-.2-1.5 2.1-.8.8 1.2a7.8 7.8 0 0 1 1.7-.1l.7-1.3 2 .8-.3 1.5a7.8 7.8 0 0 1 1.2 1.3l1.5-.2.8 2.1-1.2.8a7.8 7.8 0 0 1 .1 1.7Z"/></svg></button>
     </header>
 
     <section class="stats" aria-label="Spielstatistik">
@@ -226,7 +227,7 @@
   <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal settings-modal">
       <h2 id="settingsTitle">Einstellungen</h2>
-      <div class="settings-version"><span>Installierte Version</span><strong id="appVersion">1.4.0</strong></div>
+      <div class="settings-version"><span>Installierte Version</span><strong id="appVersion">1.5.0</strong></div>
       <p class="settings-copyright">© 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED</p>
       <div class="settings-actions">
         <button class="tool-btn primary" id="checkUpdatesNow" type="button">↻　Auf Updates prüfen</button>
@@ -278,7 +279,7 @@
   <script>
   (() => {
     'use strict';
-    const VERSION = '1.4.0';
+    const VERSION = '1.5.0';
     const SAVE_KEY = 'sevenElevenSolitaire.save.v1';
     const UI_SAVE_KEY = 'sevenElevenSolitaire.ui.v1';
     const BEST_KEY = 'sevenElevenSolitaire.best.v1';
@@ -471,15 +472,25 @@
       if(selected.pile==='foundation') return [game.foundations[selected.suit].pop()];
       return [];
     }
+    function isValidFaceUpRun(cards) {
+      if(!Array.isArray(cards) || !cards.length || cards.some(card=>!card || !card.faceUp)) return false;
+      for(let i=0;i<cards.length-1;i++) {
+        const lower=cards[i], upper=cards[i+1];
+        if(lower.rank!==upper.rank+1 || RED.has(lower.suit)===RED.has(upper.suit)) return false;
+      }
+      return true;
+    }
     function canPlaceOnTableau(card,targetPile) {
+      if(!card || !Array.isArray(targetPile)) return false;
       if(!targetPile.length) return card.rank===13;
       const top=targetPile[targetPile.length-1];
       const opposite=RED.has(top.suit)!==RED.has(card.suit);
       return top.faceUp && opposite && top.rank===card.rank+1;
     }
     function tryMoveToTableau(columnIndex) {
-      if(!selected) return false;
-      const moving=sourceCards(); if(!moving.length) return false;
+      if(!selected || !Number.isInteger(columnIndex) || columnIndex<0 || columnIndex>6) return false;
+      const moving=sourceCards();
+      if(!isValidFaceUpRun(moving)) return false;
       if(selected.pile==='tableau' && selected.column===columnIndex) return false;
       const target=game.tableau[columnIndex];
       if(!canPlaceOnTableau(moving[0],target)) return false;
@@ -489,7 +500,7 @@
       if(!selected) return false;
       const moving=sourceCards(); if(moving.length!==1) return false;
       const card=moving[0], pile=game.foundations[suit];
-      if(card.suit!==suit) return false;
+      if(!card.faceUp || !pile || card.suit!==suit) return false;
       if(pile.length===0 ? card.rank!==1 : pile[pile.length-1].rank+1!==card.rank) return false;
       if(selected.pile==='foundation' && selected.suit===suit) return false;
       pushHistory(); const [moved]=removeSelectedCards(); moved.faceUp=true; pile.push(moved); saveMove(); return true;
@@ -587,6 +598,7 @@
       if(!cardEl || !cardEl.dataset.pile) return;
       const source=sourceFromCardElement(cardEl); if(!source) return;
       dragState={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,x:event.clientX,y:event.clientY,source,element:cardEl,started:false,ghost:null};
+      try { cardEl.setPointerCapture(event.pointerId); } catch(e) { /* pointer capture is optional on older browsers */ }
     }, {passive:true});
     document.addEventListener('pointermove', event=>{
       if(!dragState || event.pointerId!==dragState.pointerId) return;
@@ -624,44 +636,63 @@
     }, {passive:true});
 
     function findHint() {
-      // 1) A free foundation move from the waste or tableau top.
-      const candidateSources=[];
-      if(game.waste.length) candidateSources.push({pile:'waste',card:game.waste[game.waste.length-1]});
+      // 1) Foundation moves from waste and tableau top cards.
+      const foundationSources=[];
+      if(game.waste.length) foundationSources.push({pile:'waste',card:game.waste[game.waste.length-1]});
       game.tableau.forEach((col,i)=>{
         if(col.length) {
           const top=col[col.length-1];
-          if(!top.faceUp) return;
-          candidateSources.push({pile:'tableau',column:i,index:col.length-1,card:top});
+          if(top.faceUp) foundationSources.push({pile:'tableau',column:i,index:col.length-1,card:top});
         }
       });
-      for(const src of candidateSources) {
+      for(const src of foundationSources) {
         const c=src.card, f=game.foundations[c.suit];
         if((f.length===0 && c.rank===1)||(f.length && f[f.length-1].rank+1===c.rank)) return {src,dest:'foundation',suit:c.suit};
       }
-      // 2) Reveal a face-down card when it is on top.
+
+      // 2) Waste-to-tableau transfers (previously omitted from the hint search).
+      if(game.waste.length) {
+        const card=game.waste[game.waste.length-1];
+        for(let d=0;d<7;d++) if(canPlaceOnTableau(card,game.tableau[d])) {
+          return {src:{pile:'waste',card,cardId:card.id},dest:'tableau',column:d};
+        }
+      }
+
+      // 3) A foundation top card may be moved back to the tableau when useful.
+      for(const suit of SUITS) {
+        const pile=game.foundations[suit];
+        if(!pile.length) continue;
+        const card=pile[pile.length-1];
+        for(let d=0;d<7;d++) if(canPlaceOnTableau(card,game.tableau[d])) {
+          return {src:{pile:'foundation',suit,card,cardId:card.id},dest:'tableau',column:d};
+        }
+      }
+
+      // 4) Prefer tableau moves that uncover a hidden card or fill an empty column.
+      const tableauMoves=[];
+      for(let sourceCol=0;sourceCol<7;sourceCol++) {
+        const cards=game.tableau[sourceCol];
+        for(let index=0;index<cards.length;index++) {
+          const moving=cards.slice(index);
+          if(!isValidFaceUpRun(moving)) continue;
+          for(let destCol=0;destCol<7;destCol++) {
+            if(destCol===sourceCol || !canPlaceOnTableau(moving[0],game.tableau[destCol])) continue;
+            const reveals=index>0 && !cards[index-1].faceUp;
+            const fillsEmpty=game.tableau[destCol].length===0;
+            const move={src:{pile:'tableau',column:sourceCol,index,card:moving[0],cardId:moving[0].id},dest:'tableau',column:destCol};
+            if(reveals || fillsEmpty) return move;
+            tableauMoves.push(move);
+          }
+        }
+      }
+      if(tableauMoves.length) return tableauMoves[0];
+
+      // 5) A face-down card is only exposed by a legal move, so this is a fallback hint.
       for(let i=0;i<7;i++) {
         const col=game.tableau[i];
         if(col.length && !col[col.length-1].faceUp) return {flip:true,column:i};
       }
-      // 3) Find a tableau transfer that reveals a hidden card or creates space.
-      for(const srcCol of game.tableau) {
-        for(let i=0;i<srcCol.length;i++) {
-          const c=srcCol[i]; if(!c.faceUp) continue;
-          for(let d=0;d<7;d++) {
-            if(game.tableau[d]===srcCol) continue;
-            if(canPlaceOnTableau(c,game.tableau[d])) {
-              const reveals=i===0 || !srcCol[i-1]?.faceUp;
-              if(reveals || game.tableau[d].length===0) return {src:{pile:'tableau',column:game.tableau.indexOf(srcCol),index:i,card:c},dest:'tableau',column:d};
-            }
-          }
-        }
-      }
-      // 4) Any legal tableau move.
-      for(let i=0;i<7;i++) {
-        const col=game.tableau[i]; if(!col.length) continue;
-        const c=col[col.length-1]; if(!c.faceUp) continue;
-        for(let d=0;d<7;d++) if(d!==i && canPlaceOnTableau(c,game.tableau[d])) return {src:{pile:'tableau',column:i,index:col.length-1,card:c},dest:'tableau',column:d};
-      }
+      // 6) If no card move is available, draw or recycle the stock.
       if(game.stock.length || game.waste.length) return {draw:true};
       return null;
     }
