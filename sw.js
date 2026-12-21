@@ -1,4 +1,4 @@
-const CACHE_NAME = '7eleven-solitaire-v1.0.0-build7';
+const CACHE_NAME = '7eleven-solitaire-v1.0.0-build8';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-512.png', './apple-touch-icon.png', './monchhichi_sunglasses.jpg', './monchhichi_hearts.jpg', './monchhichi_smile.jpg', './monchhichi_bow.jpg', './monchhichi_hat.jpg', './card_art_sunglasses.jpg', './card_art_hearts.jpg', './card_art_smile.jpg', './card_art_bow.jpg', './card_art_hat.jpg', './card_face_sunglasses.jpg', './card_face_hearts.jpg', './card_face_smile.jpg', './card_face_bow.jpg', './card_face_hat.jpg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(FILES)));

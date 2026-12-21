@@ -33,3 +33,12 @@ BEDIENUNG
 
 HINWEIS
 Dies ist eine eigenständige, private Solitaire-Umsetzung und keine offizielle 7-Eleven- oder Monchhichi-Anwendung.
+
+
+FEINSCHLIFF & SPEICHERUNG (intern build8)
+- Weihnachtsgruß: zentrierter Titel mit symmetrisch aufploppenden Herzen links und rechts.
+- Erinnerungszeile: größerer roter Herz-Akzent und kleines 7-Eleven-Emblem am rechten Ende.
+- Kartenbilder: engere, mittige Vollflächen-Crops; die Sammelillustrationen füllen die abgerundete Kartenfläche bis nahe an den Rand.
+- Auto-Save: Spielstand, Zugverlauf und Spielzeit werden laufend gespeichert; beim erneuten Öffnen wird der letzte Spielstand geladen. Beim Wechsel in den Hintergrund und beim Schließen wird zusätzlich gespeichert.
+- Die Ein-/Ausklapp-Einstellung des Weihnachtsgrußes wird ebenfalls gespeichert.
+- Sichtbare Versionsnummer bleibt 1.0.0. Interne Cache-Kennung: build8.

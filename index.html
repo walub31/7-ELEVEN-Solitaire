@@ -51,7 +51,7 @@
     .brand-copy { min-width:0; flex:1; }
     .brand-copy h1 { margin:0; font-size:clamp(18px,5.4vw,27px); letter-spacing:0; line-height:1.05; font-weight:850; white-space:nowrap; }
     .brand-copy .sub { display:none; }
-    .christmas-panel { position:relative; display:block; flex:none; width:100%; overflow:hidden; margin:4px 0 0; padding:17px 10px 7px; color:#f7e5c4; text-align:center; line-height:1.25; border:1px solid #f2d89a55; border-radius:11px; background:linear-gradient(100deg,#063d2c65,#0b704866,#063d2c65); box-shadow:inset 0 1px #ffffff18,0 2px 6px #001c1450; cursor:pointer; }
+    .christmas-panel { position:relative; display:block; flex:none; width:100%; overflow:hidden; margin:4px 0 0; padding:16px 9px 8px; color:#f7e5c4; text-align:center; line-height:1.2; border:1px solid #f2d89a55; border-radius:11px; background:linear-gradient(100deg,#063d2c65,#0b704866,#063d2c65); box-shadow:inset 0 1px #ffffff18,0 2px 6px #001c1450; cursor:pointer; }
     .christmas-panel:active { transform:scale(.995); }
     .christmas-lights { position:absolute; left:12px; right:12px; top:3px; height:12px; display:flex; align-items:flex-start; justify-content:space-between; pointer-events:none; }
     .christmas-lights::before { content:""; position:absolute; top:3px; left:0; right:0; height:5px; border-top:1px solid #e8d6a77a; border-radius:50%; }
@@ -59,11 +59,18 @@
     .christmas-lights i:nth-child(3n+2) { background:#ff4455; box-shadow:0 0 7px #ff4455bb; animation-delay:.35s; }
     .christmas-lights i:nth-child(3n) { background:#8ce0a7; box-shadow:0 0 7px #8ce0a7bb; animation-delay:.7s; }
     .christmas-open { display:block; }
-    .christmas-open strong { display:block; color:#ffe1a0; font-size:clamp(13px,3.8vw,17px); font-weight:850; transform-origin:center; animation:christmas-pop 3.8s ease-in-out infinite; }
-    .christmas-open .greeting-line { display:block; margin-top:2px; font-size:clamp(10px,3vw,13px); }
-    .christmas-heart { display:inline-block; margin-left:5px; color:#ff263d; font-size:1.75em; line-height:.7; vertical-align:-.1em; animation:heart-beat 1.45s ease-in-out infinite; text-shadow:0 0 9px #ff1b3c99; }
-    .christmas-floater { position:absolute; right:9%; bottom:10px; color:#ff3346; font-size:13px; opacity:0; pointer-events:none; animation:heart-float 3.4s ease-out infinite; }
-    .christmas-floater.second { right:19%; animation-delay:1.6s; font-size:10px; }
+    .christmas-greeting-row { display:grid; grid-template-columns:29px minmax(0,1fr) 29px; align-items:center; gap:4px; width:100%; }
+    .christmas-greeting-row strong { display:block; min-width:0; color:#ffe1a0; font-size:clamp(13px,3.8vw,17px); font-weight:850; white-space:nowrap; transform-origin:center; animation:christmas-pop 3.8s ease-in-out infinite; }
+    .christmas-side-hearts { position:relative; display:block; width:27px; height:19px; justify-self:center; pointer-events:none; }
+    .christmas-side-hearts i { position:absolute; bottom:0; color:#ff263d; font-style:normal; opacity:0; text-shadow:0 0 8px #ff1b3c99; animation:side-heart-pop 2.8s ease-out infinite; }
+    .christmas-side-hearts i:nth-child(1) { left:1px; font-size:11px; animation-delay:0s; }
+    .christmas-side-hearts i:nth-child(2) { left:10px; bottom:3px; font-size:8px; animation-delay:.8s; }
+    .christmas-side-hearts i:nth-child(3) { right:0; font-size:10px; animation-delay:1.55s; }
+    .christmas-memory-row { display:flex; align-items:center; justify-content:center; gap:6px; margin-top:3px; min-width:0; }
+    .christmas-memory-text { flex:0 1 auto; min-width:0; color:#f7e5c4; font-size:clamp(9px,2.65vw,12px); line-height:1.2; text-align:center; }
+    .christmas-heart { display:inline-block; flex:none; color:#ff263d; font-size:23px; line-height:1; animation:heart-beat 1.45s ease-in-out infinite; text-shadow:0 0 9px #ff1b3c99; }
+    .christmas-mini-brand { display:block; flex:none; width:21px; height:21px; object-fit:contain; border-radius:4px; box-shadow:0 1px 3px #001a1366; }
+    .christmas-floater { display:none; }
     .christmas-collapsed { display:none; color:#ffe1a0; font-size:11px; font-weight:800; letter-spacing:.25px; }
     .christmas-collapsed b { color:#ff263d; font-size:1.4em; vertical-align:-.1em; }
     .christmas-panel.collapsed { padding:7px 10px; background:#06432f88; }
@@ -71,9 +78,10 @@
     .christmas-panel.collapsed .christmas-collapsed { display:block; }
     @keyframes christmas-pop { 0%,100% { opacity:.92; transform:scale(.99); } 12%,28% { opacity:1; transform:scale(1.035); } 38% { transform:scale(1); } }
     @keyframes heart-beat { 0%,100% { transform:scale(1); } 14% { transform:scale(1.28); } 28% { transform:scale(1); } 42% { transform:scale(1.17); } 56% { transform:scale(1); } }
-    @keyframes heart-float { 0% { opacity:0; transform:translateY(5px) scale(.7); } 18% { opacity:.9; } 80% { opacity:.7; } 100% { opacity:0; transform:translateY(-28px) scale(1.2); } }
+    @keyframes side-heart-pop { 0% { opacity:0; transform:translateY(4px) scale(.65); } 18% { opacity:.95; } 74% { opacity:.8; } 100% { opacity:0; transform:translateY(-13px) scale(1.15); } }
     @keyframes light-twinkle { from { opacity:.45; filter:brightness(.85); } to { opacity:1; filter:brightness(1.45); } }
-    @media (prefers-reduced-motion:reduce) { .christmas-open strong,.christmas-heart,.christmas-floater,.christmas-lights i { animation:none !important; } }
+    @media (prefers-reduced-motion:reduce) { .christmas-greeting-row strong,.christmas-heart,.christmas-side-hearts i,.christmas-lights i { animation:none !important; } }
+    @media (max-width:360px) { .christmas-greeting-row { grid-template-columns:23px minmax(0,1fr) 23px; gap:2px; } .christmas-memory-row { gap:4px; } .christmas-memory-text { font-size:9px; } .christmas-heart { font-size:20px; } .christmas-mini-brand { width:18px; height:18px; } }
     .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin:0 0 7px; flex:none; }
     .stat { border:1px solid #ffffff30; background:#052f257d; border-radius:10px; padding:6px 6px; text-align:center; box-shadow:inset 0 1px #ffffff10; }
     .stat .label { display:block; color:#c7ded1; font-size:9px; letter-spacing:1.15px; text-transform:uppercase; }
@@ -108,9 +116,9 @@
     .playing-card .rank { font-size:clamp(9px,2.65vw,12px); }
     .playing-card .suit-mini { font-size:clamp(7px,2.1vw,9px); margin-top:2px; }
     .playing-card .corner.bottom { left:auto; top:auto; bottom:2px; right:2px; transform:rotate(180deg); }
-    .stamp-art { position:absolute; inset:4px 5px 5px; background:#fbf5e8; border:1px solid #e6d9c3; border-radius:5px; overflow:hidden; display:grid; place-items:center; }
+    .stamp-art { position:absolute; inset:1px; background:#fbf5e8; border:0; border-radius:6px; overflow:hidden; display:grid; place-items:center; }
     .stamp-art img { width:100%; height:100%; display:block; object-fit:cover; object-position:center center; background:#fbf5e8; }
-    .stamp-art::after { content:""; position:absolute; inset:0; border:1px solid #ffffff99; border-radius:4px; pointer-events:none; }
+    .stamp-art::after { content:""; position:absolute; inset:0; border:1px solid #ffffff66; border-radius:5px; pointer-events:none; }
     .stamp-tag { display:none !important; }
     .rank-plaque { display:none !important; }
     .playing-card.face-up .pip-watermark { position:absolute; inset:0; display:grid; place-items:center; font-size:15px; opacity:.13; pointer-events:none; }
@@ -187,8 +195,18 @@
 
     <button class="christmas-panel" id="christmasToggle" type="button" aria-expanded="true" aria-label="Weihnachtsgruß ein- oder ausblenden">
       <span class="christmas-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-      <span class="christmas-open"><strong>Frohe Weihnachten, Sandra!</strong><span class="greeting-line">Eine Erinnerung an unseren gemeinsamen Urlaub in Thailand <b class="christmas-heart">♥</b></span></span>
-      <span class="christmas-floater" aria-hidden="true">♥</span><span class="christmas-floater second" aria-hidden="true">♥</span>
+      <span class="christmas-open">
+        <span class="christmas-greeting-row">
+          <span class="christmas-side-hearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i></span>
+          <strong>Frohe Weihnachten, Sandra!</strong>
+          <span class="christmas-side-hearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i></span>
+        </span>
+        <span class="christmas-memory-row">
+          <span class="christmas-memory-text">Eine Erinnerung an unseren gemeinsamen Urlaub in Thailand</span>
+          <b class="christmas-heart" aria-hidden="true">♥</b>
+          <img class="christmas-mini-brand" src="icon.svg" alt="7-Eleven">
+        </span>
+      </span>
       <span class="christmas-collapsed">Weihnachtsgruß anzeigen <b>♥</b></span>
     </button>
     <div class="bottom-note">Karten direkt mit dem Finger ziehen oder antippen und das Zielfeld auswählen.</div>
@@ -241,6 +259,7 @@
     'use strict';
     const VERSION = '1.0.0';
     const SAVE_KEY = 'sevenElevenSolitaire.save.v1';
+    const UI_SAVE_KEY = 'sevenElevenSolitaire.ui.v1';
     const BEST_KEY = 'sevenElevenSolitaire.best.v1';
     const SUITS = ['hearts','diamonds','clubs','spades'];
     const SYMBOL = {hearts:'♥',diamonds:'♦',clubs:'♣',spades:'♠'};
@@ -284,7 +303,7 @@
     }
     function saveGame() {
       if(!game) return;
-      try { localStorage.setItem(SAVE_KEY,JSON.stringify({game,history})); } catch(e) { /* private browsing can disable storage */ }
+      try { localStorage.setItem(SAVE_KEY,JSON.stringify({game,history,savedAt:Date.now()})); } catch(e) { /* private browsing can disable storage */ }
     }
     function loadGame() {
       try {
@@ -294,6 +313,17 @@
         }
       } catch(e) { /* damaged save is ignored */ }
       return false;
+    }
+    function saveUiPrefs() {
+      try { localStorage.setItem(UI_SAVE_KEY,JSON.stringify({christmasCollapsed:$('christmasToggle').classList.contains('collapsed')})); } catch(e) { /* UI preference is optional */ }
+    }
+    function loadUiPrefs() {
+      try {
+        const prefs=JSON.parse(localStorage.getItem(UI_SAVE_KEY)||'null');
+        const collapsed=!!prefs?.christmasCollapsed;
+        $('christmasToggle').classList.toggle('collapsed',collapsed);
+        $('christmasToggle').setAttribute('aria-expanded',String(!collapsed));
+      } catch(e) { /* keep the default expanded greeting */ }
     }
     function pushHistory() {
       history.push(deepCopy(game));
@@ -659,7 +689,11 @@
     $('christmasToggle').addEventListener('click',()=>{
       const collapsed=$('christmasToggle').classList.toggle('collapsed');
       $('christmasToggle').setAttribute('aria-expanded',String(!collapsed));
+      saveUiPrefs();
     });
+    loadUiPrefs();
+    window.addEventListener('pagehide',()=>{ saveGame(); saveUiPrefs(); });
+    document.addEventListener('visibilitychange',()=>{ if(document.hidden) { saveGame(); saveUiPrefs(); } });
     $('winNew').addEventListener('click',()=>{ closeModal('winModal'); makeNewGame(game?.drawMode||1); });
     ['rulesModal','confirmModal','winModal'].forEach(id=>$(id).addEventListener('click',e=>{ if(e.target.id===id) closeModal(id); }));
 
