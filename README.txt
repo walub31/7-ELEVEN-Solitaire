@@ -1,5 +1,5 @@
 7-Eleven Solitaire
-Version 1.3.0 | © 2026 7-Eleven Solitaire
+Version 1.4.0 | © 2026 7-Eleven Solitaire
 
 SPIELEN
 - index.html in einem aktuellen Browser öffnen.
@@ -9,7 +9,7 @@ SPIELEN
 SPIELINHALT
 - Klassisches Klondike-Solitaire mit 52 Karten.
 - Ziehmodus mit 1 oder 3 Karten.
-- Rückgängig, Tipp-Funktion, Regeln/FAQ und automatisches Speichern.
+- Rückgängig, Tipp-Funktion direkt in der Hauptsteuerung, Regeln/FAQ im Einstellungsmenü und automatisches Speichern.
 - Kein Ton, ausschließlich Deutsch.
 - 52 individuelle Sammelmarken-Motive: Jede Karte erhält ein anderes Bild.
 - 7-Eleven-Farben und Emblem auf dem Nachziehstapel; die verdeckten Tableau-Karten haben orange/rote Streifen.
@@ -28,8 +28,8 @@ GITHUB PAGES
 4. Auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen.
 
 UPDATES
-- Sichtbare Version: 1.3.0 (wird im Einstellungsmenü angezeigt).
-- Interne Cache-Kennung: 7eleven-solitaire-v1.2.0-build1.
+- Sichtbare Version: 1.4.0 (wird im Einstellungsmenü angezeigt).
+- Interne Cache-Kennung: 7eleven-solitaire-v1.4.0-build1.
 - Die App prüft beim Start und beim Zurückkehren in den Vordergrund auf neue Versionen.
 - Solange die App geöffnet und sichtbar ist, wird alle 30 Sekunden nach Updates gesucht.
 - Der Update-Check umgeht den HTTP-Cache für die Service-Worker-Datei (updateViaCache: none).
@@ -51,7 +51,14 @@ VERSION 1.2.0 — UPDATE-ERKENNUNG
 
 VERSION 1.3.0 — EINSTELLUNGEN & KARTENRÜCKSEITEN
 - Neues Zahnrad oben rechts öffnet das Einstellungsmenü.
-- Im Menü: installierte Versionsnummer, manuelle Update-Prüfung, Tipp-Funktion und Regeln/FAQ.
-- Tipp und Regeln wurden aus der Hauptsymbolleiste entfernt; die Hauptsteuerung enthält nur Spielaktionen.
-- Verdeckte Tableau-Karten zeigen einen einzelnen breiten orange-roten Mittelstreifen. Der Nachziehstapel behält sein 7-Eleven-Emblem.
+- Im Menü: installierte Versionsnummer, manuelle Update-Prüfung und Regeln/FAQ.
+- Verdeckte Tableau-Karten erhielten einen orange-roten Mittelstreifen. Der Nachziehstapel behält sein 7-Eleven-Emblem.
 - Fußzeile: © 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED.
+
+
+VERSION 1.4.0 — TIPP & EINSTELLUNGEN
+- Die Tipp-Funktion befindet sich wieder direkt in der Hauptsteuerung.
+- Einstellungen enthalten nur installierte Version, manuelle Update-Prüfung und Regeln & FAQ.
+- Der erklärende Text zur automatischen Update-Suche wurde entfernt.
+- Tableau-Kartenrückseiten zeigen einen einzelnen schmalen orange-roten Mittelstreifen.
+- Interne PWA-Cache-Version auf 1.4.0 erhöht.

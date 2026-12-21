@@ -1,11 +1,10 @@
 7-Eleven Solitaire
-Version 1.3.0
+Version 1.4.0
 © 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED
 
-Änderungen in Version 1.3.0:
-- Einstellungen über Zahnrad oben rechts.
-- Tipp-Funktion und Regeln/FAQ in das Einstellungsmenü verschoben.
-- Manuelle Update-Prüfung im Einstellungsmenü.
-- Anzeige der installierten Versionsnummer im Einstellungsmenü.
-- Tableau-Kartenrückseiten mit einem einzelnen breiten orange-roten Balken.
-- Fußzeile im Stil des Zen Idle-Referenzdesigns.
+Änderungen in Version 1.4.0:
+- Tipp-Funktion zurück in die Hauptsteuerung des Spiels verschoben.
+- Einstellungsmenü vereinfacht: installierte Version, manuelle Update-Prüfung und Regeln & FAQ bleiben.
+- Erklärungstext zur automatischen Update-Suche aus dem Einstellungsmenü entfernt.
+- Verdeckte Tableau-Karten zeigen jetzt einen einzelnen schmalen orange-roten Mittelstreifen in der Größe des schmalen Akzentstreifens am Nachziehstapel.
+- PWA-Service-Worker- und Cache-Version auf 1.4.0 angehoben.

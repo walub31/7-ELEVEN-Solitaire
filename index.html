@@ -88,7 +88,7 @@
     .stat { border:1px solid #ffffff30; background:#052f257d; border-radius:10px; padding:6px 6px; text-align:center; box-shadow:inset 0 1px #ffffff10; }
     .stat .label { display:block; color:#c7ded1; font-size:9px; letter-spacing:1.15px; text-transform:uppercase; }
     .stat b { display:block; font-size:17px; line-height:1.2; margin-top:3px; font-variant-numeric:tabular-nums; }
-    .toolbar { display:grid; grid-template-columns:1.32fr .82fr .82fr .48fr; align-items:stretch; gap:5px; margin-bottom:7px; flex:none; }
+    .toolbar { display:grid; grid-template-columns:1.2fr .8fr .8fr .45fr .68fr; align-items:stretch; gap:5px; margin-bottom:7px; flex:none; }
     .tool-btn { min-width:0; min-height:39px; border:1px solid #ffffff40; color:#fff8e9; background:#ffffff14; border-radius:9px; padding:7px 4px; font-size:clamp(10px,2.7vw,12px); font-weight:750; box-shadow:0 2px 5px #0023183b; }
     .tool-btn:active { transform:translateY(1px); background:#ffffff25; }
     .tool-btn.primary { background:#f18a2a; border-color:#ffb15e; color:#2f2c22; }
@@ -186,6 +186,7 @@
       <button class="tool-btn" id="drawThree" aria-pressed="false">3 Karten</button>
       <span class="spacer"></span>
       <button class="tool-btn" id="undo" title="Letzten Zug rückgängig">↶</button>
+      <button class="tool-btn" id="hintMain" type="button" title="Spielzug-Tipp anzeigen">Tipp</button>
     </nav>
 
     <main class="board" aria-label="Solitaire-Spielfeld">
@@ -225,12 +226,10 @@
   <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal settings-modal">
       <h2 id="settingsTitle">Einstellungen</h2>
-      <div class="settings-version"><span>Installierte Version</span><strong id="appVersion">1.3.0</strong></div>
+      <div class="settings-version"><span>Installierte Version</span><strong id="appVersion">1.4.0</strong></div>
       <p class="settings-copyright">© 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED</p>
-      <p class="settings-update-note">Die App sucht beim Öffnen, beim Zurückkehren und regelmäßig im Vordergrund automatisch nach Updates.</p>
       <div class="settings-actions">
         <button class="tool-btn primary" id="checkUpdatesNow" type="button">↻　Auf Updates prüfen</button>
-        <button class="tool-btn" id="settingsHint" type="button">✦　Tipp anzeigen</button>
         <button class="tool-btn" id="settingsRules" type="button">☷　Regeln &amp; FAQ</button>
       </div>
       <div class="modal-actions"><button class="tool-btn" id="closeSettings" type="button">Schließen</button></div>
@@ -279,7 +278,7 @@
   <script>
   (() => {
     'use strict';
-    const VERSION = '1.3.0';
+    const VERSION = '1.4.0';
     const SAVE_KEY = 'sevenElevenSolitaire.save.v1';
     const UI_SAVE_KEY = 'sevenElevenSolitaire.ui.v1';
     const BEST_KEY = 'sevenElevenSolitaire.best.v1';
@@ -709,7 +708,7 @@
     });
     $('closeSettings').addEventListener('click',()=>closeModal('settingsModal'));
     $('settingsRules').addEventListener('click',()=>{ closeModal('settingsModal'); openModal('rulesModal'); });
-    $('settingsHint').addEventListener('click',()=>{ closeModal('settingsModal'); hint(); });
+    $('hintMain').addEventListener('click',hint);
     $('checkUpdatesNow').addEventListener('click',async()=>{
       const button=$('checkUpdatesNow');
       button.disabled=true; button.textContent='Prüfe auf Updates …';
@@ -811,7 +810,7 @@
     .back-inner::before,.back-inner::after { content:""; position:absolute; left:0; right:0; height:5px; background:linear-gradient(90deg,#ff6c00 0 48%,#ff0017 48% 100%); }
     .back-inner::before { top:5px; } .back-inner::after { bottom:5px; }
     .back-brand { width:76%; height:auto; max-height:72%; aspect-ratio:1; object-fit:contain; border-radius:3px; z-index:1; box-shadow:0 1px 3px #00271c88; }
-    .playing-card.face-down.mini-back { background:linear-gradient(90deg,#ff6c00 0 48%,#ed1b2d 48% 100%) center / calc(100% - 8px) 11px no-repeat,linear-gradient(145deg,#0c754e,#064d39); }
+    .playing-card.face-down.mini-back { background:linear-gradient(90deg,#ff6c00 0 48%,#ed1b2d 48% 100%) center / calc(100% - 8px) 5px no-repeat,linear-gradient(145deg,#0c754e,#064d39); }
     .playing-card.face-down.mini-back::before { inset:2px; }
     .playing-card.face-down.mini-back::after { display:none; }
   </style>
