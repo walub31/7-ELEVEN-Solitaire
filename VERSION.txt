@@ -1,8 +1,8 @@
 7-Eleven Solitaire
-Version 1.7.0
+Version 1.8.0
 © 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED
 
-Änderungen in Version 1.7.0:
+Änderungen in Version 1.8.0:
 - Zahnrad-Icon vereinfacht und optisch exakt zentriert.
 - Manuelle Update-Prüfung im Einstellungsmenü übernimmt ein gefundenes Update direkt: Der neue Service Worker wird aktiviert und die App lädt automatisch neu.
 - Falls beim manuellen Prüfen gerade ein Update heruntergeladen wird, wartet die App auf die Installation und aktiviert es anschließend.
@@ -18,3 +18,5 @@ Versionshistorie:
 1.5.0 Klondike-Regelprüfung, Tipp-Verbesserung und Drag-and-Drop-Härtung
 1.6.0 Visuelle Tipp-Navigation mit Quelle-/Zielmarkierung und präzisen Spielanweisungen
 1.7.0 Zentriertes Zahnrad und direkte Installation bei manueller Update-Prüfung
+
+1.8.0 Graues, schlichtes und exakt zentriertes Zahnrad im quadratischen Einstellungsbutton.
