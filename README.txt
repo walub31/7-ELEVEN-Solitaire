@@ -1,5 +1,5 @@
 7-Eleven Solitaire
-Version 1.9.0 | © 2026 7-Eleven Solitaire
+Version 2.0.0 | © 2026 7-Eleven Solitaire
 
 SPIELEN
 - index.html in einem aktuellen Browser öffnen.
@@ -37,8 +37,8 @@ GITHUB PAGES
 4. Auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen.
 
 UPDATES
-- Sichtbare Version: 1.9.0 (wird im Einstellungsmenü angezeigt).
-- Interne Cache-Kennung: 7eleven-solitaire-v1.9.0-build2.
+- Sichtbare Version: 2.0.0 (wird im Einstellungsmenü angezeigt).
+- Interne Cache-Kennung: 7eleven-solitaire-v2.0.0-build1.
 - Die App prüft beim Start und beim Zurückkehren in den Vordergrund auf neue Versionen.
 - Solange die App geöffnet und sichtbar ist, wird alle 30 Sekunden nach Updates gesucht.
 - Die Service-Worker-Datei wird mit updateViaCache: none aktualisiert.
@@ -52,30 +52,14 @@ KARTENMOTIVE / HINWEIS
 - Dies ist eine eigenständige Solitaire-Umsetzung und keine offizielle 7-Eleven-Anwendung.
 
 VERSIONSHISTORIE
-1.0.0 — Grundspiel: Klondike, Spielaufbau, Regeln/FAQ, Speicherung und erstes 7-Eleven-Kartenmotiv.
+1.0.0 — Grundspiel: Klondike, Spielaufbau, Regeln/FAQ und Speicherung.
 1.1.0 — 52 individuelle Kartenmotive und Copyright-Fußzeile.
-1.2.0 — automatische PWA-Update-Erkennung beim Start, Vordergrundwechsel, Online-Rückkehr und alle 30 Sekunden.
+1.2.0 — Automatische PWA-Update-Erkennung beim Start, Vordergrundwechsel, Online-Rückkehr und alle 30 Sekunden.
 1.3.0 — Einstellungsmenü mit Versionsanzeige, manueller Update-Prüfung und Regeln/FAQ; überarbeitete Kartenrückseiten.
-1.4.0 — Tipp-Funktion zurück in die Hauptsteuerung; vereinfachtes Einstellungsmenü und schmaler Tableau-Streifen.
-1.5.0 — zentriertes SVG-Zahnrad; strengere Prüfung kompletter Kartenfolgen; erweiterte Tipp-Suche einschließlich Ablagestapel und Foundation; Pointer Capture für zuverlässigeres Ziehen.
-1.6.0 — Tipp-Funktion markiert Quelle und konkretes Ziel sichtbar, nennt den empfohlenen Zug genau und priorisiert das Aufdecken verdeckter Karten.
-
-
-VERSION 1.7.0
-- Vereinfachtes, optisch zentriertes Zahnrad-Symbol.
-- „Auf Updates prüfen“ im Einstellungsmenü aktiviert ein gefundenes Update direkt, wartet bei Bedarf auf den Abschluss des Downloads und startet das Spiel nach der Aktivierung des neuen Service Workers automatisch neu.
-- Automatische Update-Prüfung beim Start, beim Zurückkehren in den Vordergrund, bei Online-Rückkehr und alle 30 Sekunden bleibt aktiv. Automatisch gefundene Updates werden als antippbarer Banner angezeigt.
-
-
-VERSION 1.9.0
-- Einstellungs-Zahnrad auf ein dezentes neutrales Grau umgestellt.
-- Zahnrad und Quadrat-Button mit flexibler Zentrierung und unveränderter Geometrie ausgerichtet.
-- Sonstige Spielmechanik und Gestaltung unverändert.
-
-
-VERSION 1.9.0
-- Manuelle Update-Prüfung zeigt den Status direkt im Einstellungsfenster an.
-- Ergebnis „Alles aktuell“ oder „Neues Update gefunden“ ist gut lesbar und bleibt nicht hinter dem Einstellungsdialog verborgen.
-- Bei gefundenem Update wird der wartende Service Worker direkt aktiviert; das Spiel startet nach dem Wechsel automatisch neu.
-- Fehlermeldungen zu fehlender Internetverbindung oder fehlgeschlagener Prüfung werden ebenfalls im Einstellungsfenster angezeigt.
-- Die allgemeine Toast-Meldung bleibt nur für normale Spielhinweise erhalten.
+1.4.0 — Tipp-Funktion in der Hauptsteuerung; vereinfachtes Einstellungsmenü und schmaler Tableau-Streifen.
+1.5.0 — Klondike-Regelprüfung, Tipp-Verbesserung und Drag-and-Drop-Härtung.
+1.6.0 — Tipp-Funktion markiert Quelle und konkretes Ziel sichtbar und erklärt den empfohlenen Zug.
+1.7.0 — Direkte Installation bei manueller Update-Prüfung und automatische PWA-Update-Prüfung.
+1.8.0 — Graues, schlichtes und exakt zentriertes Zahnrad.
+1.9.0 — Update-Rückmeldungen direkt im Einstellungsfenster; Zahnrad- und Einstellungsfeinschliff.
+2.0.0 — Die Meldung „Alles aktuell / Es ist kein Update verfügbar“ wird nach erfolgreicher Prüfung nicht mehr angezeigt. Prüf-, Update- und Fehlermeldungen bleiben erhalten.
