@@ -11,8 +11,9 @@ SPIELINHALT
 - Ziehmodus mit 1 oder 3 Karten.
 - Rückgängig, Tipp-Funktion, Regeln/FAQ und automatisches Speichern.
 - Kein Ton, ausschließlich Deutsch.
-- 7-Eleven-Farben und Emblem auf den Kartenrückseiten, ohne Thailand-Aufdruck.
-- Kartenfronten mit vollständigen Sammelmarkenmotiven; aufgedruckte Zusatzlabels wurden aus der Spielkarten-Gestaltung entfernt. Sichtbar bleiben Kartenwert und Symbol.
+- 7-Eleven-Farben und Emblem auf dem Nachziehstapel; die verdeckten Tableau-Karten haben orange/rote Streifen ohne mittiges Emblem.
+- Sammelmotiv auf den Kartenfronten, mittig beschnitten und lokal eingebunden. Kartenwert und Kartenfarbe bleiben sichtbar.
+- Weihnachtsgruß unter dem Spielfeld mit Lichterkette und animiertem roten Herz. Antippen blendet den Gruß ein oder aus.
 
 GITHUB PAGES
 1. Alle Dateien aus diesem Ordner in das Stammverzeichnis des GitHub-Repositories hochladen.
@@ -22,32 +23,13 @@ GITHUB PAGES
 
 UPDATES
 - Die sichtbare Spielversion bleibt 1.0.0.
-- Der interne Service-Worker-Cache wurde auf build5 gesetzt, damit bereits installierte Browser die neue Gestaltung abrufen.
-- Für spätere Updates Versionsnummer in index.html und CACHE_NAME in sw.js entsprechend anpassen.
-- Geänderte Dateien erneut in dasselbe GitHub-Repository hochladen.
-
-HINWEIS ZU DEN MOTIVEN
-Die Couponbögen sind in öffentlich zugänglichen Fotos der 2026er thailändischen 7-Eleven-Sammelaktion dokumentiert. Die beiden Bildbögen werden als Bild-Sprites online geladen und vom Service Worker nach dem ersten erfolgreichen Online-Aufruf zwischengespeichert. Für den ersten Aufruf der Kartenmotive ist daher eine Internetverbindung erforderlich. Die Spielumsetzung ist nicht mit 7-Eleven verbunden und keine offizielle 7-Eleven-Anwendung.
-
-BEDIENUNG
-- Karten mit dem Finger oder der Maus direkt auf eine passende Reihe bzw. einen Zielstapel ziehen.
-- Alternativ Karte antippen und anschließend das Ziel auswählen.
-- Eine Update-Meldung erscheint oben im Spiel; Antippen installiert die bereitgestellte Version.
+- Die interne Cache-Kennung lautet 7eleven-solitaire-v1.0.0-build7. Sie wird bei Design-/Codeupdates erhöht, damit installierte Browser die neue Gestaltung laden.
+- Für spätere Updates die geänderten Dateien erneut in dasselbe GitHub-Repository hochladen und die interne Cache-Kennung erhöhen.
 
 BEDIENUNG
 - Karten mit dem Finger direkt auf eine passende Reihe oder einen Zielstapel ziehen.
 - Alternativ Karte antippen und anschließend das Ziel auswählen.
 - Eine Update-Meldung erscheint oben im Spiel; Antippen installiert die bereitgestellte Version.
 
-LAYOUT-ANPASSUNG
-- Der Titel steht bewusst in zwei Zeilen: 7-Eleven / Solitaire.
-- Die Kartenfronten verwenden das klassische Spielkarten-Seitenverhältnis von 2,5:3,5.
-- Die sichtbaren Kartenabschnitte im Tableau passen sich proportional an die Kartengröße an.
-
-
-KARTEN- UND LOGO-FEINSCHLIFF
-- Die Karten werden innerhalb ihrer 7 Spalten auf 88 % Breite zentriert und bleiben im klassischen 5:7-Seitenverhältnis.
-- Die Monchhichi-Figuren werden mittig und vollständig eingepasst; lokale Kartenbilder sind auch offline verfügbar.
-- Das App-Emblem nutzt die offizielle 7-Eleven-Farb- und Formensprache in einem quadratischen Schildmotiv.
-- Der Weihnachtsgruß ist dezent animiert; kleine rote Herzen schweben auf. Bewegungen werden bei reduzierter Animationseinstellung deaktiviert.
-- Interne Cache-Kennung build6; sichtbare App-Version weiterhin 1.0.0.
+HINWEIS
+Dies ist eine eigenständige, private Solitaire-Umsetzung und keine offizielle 7-Eleven- oder Monchhichi-Anwendung.
