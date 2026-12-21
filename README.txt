@@ -1,9 +1,9 @@
 7-Eleven Solitaire
-Version 1.0.0 | © 2026
+Version 1.1.0 | © 2026 7-Eleven Solitaire
 
 SPIELEN
 - index.html in einem aktuellen Browser öffnen.
-- Das Spiel ist ausschließlich für das Hochformat ausgelegt. Im Querformat erscheint ein Hinweis.
+- Ausschließlich Hochformat; im Querformat erscheint ein Hinweis.
 - Auf dem iPhone in Safari öffnen und über „Teilen“ > „Zum Home-Bildschirm“ installieren.
 
 SPIELINHALT
@@ -11,9 +11,15 @@ SPIELINHALT
 - Ziehmodus mit 1 oder 3 Karten.
 - Rückgängig, Tipp-Funktion, Regeln/FAQ und automatisches Speichern.
 - Kein Ton, ausschließlich Deutsch.
-- 7-Eleven-Farben und Emblem auf dem Nachziehstapel; die verdeckten Tableau-Karten haben orange/rote Streifen ohne mittiges Emblem.
-- Sammelmotiv auf den Kartenfronten, mittig beschnitten und lokal eingebunden. Kartenwert und Kartenfarbe bleiben sichtbar.
-- Weihnachtsgruß unter dem Spielfeld mit Lichterkette und animiertem roten Herz. Antippen blendet den Gruß ein oder aus.
+- 52 individuelle Sammelmarken-Motive: Jede Karte erhält ein anderes Bild.
+- 7-Eleven-Farben und Emblem auf dem Nachziehstapel; die verdeckten Tableau-Karten haben orange/rote Streifen.
+- Weihnachtsgruß für Sandra mit Lichterkette und Herz-Animation; antippbar ein-/ausblendbar.
+
+SPEICHERN
+- Spielstand, Zugverlauf und Spielzeit werden in localStorage gespeichert.
+- Beim erneuten Öffnen wird der letzte Spielstand wiederhergestellt.
+- Speichern erfolgt nach Spielzügen, regelmäßig während des Spiels sowie beim Wechsel in den Hintergrund und beim Verlassen.
+- Die vorhandenen Spielstände aus Version 1.0.0 bleiben kompatibel.
 
 GITHUB PAGES
 1. Alle Dateien aus diesem Ordner in das Stammverzeichnis des GitHub-Repositories hochladen.
@@ -22,23 +28,11 @@ GITHUB PAGES
 4. Auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen.
 
 UPDATES
-- Die sichtbare Spielversion bleibt 1.0.0.
-- Die interne Cache-Kennung lautet 7eleven-solitaire-v1.0.0-build7. Sie wird bei Design-/Codeupdates erhöht, damit installierte Browser die neue Gestaltung laden.
-- Für spätere Updates die geänderten Dateien erneut in dasselbe GitHub-Repository hochladen und die interne Cache-Kennung erhöhen.
+- Sichtbare Version: 1.1.0.
+- Interne Cache-Kennung: 7eleven-solitaire-v1.1.0-build1.
+- Für das nächste größere Update wird die Version auf 1.2.0 erhöht.
+- Der Service Worker lädt alle 52 Kartenbilder vorab und hält sie offline verfügbar.
 
-BEDIENUNG
-- Karten mit dem Finger direkt auf eine passende Reihe oder einen Zielstapel ziehen.
-- Alternativ Karte antippen und anschließend das Ziel auswählen.
-- Eine Update-Meldung erscheint oben im Spiel; Antippen installiert die bereitgestellte Version.
-
-HINWEIS
-Dies ist eine eigenständige, private Solitaire-Umsetzung und keine offizielle 7-Eleven- oder Monchhichi-Anwendung.
-
-
-FEINSCHLIFF & SPEICHERUNG (intern build8)
-- Weihnachtsgruß: zentrierter Titel mit symmetrisch aufploppenden Herzen links und rechts.
-- Erinnerungszeile: größerer roter Herz-Akzent und kleines 7-Eleven-Emblem am rechten Ende.
-- Kartenbilder: engere, mittige Vollflächen-Crops; die Sammelillustrationen füllen die abgerundete Kartenfläche bis nahe an den Rand.
-- Auto-Save: Spielstand, Zugverlauf und Spielzeit werden laufend gespeichert; beim erneuten Öffnen wird der letzte Spielstand geladen. Beim Wechsel in den Hintergrund und beim Schließen wird zusätzlich gespeichert.
-- Die Ein-/Ausklapp-Einstellung des Weihnachtsgrußes wird ebenfalls gespeichert.
-- Sichtbare Versionsnummer bleibt 1.0.0. Interne Cache-Kennung: build8.
+KARTENMOTIVE / HINWEIS
+- Die 52 Bilddateien card-01.jpg bis card-52.jpg sind eigens gestaltete Sammelmarken-Illustrationen für diese Spielversion. Sie sind voneinander verschieden, aber keine offiziellen 7-Eleven- oder Monchhichi-Coupon-Reproduktionen.
+- Dies ist eine eigenständige Solitaire-Umsetzung und keine offizielle 7-Eleven-Anwendung.

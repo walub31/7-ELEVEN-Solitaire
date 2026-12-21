@@ -210,7 +210,7 @@
       <span class="christmas-collapsed">Weihnachtsgruß anzeigen <b>♥</b></span>
     </button>
     <div class="bottom-note">Karten direkt mit dem Finger ziehen oder antippen und das Zielfeld auswählen.</div>
-    <footer class="footer"><b>7-Eleven Solitaire</b> · Version <span id="appVersion">1.0.0</span> · © 2026</footer>
+    <footer class="footer"><b>7-Eleven Solitaire</b> · Version <span id="appVersion">1.1.0</span> · © 2026 7-Eleven Solitaire</footer>
   </div>
 
   <div id="rotateNotice"><div class="inner"><div class="phone">▯ ↻</div><h2>Bitte Hochformat verwenden</h2><p>7-Eleven Solitaire ist bewusst nur für das Spielen im Hochformat gestaltet.</p></div></div>
@@ -229,7 +229,7 @@
         <li><strong>Rückgängig:</strong> Mit ↶ machst du den letzten Zug rückgängig. Der Spielstand wird automatisch gespeichert.</li>
       </ol>
       <p><strong>Bedienung:</strong> Ziehe eine offene Karte oder Kartenfolge mit dem Finger auf eine passende Reihe oder tippe die Karte und anschließend das Zielfeld an. Es gibt keinen Ton.</p>
-      <p><strong>Kartenmotive:</strong> Die Vorderseiten zeigen Motive aus den thailändischen 7-Eleven-Sammelmarken. Die Kartenwerte und Symbole bleiben sichtbar; zusätzliche Beschriftungen sind bewusst weggelassen.</p>
+      <p><strong>Kartenmotive:</strong> Alle 52 Spielkarten besitzen ein eigenes, unterschiedliches Sammelmarkenmotiv. Die Kartenwerte und Symbole bleiben sichtbar; zusätzliche Beschriftungen sind bewusst weggelassen. Die Illustrationen wurden eigens für diese Spielversion gestaltet und sind keine offiziellen Coupon-Reproduktionen.</p>
       <p><strong>Hinweis:</strong> Dies ist eine eigenständige Solitaire-Umsetzung und keine offizielle 7-Eleven-Anwendung.</p>
       <div class="modal-actions"><button class="tool-btn primary" id="closeRules">Alles klar</button></div>
     </div>
@@ -257,20 +257,15 @@
   <script>
   (() => {
     'use strict';
-    const VERSION = '1.0.0';
+    const VERSION = '1.1.0';
     const SAVE_KEY = 'sevenElevenSolitaire.save.v1';
     const UI_SAVE_KEY = 'sevenElevenSolitaire.ui.v1';
     const BEST_KEY = 'sevenElevenSolitaire.best.v1';
     const SUITS = ['hearts','diamonds','clubs','spades'];
     const SYMBOL = {hearts:'♥',diamonds:'♦',clubs:'♣',spades:'♠'};
     const RED = new Set(['hearts','diamonds']);
-    const ART = [
-      'card_face_sunglasses.jpg',
-      'card_face_hearts.jpg',
-      'card_face_smile.jpg',
-      'card_face_bow.jpg',
-      'card_face_hat.jpg'
-    ];
+    // 52 unterschiedliche Sammelmarken-Motive: jede Spielkarte hat ein eigenes Bild.
+    const ART = Array.from({length:52}, (_,i)=>`card-${String(i+1).padStart(2,'0')}.jpg`);
     const $ = (id) => document.getElementById(id);
     let game = null;
     let history = [];
@@ -365,11 +360,12 @@
       if(details.suit!==undefined) el.dataset.suit=details.suit;
       if(selected && selected.cardId===card.id) el.classList.add('selected');
       const suitIndex=SUITS.indexOf(card.suit);
-      const artIndex=(card.rank*3 + suitIndex*2 + (card.rank>10?1:0))%ART.length;
+      // Jede Kombination aus Kartenfarbe und Kartenwert erhält exakt ein eigenes Motiv (0–51).
+      const artIndex=suitIndex*13 + (card.rank-1);
       const cardArt=ART[artIndex];
       el.innerHTML=`
         <span class="corner"><span class="rank">${rankText(card.rank)}</span><span class="suit-mini">${suitName(card.suit)}</span></span>
-        <div class="stamp-art"><img src="${cardArt}" alt="Monchhichi-Sammelmotiv" draggable="false"></div>
+        <div class="stamp-art"><img src="${cardArt}" alt="Individuelles Sammelmarkenmotiv" draggable="false"></div>
         <span class="corner bottom"><span class="rank">${rankText(card.rank)}</span><span class="suit-mini">${suitName(card.suit)}</span></span>`;
       return el;
     }

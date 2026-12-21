@@ -1,15 +1,5 @@
-MOTIVQUELLEN – 7-ELEVEN SOLITAIRE 1.0.0
+KARTENMOTIVE – VERSION 1.1.0
 
-Themenbezug: 7-Eleven Thailand Monchhichi-Premium-Sammelmarkenaktion 2026.
-Offizielle Kampagnenseite:
-https://www.7eleven.co.th/promotion/trade/4032-pro
+card-01.jpg bis card-52.jpg: 52 individuell gestaltete Sammelmarken-Illustrationen im nostalgischen, niedlichen Sammelmarken-Look mit Thailand-Anklängen. Jede der 52 Solitaire-Karten wird eindeutig einem eigenen Bild zugeordnet; kein Motiv wird im Deck wiederverwendet.
 
-Öffentliche Sammlerfotos der Sammelbögen:
-1-Baht-Sammelbogen:
-https://www.lemon8-app.com/@kinnaiseven/7677411339713839624?region=th
-3-Baht-Sammelmarken:
-https://www.lemon8-app.com/@petchpickpoint/7677805138682659348?region=us
-
-Für die aktuelle Kartenanzeige werden lokal gespeicherte Bildausschnitte aus den im Projekt verwendeten Referenzmotiven genutzt. Es werden keine externen Bilder während des Spiels nachgeladen.
-
-Hinweis: Das Spiel ist eine eigenständige Umsetzung und keine offizielle 7-Eleven- oder Monchhichi-Anwendung.
+Wichtig: Diese Illustrationen sind neu gestaltete Spielgrafiken und keine Scans, offiziellen Reproduktionen oder autorisierten 7-Eleven-/Monchhichi-Coupons.
