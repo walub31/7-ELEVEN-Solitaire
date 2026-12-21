@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#0c4d39">
-  <meta name="description" content="7-Eleven Solitaire – klassisches Klondike im Thailand-Look, Version 2.1.0.">
+  <meta name="description" content="7-Eleven Solitaire – klassisches Klondike im Thailand-Look, Version 2.2.0.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="7-Eleven Solitaire">
@@ -153,7 +153,7 @@
     .settings-update-note { margin:8px 0 12px; color:#435b4c; }
     .settings-actions { display:grid; grid-template-columns:1fr; gap:8px; }
     .settings-actions .tool-btn { min-height:42px; }
-    .update-status { display:none; margin:9px 0 0; padding:11px 13px; border:1px solid #b8cdbb; border-radius:11px; background:#edf4e9; color:#24513e; font-size:12px; font-weight:750; line-height:1.45; text-align:center; }
+    .update-status { display:none; margin:9px 0 0; padding:11px 13px; border:1px solid #b8cdbb; border-radius:11px; background:#edf4e9; color:#24513e; font-size:12px; font-weight:750; line-height:1.45; text-align:center; white-space:pre-line; }
     .update-status.show { display:block; }
     .update-status[data-state="checking"] { background:#fff1d9; border-color:#efbd76; color:#704313; }
     .update-status[data-state="available"] { background:#fff0d9; border-color:#eea54b; color:#6d3a08; }
@@ -237,7 +237,7 @@
   <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal settings-modal">
       <h2 id="settingsTitle">Einstellungen</h2>
-      <div class="settings-version"><span>Installierte Version</span><strong id="appVersion">2.1.0</strong></div>
+      <div class="settings-version"><span>Installierte Version</span><strong id="appVersion">2.2.0</strong></div>
       <p class="settings-copyright">© 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED</p>
       <div class="settings-actions">
         <button class="tool-btn primary" id="checkUpdatesNow" type="button">↻　Auf Updates prüfen</button>
@@ -290,7 +290,7 @@
   <script>
   (() => {
     'use strict';
-    const VERSION = '2.1.0';
+    const VERSION = '2.2.0';
     const SAVE_KEY = 'sevenElevenSolitaire.save.v1';
     const UI_SAVE_KEY = 'sevenElevenSolitaire.ui.v1';
     const BEST_KEY = 'sevenElevenSolitaire.best.v1';
@@ -940,7 +940,7 @@
           activateWaitingWorker();
           return;
         }
-        setUpdateStatus(`Du verwendest bereits Version ${VERSION}. Es ist kein Update verfügbar.`,'success');
+        setUpdateStatus(`Du verwendest bereits Version ${VERSION}.\nEs ist kein Update verfügbar.`,'success');
       };
       const startUpdateChecks=()=>{
         if(updateCheckTimer) clearInterval(updateCheckTimer);
