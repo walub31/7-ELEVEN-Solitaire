@@ -1,5 +1,5 @@
 7-Eleven Solitaire
-Version 1.5.0 | © 2026 7-Eleven Solitaire
+Version 1.6.0 | © 2026 7-Eleven Solitaire
 
 SPIELEN
 - index.html in einem aktuellen Browser öffnen.
@@ -11,7 +11,7 @@ SPIELINHALT
 - Ziehmodus mit 1 oder 3 Karten.
 - Drag-and-Drop mit Finger oder Maus; alternativ Karte antippen und Zielfeld antippen.
 - Ganze offene Kartenfolgen können gemeinsam verschoben werden.
-- Rückgängig, Tipp-Funktion in der Hauptsteuerung, Regeln & FAQ im Einstellungsmenü.
+- Rückgängig, Tipp-Funktion in der Hauptsteuerung, Regeln & FAQ im Einstellungsmenü. Die Tipp-Funktion markiert die konkrete Startkarte und das gültige Zielfeld.
 - Kein Ton, ausschließlich Deutsch.
 - 52 individuelle Sammelmarken-Motive: Jede Karte erhält ein anderes Bild.
 - 7-Eleven-Farben und Emblem auf dem Nachziehstapel; verdeckte Tableau-Karten haben einen schmalen orange-roten Mittelstreifen.
@@ -37,8 +37,8 @@ GITHUB PAGES
 4. Auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen.
 
 UPDATES
-- Sichtbare Version: 1.5.0 (wird im Einstellungsmenü angezeigt).
-- Interne Cache-Kennung: 7eleven-solitaire-v1.5.0-build1.
+- Sichtbare Version: 1.6.0 (wird im Einstellungsmenü angezeigt).
+- Interne Cache-Kennung: 7eleven-solitaire-v1.6.0-build1.
 - Die App prüft beim Start und beim Zurückkehren in den Vordergrund auf neue Versionen.
 - Solange die App geöffnet und sichtbar ist, wird alle 30 Sekunden nach Updates gesucht.
 - Die Service-Worker-Datei wird mit updateViaCache: none aktualisiert.
@@ -58,3 +58,4 @@ VERSIONSHISTORIE
 1.3.0 — Einstellungsmenü mit Versionsanzeige, manueller Update-Prüfung und Regeln/FAQ; überarbeitete Kartenrückseiten.
 1.4.0 — Tipp-Funktion zurück in die Hauptsteuerung; vereinfachtes Einstellungsmenü und schmaler Tableau-Streifen.
 1.5.0 — zentriertes SVG-Zahnrad; strengere Prüfung kompletter Kartenfolgen; erweiterte Tipp-Suche einschließlich Ablagestapel und Foundation; Pointer Capture für zuverlässigeres Ziehen.
+1.6.0 — Tipp-Funktion markiert Quelle und konkretes Ziel sichtbar, nennt den empfohlenen Zug genau und priorisiert das Aufdecken verdeckter Karten.

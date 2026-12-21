@@ -115,6 +115,11 @@
     .playing-card.red { color:#c72e32; }
     .playing-card.black { color:#27352f; }
     .playing-card.selected { outline:3px solid #ffd36e; outline-offset:1px; z-index:90 !important; transform:translateY(-3px); box-shadow:0 0 0 3px #f4ba4e55,0 6px 12px #00231899; }
+    .playing-card.hint-source { outline:3px solid #fff0a8; outline-offset:2px; z-index:95 !important; animation:hintCardPulse .8s ease-in-out infinite alternate; }
+    .column.hint-target,.foundation-slot.hint-target,.stock-slot.hint-target { outline:3px solid #ffd36e !important; outline-offset:2px; background-color:#f5bf5a2c !important; animation:hintTargetPulse .8s ease-in-out infinite alternate; }
+    @keyframes hintCardPulse { from { box-shadow:0 0 0 2px #ffd36e55,0 3px 6px #001d14a8; } to { box-shadow:0 0 0 6px #ffd36eaa,0 6px 14px #001d14bb; } }
+    @keyframes hintTargetPulse { from { box-shadow:0 0 0 1px #ffd36e44; } to { box-shadow:0 0 0 5px #ffd36e66; } }
+    @media (prefers-reduced-motion: reduce) { .playing-card.hint-source,.hint-target { animation:none !important; } }
     .playing-card .corner { position:absolute; z-index:4; top:2px; left:2px; display:flex; flex-direction:column; align-items:center; line-height:.9; font-weight:950; text-shadow:0 1px #fff9; background:#fff8e9e8; border-radius:3px; padding:2px 2px 1px; min-width:10px; }
     .playing-card .rank { font-size:clamp(9px,2.65vw,12px); }
     .playing-card .suit-mini { font-size:clamp(7px,2.1vw,9px); margin-top:2px; }
@@ -279,7 +284,7 @@
   <script>
   (() => {
     'use strict';
-    const VERSION = '1.5.0';
+    const VERSION = '1.6.0';
     const SAVE_KEY = 'sevenElevenSolitaire.save.v1';
     const UI_SAVE_KEY = 'sevenElevenSolitaire.ui.v1';
     const BEST_KEY = 'sevenElevenSolitaire.best.v1';
@@ -298,6 +303,7 @@
     let manualUpdateCheck = null;
     let dragState = null;
     let suppressClickUntil = 0;
+    let hintVisualTimer = null;
 
     function deepCopy(value) { return JSON.parse(JSON.stringify(value)); }
     function rankText(rank) { return ({1:'A',11:'J',12:'Q',13:'K'})[rank] || String(rank); }
@@ -393,6 +399,7 @@
       return el;
     }
     function render() {
+      clearHintHighlights();
       if(!game) return;
       const stockSlot=$('stockSlot'), wasteSlot=$('wasteSlot');
       stockSlot.innerHTML='';
@@ -636,7 +643,36 @@
     }, {passive:true});
 
     function findHint() {
-      // 1) Foundation moves from waste and tableau top cards.
+      // 1) Look for tableau moves that expose a hidden card or open a useful empty column.
+      const priorityMoves=[];
+      const ordinaryMoves=[];
+      for(let sourceCol=0;sourceCol<7;sourceCol++) {
+        const cards=game.tableau[sourceCol];
+        for(let index=0;index<cards.length;index++) {
+          const moving=cards.slice(index);
+          if(!isValidFaceUpRun(moving)) continue;
+          for(let destCol=0;destCol<7;destCol++) {
+            if(destCol===sourceCol || !canPlaceOnTableau(moving[0],game.tableau[destCol])) continue;
+            const reveals=index>0 && !cards[index-1].faceUp;
+            const fillsEmpty=game.tableau[destCol].length===0;
+            const move={src:{pile:'tableau',column:sourceCol,index,card:moving[0],cardId:moving[0].id},dest:'tableau',column:destCol};
+            if(reveals || (fillsEmpty && moving[0].rank===13)) priorityMoves.push({move,priority:reveals?0:1});
+            else ordinaryMoves.push(move);
+          }
+        }
+      }
+      priorityMoves.sort((a,b)=>a.priority-b.priority);
+      if(priorityMoves.length) return priorityMoves[0].move;
+
+      // 2) A playable waste card may be moved to a tableau column.
+      if(game.waste.length) {
+        const card=game.waste[game.waste.length-1];
+        for(let d=0;d<7;d++) if(canPlaceOnTableau(card,game.tableau[d])) {
+          return {src:{pile:'waste',card,cardId:card.id},dest:'tableau',column:d};
+        }
+      }
+
+      // 3) Move the waste or a tableau top card to its matching foundation.
       const foundationSources=[];
       if(game.waste.length) foundationSources.push({pile:'waste',card:game.waste[game.waste.length-1]});
       game.tableau.forEach((col,i)=>{
@@ -650,15 +686,10 @@
         if((f.length===0 && c.rank===1)||(f.length && f[f.length-1].rank+1===c.rank)) return {src,dest:'foundation',suit:c.suit};
       }
 
-      // 2) Waste-to-tableau transfers (previously omitted from the hint search).
-      if(game.waste.length) {
-        const card=game.waste[game.waste.length-1];
-        for(let d=0;d<7;d++) if(canPlaceOnTableau(card,game.tableau[d])) {
-          return {src:{pile:'waste',card,cardId:card.id},dest:'tableau',column:d};
-        }
-      }
+      // 4) A legal tableau sequence move that does not immediately expose a hidden card.
+      if(ordinaryMoves.length) return ordinaryMoves[0];
 
-      // 3) A foundation top card may be moved back to the tableau when useful.
+      // 5) Moving a foundation's top card back to the tableau is legal and can unblock a sequence.
       for(const suit of SUITS) {
         const pile=game.foundations[suit];
         if(!pile.length) continue;
@@ -668,45 +699,64 @@
         }
       }
 
-      // 4) Prefer tableau moves that uncover a hidden card or fill an empty column.
-      const tableauMoves=[];
-      for(let sourceCol=0;sourceCol<7;sourceCol++) {
-        const cards=game.tableau[sourceCol];
-        for(let index=0;index<cards.length;index++) {
-          const moving=cards.slice(index);
-          if(!isValidFaceUpRun(moving)) continue;
-          for(let destCol=0;destCol<7;destCol++) {
-            if(destCol===sourceCol || !canPlaceOnTableau(moving[0],game.tableau[destCol])) continue;
-            const reveals=index>0 && !cards[index-1].faceUp;
-            const fillsEmpty=game.tableau[destCol].length===0;
-            const move={src:{pile:'tableau',column:sourceCol,index,card:moving[0],cardId:moving[0].id},dest:'tableau',column:destCol};
-            if(reveals || fillsEmpty) return move;
-            tableauMoves.push(move);
-          }
-        }
-      }
-      if(tableauMoves.length) return tableauMoves[0];
-
-      // 5) A face-down card is only exposed by a legal move, so this is a fallback hint.
-      for(let i=0;i<7;i++) {
-        const col=game.tableau[i];
-        if(col.length && !col[col.length-1].faceUp) return {flip:true,column:i};
-      }
-      // 6) If no card move is available, draw or recycle the stock.
-      if(game.stock.length || game.waste.length) return {draw:true};
+      // 6) No immediate card move: draw the next card or recycle the waste pile.
+      if(game.stock.length || game.waste.length) return {draw:true,recycle:game.stock.length===0};
       return null;
+    }
+
+    function clearHintHighlights() {
+      document.querySelectorAll('.hint-source,.hint-target').forEach(el=>el.classList.remove('hint-source','hint-target'));
+      if(hintVisualTimer) { clearTimeout(hintVisualTimer); hintVisualTimer=null; }
+    }
+    function cardHintLabel(card) {
+      return `${rankText(card.rank)} ${SYMBOL[card.suit]}`;
+    }
+    function showHintHighlights(h) {
+      clearHintHighlights();
+      if(h.flip) {
+        const col=game.tableau[h.column]||[];
+        const card=col[col.length-1];
+        const source=card ? Array.from(document.querySelectorAll('.playing-card')).find(el=>el.dataset.cardId===card.id) : null;
+        if(source) source.classList.add('hint-source');
+        const column=document.querySelector(`.column[data-column="${h.column}"]`);
+        if(column) column.classList.add('hint-target');
+      } else if(h.draw) {
+        const stock=$('stockSlot');
+        if(stock) stock.classList.add('hint-target');
+      } else {
+        const id=h.src?.card?.id || h.src?.cardId;
+        const source=id ? Array.from(document.querySelectorAll('.playing-card')).find(el=>el.dataset.cardId===id) : null;
+        if(source) source.classList.add('hint-source');
+        let target=null;
+        if(h.dest==='tableau') target=document.querySelector(`.column[data-column="${h.column}"]`);
+        else if(h.dest==='foundation') target=document.querySelector(`.foundation-slot[data-suit="${h.suit}"]`);
+        if(target) target.classList.add('hint-target');
+      }
+      hintVisualTimer=setTimeout(clearHintHighlights,3200);
     }
     function hint() {
       const h=findHint();
-      if(!h) { showToast('Keine offensichtlichen Züge mehr.'); return; }
-      if(h.flip) { const c=game.tableau[h.column].length-1; const cardEl=document.querySelector(`.column[data-column="${h.column}"] .playing-card[data-index="${c}"]`); if(cardEl) cardEl.style.outline='3px solid #ffd36e'; showToast('Decke eine verdeckte Karte auf.'); return; }
-      if(h.draw) { showToast('Ziehe die nächste Karte vom Stapel.'); return; }
-      selected={...h.src,cardId:h.src.card.id}; render();
-      if(h.dest==='foundation') showToast(`Tipp: ${rankText(h.src.card.rank)} ${SYMBOL[h.src.card.suit]} auf den Zielstapel legen.`);
-      else showToast('Tipp: Die markierte Karte auf die markierte Zielreihe legen.');
-      if(h.dest==='tableau') {
-        const target=document.querySelector(`.column[data-column="${h.column}"]`);
-        if(target) { target.style.outline='3px solid #ffd36e'; setTimeout(()=>target.style.outline='',1300); }
+      if(!h) { clearHintHighlights(); selected=null; showToast('Keine offensichtlichen Züge mehr. Prüfe, ob noch Karten im Nachziehstapel liegen.'); return; }
+      selected=null;
+      render();
+      showHintHighlights(h);
+      if(h.flip) {
+        showToast('Tipp: Decke die markierte Karte auf.');
+        return;
+      }
+      if(h.draw) {
+        showToast(h.recycle ? 'Tipp: Tippe auf den Nachziehstapel, um die Ablage zurückzulegen.' : 'Tipp: Ziehe die nächste Karte vom markierten Stapel.');
+        return;
+      }
+      const card=h.src.card;
+      if(h.dest==='foundation') {
+        const suitText={hearts:'Herz',diamonds:'Karo',clubs:'Kreuz',spades:'Pik'}[h.suit];
+        showToast(`Tipp: ${cardHintLabel(card)} auf den ${suitText}-Zielstapel legen.`);
+      } else {
+        const targetPile=game.tableau[h.column];
+        const targetCard=targetPile[targetPile.length-1];
+        const destination=targetCard ? `${cardHintLabel(targetCard)} in Spalte ${h.column+1}` : `die leere Spalte ${h.column+1}`;
+        showToast(`Tipp: ${cardHintLabel(card)} auf ${destination} legen.`);
       }
     }
     function checkWin() {
