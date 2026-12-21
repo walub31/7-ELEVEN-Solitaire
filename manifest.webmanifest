@@ -1,15 +1,26 @@
 {
   "name": "7-Eleven Solitaire – Thailand Edition",
   "short_name": "7-Eleven Solitaire",
-  "description": "Ein persönliches Solitaire-Spiel für Sandra.",
+  "description": "7-Eleven Solitaire – Thailand Edition.",
   "lang": "de-DE",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0c4d39",
-  "theme_color": "#0c4d39",
+  "background_color": "#00693e",
+  "theme_color": "#00693e",
   "icons": [
-    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }

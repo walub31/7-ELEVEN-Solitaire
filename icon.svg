@@ -1,7 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="96" fill="#0c4d39"/>
-<rect x="58" y="58" width="396" height="396" rx="58" fill="#fff8e9"/>
-<path d="M110 135h284l-48 61H180l-17 42h197l-48 62H128z" fill="#f28a27"/>
-<path d="M340 196h76L293 369h-74z" fill="#df3837"/>
-<text x="256" y="416" font-size="62" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" fill="#0c6044">7-ELEVEN</text>
+<rect width="512" height="512" rx="88" fill="#00693e"/>
+<path d="M92 34h328c24 0 42 18 42 42v360c0 25-18 42-42 42H92c-24 0-42-17-42-42V76c0-24 18-42 42-42z" fill="#fffdf7"/>
+<path d="M122 112h286l-23 64H137z" fill="#ff6c00"/>
+<path d="M389 112h31v108c-46 33-78 76-101 126h-64c25-87 68-173 134-234z" fill="#ff0017"/>
+<path d="M388 119c-56 49-93 111-116 194" fill="none" stroke="#fffdf7" stroke-width="10" stroke-linecap="round"/>
+<path d="M112 275h288v96H112z" fill="#fffdf7"/>
+<text x="256" y="356" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="67" font-weight="900" letter-spacing="-5" fill="#00693e">ELEVEN</text>
+<path d="M222 378h68v64h-68z" fill="#ff0017"/>
+<circle cx="356" cy="366" r="11" fill="none" stroke="#00693e" stroke-width="5"/><text x="356" y="371" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#00693e">R</text>
 </svg>
