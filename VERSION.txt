@@ -1,0 +1,5 @@
+7-Eleven Solitaire
+Version 1.2.0
+© 2026
+
+Änderung: Zuverlässige automatische PWA-Update-Erkennung.

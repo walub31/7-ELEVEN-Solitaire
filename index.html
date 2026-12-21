@@ -210,7 +210,7 @@
       <span class="christmas-collapsed">Weihnachtsgruß anzeigen <b>♥</b></span>
     </button>
     <div class="bottom-note">Karten direkt mit dem Finger ziehen oder antippen und das Zielfeld auswählen.</div>
-    <footer class="footer">Version <span id="appVersion">1.1.0</span> · © 2026</footer>
+    <footer class="footer">Version <span id="appVersion">1.2.0</span> · © 2026</footer>
   </div>
 
   <div id="rotateNotice"><div class="inner"><div class="phone">▯ ↻</div><h2>Bitte Hochformat verwenden</h2><p>7-Eleven Solitaire ist bewusst nur für das Spielen im Hochformat gestaltet.</p></div></div>
@@ -257,7 +257,7 @@
   <script>
   (() => {
     'use strict';
-    const VERSION = '1.1.0';
+    const VERSION = '1.2.0';
     const SAVE_KEY = 'sevenElevenSolitaire.save.v1';
     const UI_SAVE_KEY = 'sevenElevenSolitaire.ui.v1';
     const BEST_KEY = 'sevenElevenSolitaire.best.v1';
@@ -697,23 +697,67 @@
     if(timerId) clearInterval(timerId);
     timerId=setInterval(()=>{ if(game && !game.won) { game.elapsed=(game.elapsed||0)+1; updateStats(); saveGame(); } },1000);
 
-    // App-Version bleibt 1.0.0; der Cache-Build wird bei jedem Paket-Update intern erhöht.
+    // PWA-Updates: beim Start, beim Zurückkehren in die App und alle 30 Sekunden im Vordergrund prüfen.
+    // updateViaCache:'none' verhindert, dass ein alter HTTP-Cache die neue Service-Worker-Datei verdeckt.
     if('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      window.addEventListener('load', async()=>{
-        try {
-          swRegistration=await navigator.serviceWorker.register('./sw.js');
-          const showUpdate=()=>{ if(swRegistration?.waiting) $('updateToast').classList.add('show'); };
-          swRegistration.addEventListener('updatefound',()=>{
-            const worker=swRegistration.installing;
-            if(!worker) return;
-            worker.addEventListener('statechange',()=>{ if(worker.state==='installed' && navigator.serviceWorker.controller) showUpdate(); });
-          });
-          await swRegistration.update();
-          showUpdate();
-          $('updateToast').addEventListener('click',()=>{ if(swRegistration?.waiting) swRegistration.waiting.postMessage({type:'SKIP_WAITING'}); });
-          navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload());
-        } catch(e) { /* game remains playable if offline/PWA setup is unavailable */ }
+      let updateCheckTimer=null;
+      let updateCheckRunning=false;
+      let hasControlledPage=!!navigator.serviceWorker.controller;
+      const UPDATE_CHECK_MS=30000;
+      const updateButton=$('updateToast');
+      const revealUpdate=()=>{
+        if(swRegistration?.waiting) {
+          updateButton.classList.add('show');
+          updateButton.disabled=false;
+          updateButton.textContent='⬆　Update verfügbar – hier tippen zum Aktualisieren';
+        }
+      };
+      const checkForUpdate=async()=>{
+        if(!swRegistration || updateCheckRunning || !navigator.onLine) { revealUpdate(); return; }
+        updateCheckRunning=true;
+        try { await swRegistration.update(); } catch(e) { /* offline/server temporarily unavailable; retry on next check */ }
+        finally { updateCheckRunning=false; revealUpdate(); }
+      };
+      const startUpdateChecks=()=>{
+        if(updateCheckTimer) clearInterval(updateCheckTimer);
+        updateCheckTimer=setInterval(()=>{
+          if(!document.hidden) checkForUpdate();
+        },UPDATE_CHECK_MS);
+      };
+      updateButton.addEventListener('click',()=>{
+        const waiting=swRegistration?.waiting;
+        if(waiting) {
+          updateButton.disabled=true;
+          updateButton.textContent='⬆　Update wird installiert …';
+          waiting.postMessage({type:'SKIP_WAITING'});
+        } else {
+          checkForUpdate();
+        }
       });
+      navigator.serviceWorker.addEventListener('controllerchange',()=>{
+        if(hasControlledPage) location.reload();
+        else hasControlledPage=true;
+      });
+      window.addEventListener('load',async()=>{
+        try {
+          swRegistration=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+          const watchInstallingWorker=()=>{
+            const worker=swRegistration?.installing;
+            if(!worker) return;
+            worker.addEventListener('statechange',()=>{
+              if(worker.state==='installed' && navigator.serviceWorker.controller) revealUpdate();
+            });
+          };
+          swRegistration.addEventListener('updatefound',watchInstallingWorker);
+          revealUpdate();
+          await checkForUpdate();
+          startUpdateChecks();
+          window.addEventListener('focus',checkForUpdate);
+          window.addEventListener('pageshow',checkForUpdate);
+          document.addEventListener('visibilitychange',()=>{ if(!document.hidden) checkForUpdate(); });
+          window.addEventListener('online',checkForUpdate);
+        } catch(e) { /* game remains playable if offline/PWA setup is unavailable */ }
+      },{once:true});
     }
   })();
   </script>

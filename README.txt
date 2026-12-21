@@ -1,5 +1,5 @@
 7-Eleven Solitaire
-Version 1.1.0 | © 2026 7-Eleven Solitaire
+Version 1.2.0 | © 2026 7-Eleven Solitaire
 
 SPIELEN
 - index.html in einem aktuellen Browser öffnen.
@@ -28,11 +28,22 @@ GITHUB PAGES
 4. Auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen.
 
 UPDATES
-- Sichtbare Version: 1.1.0.
-- Interne Cache-Kennung: 7eleven-solitaire-v1.1.0-build1.
-- Für das nächste größere Update wird die Version auf 1.2.0 erhöht.
+- Sichtbare Version: 1.2.0.
+- Interne Cache-Kennung: 7eleven-solitaire-v1.2.0-build1.
+- Die App prüft beim Start und beim Zurückkehren in den Vordergrund auf neue Versionen.
+- Solange die App geöffnet und sichtbar ist, wird alle 30 Sekunden nach Updates gesucht.
+- Der Update-Check umgeht den HTTP-Cache für die Service-Worker-Datei (updateViaCache: none).
+- Ein gefundenes Update erscheint als Hinweis oben im Spiel. Antippen installiert die neue Version und lädt die App neu.
+- Beim Installieren wird die neue index.html mit einem Versionsparameter frisch abgerufen; so wird kein veralteter HTTP-Cache in den neuen App-Cache übernommen.
 - Der Service Worker lädt alle 52 Kartenbilder vorab und hält sie offline verfügbar.
+- Die bisherige Home-Bildschirm-Verknüpfung bleibt bestehen; sie muss nicht für jedes Update neu erstellt werden.
 
 KARTENMOTIVE / HINWEIS
 - Die 52 Bilddateien card-01.jpg bis card-52.jpg sind eigens gestaltete Sammelmarken-Illustrationen für diese Spielversion. Sie sind voneinander verschieden, aber keine offiziellen 7-Eleven- oder Monchhichi-Coupon-Reproduktionen.
 - Dies ist eine eigenständige Solitaire-Umsetzung und keine offizielle 7-Eleven-Anwendung.
+
+
+VERSION 1.2.0 — UPDATE-ERKENNUNG
+- Automatische Prüfung beim App-Start, bei pageshow/focus, nach Wiederherstellung der Verbindung und beim Zurückkehren aus dem Hintergrund.
+- Wiederholte Prüfung alle 30 Sekunden, solange die App sichtbar ist.
+- Update-Hinweis oben; ein Antippen aktiviert die wartende Service-Worker-Version und lädt die App neu.
