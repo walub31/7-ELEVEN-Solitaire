@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#0c4d39">
-  <meta name="description" content="7-Eleven Solitaire – klassisches Klondike im Thailand-Look, Version 1.5.0.">
+  <meta name="description" content="7-Eleven Solitaire – klassisches Klondike im Thailand-Look, Version 1.7.0.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="7-Eleven Solitaire">
@@ -47,7 +47,7 @@
     #app { min-height: 100svh; height: 100svh; display:flex; flex-direction:column; padding: max(4px, env(safe-area-inset-top)) 4px max(5px, env(safe-area-inset-bottom)); max-width: 680px; width:100%; margin: 0 auto; gap:0; }
     .topbar { display:flex; align-items:center; gap:8px; padding:3px 1px 7px; flex:none; }
     .settings-btn { flex:none; width:38px; height:38px; padding:0; display:grid; place-items:center; border:1px solid #ffffff45; border-radius:11px; color:#fff4d8; background:#ffffff16; box-shadow:0 2px 6px #001c1450; }
-    .settings-btn svg { display:block; width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
+    .settings-btn svg { display:block; width:21px; height:21px; margin:auto; transform:translate(0,0); fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
     .settings-btn:active { transform:rotate(24deg) scale(.96); background:#ffffff2a; }
     .brand-mark { width:52px; height:52px; flex:none; border-radius:11px; background:#00693e; display:block; object-fit:cover; box-shadow:0 3px 10px #001c1466; border:1px solid #ffffff85; }
     .brand-mark svg { width:100%; height:100%; }
@@ -177,7 +177,7 @@
       <div class="brand-copy">
         <h1>7-Eleven Solitaire</h1>
       </div>
-      <button class="settings-btn" id="openSettings" type="button" aria-label="Einstellungen öffnen" title="Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8.1a3.9 3.9 0 1 0 0 7.8 3.9 3.9 0 0 0 0-7.8Z"/><path d="m19.4 13.5 1.1.9-1.1 1.9-1.4-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.5h-2.2l-.4-1.4a7.7 7.7 0 0 1-1.7 0l-.7 1.3-2-.9.3-1.5a7.8 7.8 0 0 1-1.2-1.3l-1.5.2-.8-2.1 1.2-.8a7.8 7.8 0 0 1-.1-1.7l-1.3-.7.8-2 1.5.3a7.8 7.8 0 0 1 1.3-1.2l-.2-1.5 2.1-.8.8 1.2a7.8 7.8 0 0 1 1.7-.1l.7-1.3 2 .8-.3 1.5a7.8 7.8 0 0 1 1.2 1.3l1.5-.2.8 2.1-1.2.8a7.8 7.8 0 0 1 .1 1.7Z"/></svg></button>
+      <button class="settings-btn" id="openSettings" type="button" aria-label="Einstellungen öffnen" title="Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Z"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l1.55-1.2-1.5-2.6-1.88.65a7.9 7.9 0 0 0-2.6-1.5L14.7 4h-3l-.27 1.85a7.9 7.9 0 0 0-2.6 1.5l-1.88-.65-1.5 2.6L7 10.5a7.8 7.8 0 0 0 0 3l-1.55 1.2 1.5 2.6 1.88-.65a7.9 7.9 0 0 0 2.6 1.5L11.7 20h3l.27-1.85a7.9 7.9 0 0 0 2.6-1.5l1.88.65 1.5-2.6L19.4 13.5Z"/></svg></button>
     </header>
 
     <section class="stats" aria-label="Spielstatistik">
@@ -232,7 +232,7 @@
   <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal settings-modal">
       <h2 id="settingsTitle">Einstellungen</h2>
-      <div class="settings-version"><span>Installierte Version</span><strong id="appVersion">1.5.0</strong></div>
+      <div class="settings-version"><span>Installierte Version</span><strong id="appVersion">1.7.0</strong></div>
       <p class="settings-copyright">© 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED</p>
       <div class="settings-actions">
         <button class="tool-btn primary" id="checkUpdatesNow" type="button">↻　Auf Updates prüfen</button>
@@ -284,7 +284,7 @@
   <script>
   (() => {
     'use strict';
-    const VERSION = '1.6.0';
+    const VERSION = '1.7.0';
     const SAVE_KEY = 'sevenElevenSolitaire.save.v1';
     const UI_SAVE_KEY = 'sevenElevenSolitaire.ui.v1';
     const BEST_KEY = 'sevenElevenSolitaire.best.v1';
@@ -820,6 +820,7 @@
     if('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       let updateCheckTimer=null;
       let updateCheckRunning=false;
+      let updateCheckPromise=null;
       let hasControlledPage=!!navigator.serviceWorker.controller;
       const UPDATE_CHECK_MS=30000;
       const updateButton=$('updateToast');
@@ -831,17 +832,64 @@
         }
       };
       const checkForUpdate=async()=>{
-        if(!swRegistration || updateCheckRunning || !navigator.onLine) { revealUpdate(); return; }
+        if(!swRegistration || !navigator.onLine) { revealUpdate(); return false; }
+        if(updateCheckPromise) return updateCheckPromise;
         updateCheckRunning=true;
-        try { await swRegistration.update(); } catch(e) { /* offline/server temporarily unavailable; retry on next check */ }
-        finally { updateCheckRunning=false; revealUpdate(); }
+        updateCheckPromise=(async()=>{
+          try { await swRegistration.update(); return true; }
+          catch(e) { return false; /* offline/server temporarily unavailable; retry on next check */ }
+          finally { updateCheckRunning=false; updateCheckPromise=null; revealUpdate(); }
+        })();
+        return updateCheckPromise;
+      };
+      const waitForWorkerInstall=(worker,timeoutMs=60000)=>new Promise(resolve=>{
+        if(!worker) { resolve(null); return; }
+        if(worker.state==='installed') { resolve(worker); return; }
+        if(worker.state==='redundant') { resolve(null); return; }
+        let finished=false;
+        const finish=value=>{
+          if(finished) return;
+          finished=true; clearTimeout(timeout); worker.removeEventListener('statechange',onState); resolve(value);
+        };
+        const onState=()=>{
+          if(worker.state==='installed') finish(worker);
+          else if(worker.state==='redundant') finish(null);
+        };
+        const timeout=setTimeout(()=>finish(null),timeoutMs);
+        worker.addEventListener('statechange',onState);
+      });
+      const activateWaitingWorker=()=>{
+        const waiting=swRegistration?.waiting;
+        if(!waiting) return false;
+        updateButton.classList.remove('show');
+        updateButton.disabled=true;
+        updateButton.textContent='⬆　Update wird installiert …';
+        showToast('Update wird installiert. Das Spiel startet gleich neu.');
+        waiting.postMessage({type:'SKIP_WAITING'});
+        return true;
       };
       manualUpdateCheck = async()=>{
         if(!navigator.onLine) { showToast('Keine Internetverbindung – Update-Prüfung später erneut versuchen.'); return; }
+        if(!swRegistration) { showToast('Update-Dienst ist noch nicht bereit. Bitte erneut versuchen.'); return; }
+        if(swRegistration.waiting && activateWaitingWorker()) return;
+
+        const registration=swRegistration;
+        showToast('Suche nach einer neuen Version …');
         await checkForUpdate();
-        if(swRegistration?.waiting) { revealUpdate(); showToast('Ein Update ist bereit. Tippe oben auf den Update-Hinweis.'); }
-        else if(swRegistration?.installing) { showToast('Eine neue Version wird im Hintergrund geladen.'); }
-        else { showToast(`Du verwendest bereits Version ${VERSION}.`); }
+        if(registration.waiting && activateWaitingWorker()) return;
+
+        const installing=registration.installing;
+        if(installing && installing.state==='installing') {
+          showToast('Neue Version gefunden – Update wird heruntergeladen …');
+          const installed=await waitForWorkerInstall(installing,60000);
+          if(registration.waiting && activateWaitingWorker()) return;
+          if(!installed || installing.state==='redundant') {
+            showToast('Update konnte nicht installiert werden. Bitte später erneut versuchen.');
+            return;
+          }
+        }
+        if(registration.waiting && activateWaitingWorker()) return;
+        showToast(`Du verwendest bereits Version ${VERSION}.`);
       };
       const startUpdateChecks=()=>{
         if(updateCheckTimer) clearInterval(updateCheckTimer);
@@ -850,14 +898,7 @@
         },UPDATE_CHECK_MS);
       };
       updateButton.addEventListener('click',()=>{
-        const waiting=swRegistration?.waiting;
-        if(waiting) {
-          updateButton.disabled=true;
-          updateButton.textContent='⬆　Update wird installiert …';
-          waiting.postMessage({type:'SKIP_WAITING'});
-        } else {
-          checkForUpdate();
-        }
+        if(!activateWaitingWorker()) checkForUpdate();
       });
       navigator.serviceWorker.addEventListener('controllerchange',()=>{
         if(hasControlledPage) location.reload();

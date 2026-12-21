@@ -1,14 +1,13 @@
 7-Eleven Solitaire
-Version 1.6.0
+Version 1.7.0
 © 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED
 
-Änderungen in Version 1.6.0:
-- Tipp-Funktion überarbeitet: Quelle und konkretes Zielfeld werden gleichzeitig sichtbar hervorgehoben.
-- Zielstapel, Tableau-Spalten und Nachziehstapel erhalten eigene animierte Markierungen.
-- Tippmeldungen nennen jetzt konkret Karte, Symbol und Zielspalte bzw. passenden Zielstapel.
-- Tipp-Auswahl verändert nicht mehr die normale Kartenauswahl; dadurch wird kein unbeabsichtigter Zug vorbereitet.
-- Tipp-Suche priorisiert das Aufdecken verdeckter Karten und erkennt Nachziehen sowie Zurücklegen des Ablagestapels.
-- Zahnrad und übrige Spielmechanik bleiben unverändert.
+Änderungen in Version 1.7.0:
+- Zahnrad-Icon vereinfacht und optisch exakt zentriert.
+- Manuelle Update-Prüfung im Einstellungsmenü übernimmt ein gefundenes Update direkt: Der neue Service Worker wird aktiviert und die App lädt automatisch neu.
+- Falls beim manuellen Prüfen gerade ein Update heruntergeladen wird, wartet die App auf die Installation und aktiviert es anschließend.
+- Automatische Prüfung beim Start, beim Zurückkehren in die App, bei erneuter Internetverbindung und alle 30 Sekunden im Vordergrund bleibt erhalten.
+- Automatische Update-Benachrichtigung bleibt als antippbarer Hinweis sichtbar; Antippen installiert das wartende Update direkt.
 
 Versionshistorie:
 1.0.0 Grundspiel
@@ -18,3 +17,4 @@ Versionshistorie:
 1.4.0 Tipp-Funktion in der Hauptsteuerung und vereinfachte Einstellungen
 1.5.0 Klondike-Regelprüfung, Tipp-Verbesserung und Drag-and-Drop-Härtung
 1.6.0 Visuelle Tipp-Navigation mit Quelle-/Zielmarkierung und präzisen Spielanweisungen
+1.7.0 Zentriertes Zahnrad und direkte Installation bei manueller Update-Prüfung
