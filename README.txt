@@ -1,5 +1,5 @@
 7-Eleven Solitaire
-Version 2.7.0 | © 2026 7-Eleven Solitaire
+Version 2.8.0 | © 2026 7-Eleven Solitaire
 
 SPIELEN
 - index.html in einem aktuellen Browser öffnen.
@@ -37,8 +37,8 @@ GITHUB PAGES
 4. Auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen.
 
 UPDATES
-- Sichtbare Version: 2.7.0 (wird im Einstellungsmenü angezeigt).
-- Interne Cache-Kennung: 7eleven-solitaire-v2.7.0-build1.
+- Sichtbare Version: 2.8.0 (wird im Einstellungsmenü angezeigt).
+- Interne Cache-Kennung: 7eleven-solitaire-v2.8.0-build1.
 - Die App prüft beim Start und beim Zurückkehren in den Vordergrund auf neue Versionen.
 - Solange die App geöffnet und sichtbar ist, wird alle 30 Sekunden nach Updates gesucht.
 - Die Service-Worker-Datei wird mit updateViaCache: none aktualisiert.
@@ -52,6 +52,7 @@ KARTENMOTIVE / HINWEIS
 - Dies ist eine eigenständige Solitaire-Umsetzung und keine offizielle 7-Eleven-Anwendung.
 
 VERSIONSHISTORIE
+2.8.0 — 7-Eleven-Markenlogo im Spielkopf, auf Kartenrückseiten und im Weihnachtsbereich vereinheitlicht. Neue passende PWA- und Home-Bildschirm-Symbole; keine Änderungen an Spielmechanik oder Kartenmotiven.
 2.7.0 — Fehlerkorrekturen für das Wiederherstellen gewonnener Spiele, robuste Bestzeit-Speicherung, abgesicherte Prüfung gespeicherter Spielstände und genauere Erfassung der aktiven Spielzeit. Versionsangaben vereinheitlicht und FAQ an das automatische Aufdecken angepasst; keine optischen Änderungen.
 2.6.0 — Einstellungsbutton im 7-Eleven-Farbstil: dunkles Grün, goldene Außenkontur, oranger Innenakzent und mittig ausgerichtetes Zahnrad.
 2.5.0 — Formulierung in Regeln & FAQ präzisiert: „Das Spiel hat keine Musik und keine Soundeffekte.“ Service-Worker-Cache und App-Version aktualisiert.

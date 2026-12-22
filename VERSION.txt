@@ -1,6 +1,11 @@
 7-Eleven Solitaire
-Version 2.7.0
+Version 2.8.0
 © 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED
+
+Änderungen in Version 2.8.0:
+- 7-Eleven-Markenlogo im Spielkopf, auf Kartenrückseiten und im Weihnachtsbereich vereinheitlicht.
+- Neues passendes App-Symbol für iPhone-Home-Bildschirm und PWA (180×180 und 512×512 Pixel).
+- Keine Änderungen an Spielmechanik, Kartenmotiven oder Spielstandformat.
 
 Änderungen in Version 2.7.0:
 - Gewonnene Spielstände werden nach dem erneuten Öffnen wieder korrekt als abgeschlossen angezeigt.
@@ -11,6 +16,7 @@ Version 2.7.0
 - Keine Änderungen an Optik, Layout, Farben oder Kartenmotiven.
 
 Versionshistorie:
+2.8.0 Logo und App-Symbole aktualisiert; Spielmechanik und Kartenmotive unverändert.
 2.7.0 Fehlerkorrekturen für Spielstand-Wiederherstellung, Bestzeit-Speicherung und aktive Spielzeit; robustere Speicherprüfung und einheitliche Versionsangaben.
 2.6.0 Einstellungsbutton im 7-Eleven-Farbstil; Zahnrad-Icon zentriert und zweifarbig ausgeführt.
 2.5.0 Formulierung in Regeln & FAQ zu Musik und Soundeffekten präzisiert; App-Version und Service-Worker-Cache aktualisiert.
