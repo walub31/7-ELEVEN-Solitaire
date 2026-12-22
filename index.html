@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#0c4d39">
-  <meta name="description" content="7-Eleven Solitaire – klassisches Klondike im Thailand-Look, Version 2.3.0.">
+  <meta name="description" content="7-Eleven Solitaire – klassisches Klondike im Thailand-Look, Version 2.4.0.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="7-Eleven Solitaire">
@@ -237,7 +237,7 @@
   <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal settings-modal">
       <h2 id="settingsTitle">Einstellungen</h2>
-      <div class="settings-version"><span>Installierte Version</span><strong id="appVersion">2.3.0</strong></div>
+      <div class="settings-version"><span>Installierte Version</span><strong id="appVersion">2.4.0</strong></div>
       <p class="settings-copyright">© 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED</p>
       <div class="settings-actions">
         <button class="tool-btn primary" id="checkUpdatesNow" type="button">↻　Auf Updates prüfen</button>
@@ -290,7 +290,7 @@
   <script>
   (() => {
     'use strict';
-    const VERSION = '2.3.0';
+    const VERSION = '2.4.0';
     const SAVE_KEY = 'sevenElevenSolitaire.save.v1';
     const UI_SAVE_KEY = 'sevenElevenSolitaire.ui.v1';
     const BEST_KEY = 'sevenElevenSolitaire.best.v1';
@@ -948,7 +948,7 @@
           activateWaitingWorker();
           return;
         }
-        setUpdateStatus(`Du verwendest bereits Version ${VERSION}.\nEs ist kein Update verfügbar.`,'success');
+        setUpdateStatus(`Du verwendest bereits Version ${VERSION}\nEs ist kein Update verfügbar.`,'success');
       };
       const startUpdateChecks=()=>{
         if(updateCheckTimer) clearInterval(updateCheckTimer);
