@@ -38,7 +38,7 @@ GITHUB PAGES
 
 UPDATES
 - Sichtbare Version: 2.8.0 (wird im Einstellungsmenü angezeigt).
-- Interne Cache-Kennung: 7eleven-solitaire-v2.8.0-build2.
+- Interne Cache-Kennung: 7eleven-solitaire-v2.8.0-build3.
 - Die App prüft beim Start und beim Zurückkehren in den Vordergrund auf neue Versionen.
 - Solange die App geöffnet und sichtbar ist, wird alle 30 Sekunden nach Updates gesucht.
 - Die Service-Worker-Datei wird mit updateViaCache: none aktualisiert.
