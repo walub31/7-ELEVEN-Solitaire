@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="7-Eleven Solitaire">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icon-512.png" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <title>7-Eleven Solitaire</title>
   <style>
@@ -192,7 +192,7 @@
   <div id="app">
     <button class="update-banner" id="updateToast" type="button" aria-label="Update installieren">⬆　Update verfügbar – hier tippen zum Aktualisieren</button>
     <header class="topbar">
-      <img class="brand-mark" src="icon.svg" alt="7-Eleven-Emblem" width="50" height="50">
+      <img class="brand-mark" src="icon-512.png" alt="7-Eleven-Emblem" width="50" height="50">
       <div class="brand-copy">
         <h1>7-Eleven Solitaire</h1>
       </div>
@@ -237,7 +237,7 @@
         <span class="christmas-memory-row">
           <span class="christmas-memory-text">Eine Erinnerung an unseren gemeinsamen Urlaub in Thailand</span>
           <b class="christmas-heart" aria-hidden="true">♥</b>
-          <img class="christmas-mini-brand" src="icon.svg" alt="7-Eleven">
+          <img class="christmas-mini-brand" src="icon-512.png" alt="7-Eleven">
         </span>
       </span>
       <span class="christmas-collapsed">Weihnachtsgruß anzeigen <b>♥</b></span>
@@ -467,7 +467,7 @@
     function suitName(suit) { return SYMBOL[suit]; }
     function makeBackCard(extraClass='') {
       const el=document.createElement('div'); el.className=`playing-card face-down ${extraClass}`;
-      if(!extraClass.includes('mini-back')) el.innerHTML='<div class="back-inner"><img class="back-brand" src="icon.svg" alt="7-Eleven"></div>';
+      if(!extraClass.includes('mini-back')) el.innerHTML='<div class="back-inner"><img class="back-brand" src="icon-512.png" alt="7-Eleven"></div>';
       return el;
     }
     function createFaceCard(card, pile, details={}) {
