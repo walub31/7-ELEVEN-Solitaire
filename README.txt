@@ -37,7 +37,7 @@ GITHUB PAGES
 4. Auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen.
 
 UPDATES
-- Sichtbare Version: 2.6.0 (wird im Einstellungsmenü angezeigt).
+- Sichtbare Version: 2.7.0 (wird im Einstellungsmenü angezeigt).
 - Interne Cache-Kennung: 7eleven-solitaire-v2.7.0-build1.
 - Die App prüft beim Start und beim Zurückkehren in den Vordergrund auf neue Versionen.
 - Solange die App geöffnet und sichtbar ist, wird alle 30 Sekunden nach Updates gesucht.
