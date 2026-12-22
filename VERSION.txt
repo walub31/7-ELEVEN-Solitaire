@@ -1,14 +1,13 @@
 7-Eleven Solitaire
-Version 2.4.0
+Version 2.5.0
 © 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED
 
-Änderungen in Version 2.4.0:
-- Satzzeichen nach der Versionsnummer in der Erfolgsmeldung entfernt; die Versionsangabe bleibt unverändert formatiert (2.4.0).
-- Zweite Zeile „Es ist kein Update verfügbar.“ bleibt separat und mittig ausgerichtet.
-- Sichtbare App-Version und Service-Worker-Cache auf Version 2.4.0 aktualisiert.
-- Die Bestätigung verschwindet weiterhin automatisch nach fünf Sekunden.
+Änderungen in Version 2.5.0:
+- FAQ-Formulierung präzisiert: „Das Spiel hat keine Musik und keine Soundeffekte.“
+- Sichtbare App-Version und Service-Worker-Cache auf Version 2.5.0 aktualisiert.
 
 Versionshistorie:
+2.5.0 Formulierung in Regeln & FAQ zu Musik und Soundeffekten präzisiert; App-Version und Service-Worker-Cache aktualisiert.
 1.0.0 Grundspiel mit Klondike, Spielaufbau, Regeln/FAQ und Speicherung.
 1.1.0 52 individuelle Kartenmotive.
 1.2.0 Automatische PWA-Update-Erkennung.

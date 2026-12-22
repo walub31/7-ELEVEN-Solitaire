@@ -1,5 +1,5 @@
 7-Eleven Solitaire
-Version 2.4.0 | © 2026 7-Eleven Solitaire
+Version 2.5.0 | © 2026 7-Eleven Solitaire
 
 SPIELEN
 - index.html in einem aktuellen Browser öffnen.
@@ -12,7 +12,7 @@ SPIELINHALT
 - Drag-and-Drop mit Finger oder Maus; alternativ Karte antippen und Zielfeld antippen.
 - Ganze offene Kartenfolgen können gemeinsam verschoben werden.
 - Rückgängig, Tipp-Funktion in der Hauptsteuerung, Regeln & FAQ im Einstellungsmenü. Die Tipp-Funktion markiert die konkrete Startkarte und das gültige Zielfeld.
-- Kein Ton, ausschließlich Deutsch.
+- Keine Musik und keine Soundeffekte; das Spiel ist bewusst stumm. Ausschließlich Deutsch.
 - 52 individuelle Sammelmarken-Motive: Jede Karte erhält ein anderes Bild.
 - 7-Eleven-Farben und Emblem auf dem Nachziehstapel; verdeckte Tableau-Karten haben einen schmalen orange-roten Mittelstreifen.
 - Weihnachtsgruß für Sandra mit Lichterkette und Herz-Animation; antippbar ein-/ausblendbar.
@@ -37,8 +37,8 @@ GITHUB PAGES
 4. Auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen.
 
 UPDATES
-- Sichtbare Version: 2.4.0 (wird im Einstellungsmenü angezeigt).
-- Interne Cache-Kennung: 7eleven-solitaire-v2.4.0-build1.
+- Sichtbare Version: 2.5.0 (wird im Einstellungsmenü angezeigt).
+- Interne Cache-Kennung: 7eleven-solitaire-v2.5.0-build1.
 - Die App prüft beim Start und beim Zurückkehren in den Vordergrund auf neue Versionen.
 - Solange die App geöffnet und sichtbar ist, wird alle 30 Sekunden nach Updates gesucht.
 - Die Service-Worker-Datei wird mit updateViaCache: none aktualisiert.
@@ -52,6 +52,7 @@ KARTENMOTIVE / HINWEIS
 - Dies ist eine eigenständige Solitaire-Umsetzung und keine offizielle 7-Eleven-Anwendung.
 
 VERSIONSHISTORIE
+2.5.0 — Formulierung in Regeln & FAQ präzisiert: „Das Spiel hat keine Musik und keine Soundeffekte.“ Service-Worker-Cache und App-Version aktualisiert.
 1.0.0 — Grundspiel: Klondike, Spielaufbau, Regeln/FAQ und Speicherung.
 1.1.0 — 52 individuelle Kartenmotive und Copyright-Fußzeile.
 1.2.0 — Automatische PWA-Update-Erkennung beim Start, Vordergrundwechsel, Online-Rückkehr und alle 30 Sekunden.
