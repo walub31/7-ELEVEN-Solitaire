@@ -46,9 +46,23 @@
     button { font: inherit; }
     #app { min-height: 100svh; height: 100svh; display:flex; flex-direction:column; padding: max(4px, env(safe-area-inset-top)) 4px max(5px, env(safe-area-inset-bottom)); max-width: 680px; width:100%; margin: 0 auto; gap:0; }
     .topbar { display:flex; align-items:center; gap:8px; padding:3px 1px 7px; flex:none; }
-    .settings-btn { flex:none; width:38px; height:38px; min-width:38px; padding:0; display:flex; align-items:center; justify-content:center; border:1px solid #aeb8bf70; border-radius:11px; color:#c2c9ce; background:linear-gradient(145deg,#d9e0e515,#7b879214); box-shadow:0 2px 6px #001c1450,inset 0 1px #ffffff18; }
-    .settings-btn svg { display:block; flex:none; width:20px; height:20px; margin:0; transform:none; fill:none; stroke:#c2c9ce; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
-    .settings-btn:active { background:#c2c9ce28; }
+    .settings-btn {
+      position:relative; isolation:isolate; flex:none; width:38px; height:38px; min-width:38px;
+      padding:0; display:flex; align-items:center; justify-content:center;
+      border:1px solid #efc66c; border-radius:12px; color:#fff8e9;
+      background:linear-gradient(145deg,#11764f 0%,#07583e 58%,#063f30 100%);
+      box-shadow:0 3px 9px #001c1466,inset 0 1px 0 #ffffff35,inset 0 0 0 2px #ffffff12;
+      cursor:pointer; -webkit-appearance:none; appearance:none;
+    }
+    .settings-btn::before {
+      content:""; position:absolute; inset:3px; border:1px solid #f28a2780;
+      border-radius:8px; pointer-events:none;
+    }
+    .settings-btn svg { position:relative; z-index:1; display:block; flex:none; width:22px; height:22px; margin:0; transform:none; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .settings-btn svg .gear-main { fill:none; stroke:#fff8e9; stroke-width:2; }
+    .settings-btn svg .gear-hub { fill:none; stroke:#f28a27; stroke-width:2.15; }
+    .settings-btn:active { background:linear-gradient(145deg,#f28a27 0%,#d96f1c 100%); transform:scale(.97); }
+    .settings-btn:focus-visible { outline:2px solid #fff8e9; outline-offset:3px; }
     .brand-mark { width:52px; height:52px; flex:none; border-radius:11px; background:#00693e; display:block; object-fit:cover; box-shadow:0 3px 10px #001c1466; border:1px solid #ffffff85; }
     .brand-mark svg { width:100%; height:100%; }
     .brand-copy { min-width:0; flex:1; }
@@ -182,7 +196,7 @@
       <div class="brand-copy">
         <h1>7-Eleven Solitaire</h1>
       </div>
-      <button class="settings-btn" id="openSettings" type="button" aria-label="Einstellungen öffnen" title="Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Z"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l1.55-1.2-1.5-2.6-1.88.65a7.9 7.9 0 0 0-2.6-1.5L14.7 4h-3l-.27 1.85a7.9 7.9 0 0 0-2.6 1.5l-1.88-.65-1.5 2.6L7 10.5a7.8 7.8 0 0 0 0 3l-1.55 1.2 1.5 2.6 1.88-.65a7.9 7.9 0 0 0 2.6 1.5L11.7 20h3l.27-1.85a7.9 7.9 0 0 0 2.6-1.5l1.88.65 1.5-2.6L19.4 13.5Z"/></svg></button>
+      <button class="settings-btn" id="openSettings" type="button" aria-label="Einstellungen öffnen" title="Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="gear-main" d="M19.4 13.5a7.8 7.8 0 0 0 0-3l1.55-1.2-1.5-2.6-1.88.65a7.9 7.9 0 0 0-2.6-1.5L14.7 4h-3l-.27 1.85a7.9 7.9 0 0 0-2.6 1.5l-1.88-.65-1.5 2.6L7 10.5a7.8 7.8 0 0 0 0 3l-1.55 1.2 1.5 2.6 1.88-.65a7.9 7.9 0 0 0 2.6 1.5L11.7 20h3l.27-1.85a7.9 7.9 0 0 0 2.6-1.5l1.88.65 1.5-2.6L19.4 13.5Z"/><circle class="gear-hub" cx="12" cy="12" r="3.15"/></svg></button>
     </header>
 
     <section class="stats" aria-label="Spielstatistik">
@@ -290,7 +304,7 @@
   <script>
   (() => {
     'use strict';
-    const VERSION = '2.5.0';
+    const VERSION = '2.6.0';
     const SAVE_KEY = 'sevenElevenSolitaire.save.v1';
     const UI_SAVE_KEY = 'sevenElevenSolitaire.ui.v1';
     const BEST_KEY = 'sevenElevenSolitaire.best.v1';
