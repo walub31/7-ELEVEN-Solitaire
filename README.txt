@@ -1,5 +1,5 @@
 7-Eleven Solitaire
-Version 2.6.0 | © 2026 7-Eleven Solitaire
+Version 2.7.0 | © 2026 7-Eleven Solitaire
 
 SPIELEN
 - index.html in einem aktuellen Browser öffnen.
@@ -25,7 +25,7 @@ KLONDIKE-REGELN
 - Drei-Karten-Modus legt drei Karten in Reihenfolge auf den Ablagestapel; nur die oberste ist spielbar.
 
 SPEICHERN
-- Spielstand, Zugverlauf und Spielzeit werden in localStorage gespeichert.
+- Spielstand, Zugverlauf und Spielzeit werden in localStorage gespeichert. Die Spielzeit läuft nur, solange die App sichtbar aktiv ist; Pausen im Hintergrund werden nicht mitgezählt.
 - Beim erneuten Öffnen wird der letzte Spielstand wiederhergestellt.
 - Speichern erfolgt nach Spielzügen, regelmäßig während des Spiels sowie beim Wechsel in den Hintergrund und beim Verlassen.
 - Vorhandene Spielstände aus Version 1.0.0 bleiben kompatibel.
@@ -38,7 +38,7 @@ GITHUB PAGES
 
 UPDATES
 - Sichtbare Version: 2.6.0 (wird im Einstellungsmenü angezeigt).
-- Interne Cache-Kennung: 7eleven-solitaire-v2.6.0-build2.
+- Interne Cache-Kennung: 7eleven-solitaire-v2.7.0-build1.
 - Die App prüft beim Start und beim Zurückkehren in den Vordergrund auf neue Versionen.
 - Solange die App geöffnet und sichtbar ist, wird alle 30 Sekunden nach Updates gesucht.
 - Die Service-Worker-Datei wird mit updateViaCache: none aktualisiert.
@@ -52,21 +52,20 @@ KARTENMOTIVE / HINWEIS
 - Dies ist eine eigenständige Solitaire-Umsetzung und keine offizielle 7-Eleven-Anwendung.
 
 VERSIONSHISTORIE
+2.7.0 — Fehlerkorrekturen für das Wiederherstellen gewonnener Spiele, robuste Bestzeit-Speicherung, abgesicherte Prüfung gespeicherter Spielstände und genauere Erfassung der aktiven Spielzeit. Versionsangaben vereinheitlicht und FAQ an das automatische Aufdecken angepasst; keine optischen Änderungen.
 2.6.0 — Einstellungsbutton im 7-Eleven-Farbstil: dunkles Grün, goldene Außenkontur, oranger Innenakzent und mittig ausgerichtetes Zahnrad.
 2.5.0 — Formulierung in Regeln & FAQ präzisiert: „Das Spiel hat keine Musik und keine Soundeffekte.“ Service-Worker-Cache und App-Version aktualisiert.
-1.0.0 — Grundspiel: Klondike, Spielaufbau, Regeln/FAQ und Speicherung.
-1.1.0 — 52 individuelle Kartenmotive und Copyright-Fußzeile.
-1.2.0 — Automatische PWA-Update-Erkennung beim Start, Vordergrundwechsel, Online-Rückkehr und alle 30 Sekunden.
-1.3.0 — Einstellungsmenü mit Versionsanzeige, manueller Update-Prüfung und Regeln/FAQ; überarbeitete Kartenrückseiten.
-1.4.0 — Tipp-Funktion in der Hauptsteuerung; vereinfachtes Einstellungsmenü und schmaler Tableau-Streifen.
-1.5.0 — Klondike-Regelprüfung, Tipp-Verbesserung und Drag-and-Drop-Härtung.
-1.6.0 — Tipp-Funktion markiert Quelle und konkretes Ziel sichtbar und erklärt den empfohlenen Zug.
-1.7.0 — Direkte Installation bei manueller Update-Prüfung und automatische PWA-Update-Prüfung.
-1.8.0 — Graues, schlichtes und exakt zentriertes Zahnrad.
-1.9.0 — Update-Rückmeldungen direkt im Einstellungsfenster; Zahnrad- und Einstellungsfeinschliff.
-2.0.0 — Überarbeitung der Update-Rückmeldungen im Einstellungsfenster.
-2.1.0 — Versionsbezogene Bestätigung bei erfolgreicher Prüfung ohne verfügbares Update wiederhergestellt.
-
-2.4.0 — Überflüssigen Satzpunkt direkt hinter der Versionsnummer in der Erfolgsmeldung entfernt. Die Bestätigung bleibt zweizeilig; „Es ist kein Update verfügbar.“ steht in der zweiten Zeile. Service-Worker- und App-Version aktualisiert.
-
+2.4.0 — Satzzeichen direkt nach der Versionsnummer in der positiven Update-Bestätigung entfernt; Meldung bleibt zweizeilig.
 2.3.0 — Zweizeilige Darstellung der Bestätigung nach erfolgreicher Update-Prüfung.
+2.1.0 — Versionsbezogene Bestätigung bei erfolgreicher Prüfung ohne verfügbares Update wiederhergestellt.
+2.0.0 — Überarbeitung der Update-Rückmeldungen im Einstellungsfenster.
+1.9.0 — Update-Rückmeldungen direkt im Einstellungsfenster; Zahnrad- und Einstellungsfeinschliff.
+1.8.0 — Graues, schlichtes und exakt zentriertes Zahnrad.
+1.7.0 — Direkte Installation bei manueller Update-Prüfung und automatische PWA-Update-Prüfung.
+1.6.0 — Tipp-Funktion markiert Quelle und konkretes Ziel sichtbar und erklärt den empfohlenen Zug.
+1.5.0 — Klondike-Regelprüfung, Tipp-Verbesserung und Drag-and-Drop-Härtung.
+1.4.0 — Tipp-Funktion in der Hauptsteuerung; vereinfachtes Einstellungsmenü und schmaler Tableau-Streifen.
+1.3.0 — Einstellungsmenü mit Versionsanzeige, manueller Update-Prüfung und Regeln/FAQ; überarbeitete Kartenrückseiten.
+1.2.0 — Automatische PWA-Update-Erkennung beim Start, Vordergrundwechsel, Online-Rückkehr und alle 30 Sekunden.
+1.1.0 — 52 individuelle Kartenmotive und Copyright-Fußzeile.
+1.0.0 — Grundspiel: Klondike, Spielaufbau, Regeln/FAQ und Speicherung.

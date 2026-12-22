@@ -1,31 +1,30 @@
 7-Eleven Solitaire
-Version 2.6.0
+Version 2.7.0
 © 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED
 
-Änderungen in Version 2.6.0:
-- Einstellungsbutton im 7-Eleven-Farbstil überarbeitet: tiefgrüner quadratischer Button, feine goldene Außenkontur, dezenter orangefarbener Innenrahmen und zentriertes zweifarbiges Zahnrad.
-- Sonst keine Änderungen am Spielablauf oder an den Karten.
-
-Änderungen in Version 2.5.0:
-- FAQ-Formulierung präzisiert: „Das Spiel hat keine Musik und keine Soundeffekte.“
-- Sichtbare App-Version und Service-Worker-Cache auf Version 2.5.0 aktualisiert.
+Änderungen in Version 2.7.0:
+- Gewonnene Spielstände werden nach dem erneuten Öffnen wieder korrekt als abgeschlossen angezeigt.
+- Bestzeit-Abfrage ist gegen nicht verfügbaren localStorage abgesichert; das Spiel bleibt auch dann spielbar.
+- Gespeicherte Spielstände werden vor der Wiederherstellung auf 52 eindeutige Karten und gültige Stapelstrukturen geprüft.
+- Spielzeit wird anhand real verstrichener aktiver Zeit berechnet und pausiert beim Wechsel in den Hintergrund; Rückgängig setzt die Spielzeit nicht zurück.
+- Versionsangaben in HTML, JavaScript und Service Worker vereinheitlicht; FAQ-Aufdeckregel an das Verhalten angepasst.
+- Keine Änderungen an Optik, Layout, Farben oder Kartenmotiven.
 
 Versionshistorie:
+2.7.0 Fehlerkorrekturen für Spielstand-Wiederherstellung, Bestzeit-Speicherung und aktive Spielzeit; robustere Speicherprüfung und einheitliche Versionsangaben.
 2.6.0 Einstellungsbutton im 7-Eleven-Farbstil; Zahnrad-Icon zentriert und zweifarbig ausgeführt.
 2.5.0 Formulierung in Regeln & FAQ zu Musik und Soundeffekten präzisiert; App-Version und Service-Worker-Cache aktualisiert.
-1.0.0 Grundspiel mit Klondike, Spielaufbau, Regeln/FAQ und Speicherung.
-1.1.0 52 individuelle Kartenmotive.
-1.2.0 Automatische PWA-Update-Erkennung.
-1.3.0 Einstellungsmenü, Versionsanzeige, manuelle Update-Prüfung und überarbeitete Kartenrückseiten.
-1.4.0 Tipp-Funktion in der Hauptsteuerung und vereinfachte Einstellungen.
-1.5.0 Klondike-Regelprüfung, Tipp-Verbesserung und Drag-and-Drop-Härtung.
-1.6.0 Visuelle Tipp-Navigation mit Quelle-/Zielmarkierung.
-1.7.0 Direkte Installation bei manueller Update-Prüfung.
-1.8.0 Graues, zentriertes Zahnrad.
-1.9.0 Lesbare Update-Rückmeldungen direkt im Einstellungsfenster.
+2.4.0 Satzzeichen direkt nach der Versionsnummer in der positiven Update-Bestätigung entfernt; Meldung zweizeilig.
+2.3.0 Zweizeilige Darstellung der Bestätigung nach erfolgreicher Update-Prüfung.
+2.1.0 Versionsbezogene Bestätigung bei erfolgreicher Update-Prüfung ohne verfügbares Update wiederhergestellt.
 2.0.0 Update-Rückmeldungen im Einstellungsfenster überarbeitet.
-2.1.0 Versionsbezogene Bestätigung bei erfolgreicher Prüfung ohne verfügbares Update wiederhergestellt.
-
-2.3.0 Zweizeilige Darstellung der Bestätigung nach erfolgreicher Update-Prüfung; „Es ist kein Update verfügbar.“ steht in einer eigenen zweiten Zeile.
-
-2.4.0 Satzzeichen direkt nach der Versionsnummer in der positiven Update-Bestätigung entfernt; Meldung bleibt zweizeilig und blendet sich nach fünf Sekunden aus.
+1.9.0 Update-Rückmeldungen im Einstellungsfenster; Zahnrad- und Einstellungsfeinschliff.
+1.8.0 Graues, zentriertes Zahnrad.
+1.7.0 Direkte Installation bei manueller Update-Prüfung.
+1.6.0 Visuelle Tipp-Navigation mit Quelle-/Zielmarkierung.
+1.5.0 Klondike-Regelprüfung, Tipp-Verbesserung und Drag-and-Drop-Härtung.
+1.4.0 Tipp-Funktion in der Hauptsteuerung und vereinfachte Einstellungen.
+1.3.0 Einstellungsmenü, Versionsanzeige, manuelle Update-Prüfung und überarbeitete Kartenrückseiten.
+1.2.0 Automatische PWA-Update-Erkennung.
+1.1.0 52 individuelle Kartenmotive.
+1.0.0 Grundspiel mit Klondike, Spielaufbau, Regeln/FAQ und Speicherung.

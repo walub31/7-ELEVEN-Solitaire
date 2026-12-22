@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#0c4d39">
-  <meta name="description" content="7-Eleven Solitaire – klassisches Klondike im Thailand-Look, Version 2.5.0.">
+  <meta name="description" content="7-Eleven Solitaire – klassisches Klondike im Thailand-Look, Version 2.7.0.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="7-Eleven Solitaire">
@@ -251,7 +251,7 @@
   <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal settings-modal">
       <h2 id="settingsTitle">Einstellungen</h2>
-      <div class="settings-version"><span>Installierte Version</span><strong id="appVersion">2.5.0</strong></div>
+      <div class="settings-version"><span>Installierte Version</span><strong id="appVersion">2.7.0</strong></div>
       <p class="settings-copyright">© 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED</p>
       <div class="settings-actions">
         <button class="tool-btn primary" id="checkUpdatesNow" type="button">↻　Auf Updates prüfen</button>
@@ -268,7 +268,7 @@
       <p><strong>Ziel:</strong> Sortiere alle 52 Karten auf die vier Zielstapel oben rechts – jeweils vom Ass bis zum König und nach Kartenfarbe getrennt.</p>
       <ol>
         <li><strong>Sieben Reihen:</strong> Lege Karten im Tableau absteigend und abwechselnd rot/schwarz aufeinander. Auf eine schwarze 8 darf zum Beispiel eine rote 7.</li>
-        <li><strong>Verdeckte Karten:</strong> Wird eine verdeckte Karte frei, tippe sie an, um sie aufzudecken.</li>
+        <li><strong>Verdeckte Karten:</strong> Wird eine verdeckte Karte freigelegt, wird sie automatisch aufgedeckt. Eine allein oben liegende verdeckte Karte kannst du auch antippen.</li>
         <li><strong>Leere Reihe:</strong> In eine leere Tableau-Spalte darf nur ein König oder eine Kartenfolge mit einem König am Anfang.</li>
         <li><strong>Zielstapel:</strong> Beginne mit einem Ass. Danach folgen Karten derselben Farbe aufsteigend bis zum König.</li>
         <li><strong>Nachziehstapel:</strong> Tippe links oben auf den verdeckten Stapel. Du kannst zwischen einer und drei Karten pro Zug wählen.</li>
@@ -304,7 +304,7 @@
   <script>
   (() => {
     'use strict';
-    const VERSION = '2.6.0';
+    const VERSION = '2.7.0';
     const SAVE_KEY = 'sevenElevenSolitaire.save.v1';
     const UI_SAVE_KEY = 'sevenElevenSolitaire.ui.v1';
     const BEST_KEY = 'sevenElevenSolitaire.best.v1';
@@ -324,6 +324,7 @@
     let dragState = null;
     let suppressClickUntil = 0;
     let hintVisualTimer = null;
+    let activeStartedAt = null;
 
     function deepCopy(value) { return JSON.parse(JSON.stringify(value)); }
     function rankText(rank) { return ({1:'A',11:'J',12:'Q',13:'K'})[rank] || String(rank); }
@@ -343,19 +344,61 @@
         }
       }
       game={stock:deck,waste:[],tableau,foundations:{hearts:[],diamonds:[],clubs:[],spades:[]},drawMode:mode,moves:0,elapsed:0,startedAt:Date.now(),won:false};
-      history=[]; selected=null; saveGame(); render();
+      history=[]; selected=null; activeStartedAt=document.hidden ? null : Date.now(); saveGame(); render();
+    }
+    function syncElapsed() {
+      if(!game || game.won || document.hidden || activeStartedAt===null) return;
+      const now=Date.now();
+      const seconds=Math.floor(Math.max(0,now-activeStartedAt)/1000);
+      if(seconds>0) {
+        game.elapsed=Math.max(0,Number(game.elapsed)||0)+seconds;
+        activeStartedAt+=seconds*1000;
+        game.startedAt=activeStartedAt;
+      }
+    }
+    function isValidSavedGame(candidate) {
+      if(!candidate || typeof candidate!=='object' || !Array.isArray(candidate.stock) || !Array.isArray(candidate.waste) || !Array.isArray(candidate.tableau) || candidate.tableau.length!==7 || !candidate.foundations || !SUITS.every(s=>Array.isArray(candidate.foundations[s]))) return false;
+      if(![1,3].includes(candidate.drawMode) || !Number.isFinite(candidate.moves) || candidate.moves<0 || !Number.isFinite(candidate.elapsed) || candidate.elapsed<0 || typeof candidate.won!=='boolean') return false;
+      const cards=[...candidate.stock,...candidate.waste,...candidate.tableau.flat(),...SUITS.flatMap(s=>candidate.foundations[s])];
+      if(cards.length!==52) return false;
+      const expected=new Set(SUITS.flatMap(s=>Array.from({length:13},(_,i)=>s+'-'+(i+1))));
+      const ids=new Set();
+      for(const card of cards) {
+        if(!card || !SUITS.includes(card.suit) || !Number.isInteger(card.rank) || card.rank<1 || card.rank>13 || card.id!==card.suit+'-'+card.rank || typeof card.faceUp!=='boolean' || ids.has(card.id)) return false;
+        ids.add(card.id);
+      }
+      if(ids.size!==expected.size || [...expected].some(id=>!ids.has(id))) return false;
+      if(candidate.stock.some(card=>card.faceUp) || candidate.waste.some(card=>!card.faceUp) || SUITS.some(s=>candidate.foundations[s].some((card,i)=>!card.faceUp || card.suit!==s || card.rank!==i+1))) return false;
+      for(const column of candidate.tableau) {
+        if(!Array.isArray(column)) return false;
+        let faceUpSeen=false;
+        for(const card of column) {
+          if(card.faceUp) faceUpSeen=true;
+          else if(faceUpSeen) return false;
+        }
+      }
+      const foundationCount=SUITS.reduce((n,s)=>n+candidate.foundations[s].length,0);
+      if(candidate.won && foundationCount!==52) return false;
+      return true;
     }
     function saveGame() {
       if(!game) return;
+      syncElapsed();
       try { localStorage.setItem(SAVE_KEY,JSON.stringify({game,history,savedAt:Date.now()})); } catch(e) { /* private browsing can disable storage */ }
     }
     function loadGame() {
       try {
         const saved=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');
-        if(saved?.game && Array.isArray(saved.game.tableau) && saved.game.tableau.length===7 && saved.game.foundations) {
-          game=saved.game; history=Array.isArray(saved.history)?saved.history:[]; selected=null; return true;
+        if(saved?.game && isValidSavedGame(saved.game)) {
+          game=saved.game;
+          history=Array.isArray(saved.history)?saved.history.filter(isValidSavedGame).slice(-80):[];
+          selected=null;
+          activeStartedAt=game.won || document.hidden ? null : Date.now();
+          game.startedAt=activeStartedAt ?? Date.now();
+          return true;
         }
-      } catch(e) { /* damaged save is ignored */ }
+      } catch(e) { /* damaged or unavailable save is ignored */ }
+      activeStartedAt=null;
       return false;
     }
     function saveUiPrefs() {
@@ -370,12 +413,19 @@
       } catch(e) { /* keep the default expanded greeting */ }
     }
     function pushHistory() {
+      syncElapsed();
       history.push(deepCopy(game));
       if(history.length>80) history.shift();
     }
     function undo() {
+      syncElapsed();
       if(!history.length) { showToast('Noch kein Zug zum Rückgängigmachen.'); return; }
-      game=history.pop(); selected=null; saveGame(); render(); showToast('Letzter Zug rückgängig gemacht.');
+      const elapsed=Math.max(0,Number(game.elapsed)||0);
+      game=history.pop();
+      game.elapsed=Math.max(elapsed,Number(game.elapsed)||0);
+      game.startedAt=Date.now();
+      activeStartedAt=game.won || document.hidden ? null : Date.now();
+      selected=null; saveGame(); render(); showToast('Letzter Zug rückgängig gemacht.');
     }
     function elapsedString(seconds) {
       const s=Math.max(0,Math.floor(seconds||0));
@@ -803,9 +853,17 @@
     function checkWin() {
       const total=SUITS.reduce((n,s)=>n+game.foundations[s].length,0);
       if(total===52 && !game.won) {
+        syncElapsed();
         game.won=true;
-        const best=Number(localStorage.getItem(BEST_KEY));
-        if(!best || game.elapsed<best) { try { localStorage.setItem(BEST_KEY,String(game.elapsed)); } catch(e) { /* best time remains optional */ } }
+        activeStartedAt=null;
+        let best=null;
+        try {
+          const stored=localStorage.getItem(BEST_KEY);
+          if(stored!==null && Number.isFinite(Number(stored))) best=Number(stored);
+        } catch(e) { /* best time is optional when storage is unavailable */ }
+        if(best===null || game.elapsed<best) {
+          try { localStorage.setItem(BEST_KEY,String(game.elapsed)); } catch(e) { /* best time remains optional */ }
+        }
         saveGame(); updateStats(); $('winModal').classList.add('show');
       }
     }
@@ -814,7 +872,6 @@
     function setDrawMode(mode) { game.drawMode=mode; selected=null; saveGame(); render(); }
 
     // Tap support, including tap-to-move on small screens.
-    $('board');
     $('topPiles').addEventListener('click',handleClick);
     $('tableau').addEventListener('click',handleClick);
     $('newGame').addEventListener('click',()=>openModal('confirmModal'));
@@ -851,14 +908,31 @@
       saveUiPrefs();
     });
     loadUiPrefs();
-    window.addEventListener('pagehide',()=>{ saveGame(); saveUiPrefs(); });
-    document.addEventListener('visibilitychange',()=>{ if(document.hidden) { saveGame(); saveUiPrefs(); } });
+    window.addEventListener('pagehide',()=>{
+      syncElapsed(); activeStartedAt=null; saveGame(); saveUiPrefs();
+    });
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden) {
+        syncElapsed(); activeStartedAt=null; saveGame(); saveUiPrefs();
+      } else if(game && !game.won) {
+        activeStartedAt=Date.now();
+      }
+    });
+    window.addEventListener('pageshow',()=>{
+      if(game && !game.won && !document.hidden && activeStartedAt===null) activeStartedAt=Date.now();
+    });
     $('winNew').addEventListener('click',()=>{ closeModal('winModal'); makeNewGame(game?.drawMode||1); });
     ['settingsModal','rulesModal','confirmModal','winModal'].forEach(id=>$(id).addEventListener('click',e=>{ if(e.target.id===id) closeModal(id); }));
 
-    if(!loadGame()) makeNewGame(1); else { if(!Number.isFinite(game.elapsed)) game.elapsed=0; render(); }
+    if(!loadGame()) makeNewGame(1); else {
+      render();
+      if(game.won) $('winModal').classList.add('show');
+      else checkWin();
+    }
     if(timerId) clearInterval(timerId);
-    timerId=setInterval(()=>{ if(game && !game.won) { game.elapsed=(game.elapsed||0)+1; updateStats(); saveGame(); } },1000);
+    timerId=setInterval(()=>{
+      if(game && !game.won && !document.hidden) { syncElapsed(); updateStats(); saveGame(); }
+    },1000);
 
     // PWA-Updates: beim Start, beim Zurückkehren in die App und alle 30 Sekunden im Vordergrund prüfen.
     // updateViaCache:'none' verhindert, dass ein alter HTTP-Cache die neue Service-Worker-Datei verdeckt.
