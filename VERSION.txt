@@ -1,11 +1,11 @@
 7-Eleven Solitaire
-Version 2.2.0
+Version 2.3.0
 © 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED
 
-Änderungen in Version 2.2.0:
+Änderungen in Version 2.3.0:
 - Das grüne Statusfeld „Alles aktuell – du verwendest bereits Version … / Es ist kein Update verfügbar“ wird nach einer manuellen Update-Prüfung nicht mehr angezeigt.
 - Meldungen zu laufender Prüfung, verfügbaren Updates und Fehlern bleiben im Einstellungsfenster erhalten.
-- Versionsanzeige im Einstellungsmenü und Service-Worker-Cache auf Version 2.2.0 aktualisiert.
+- Versionsanzeige im Einstellungsmenü und Service-Worker-Cache auf Version 2.3.0 aktualisiert.
 - Spielmechanik, Kartenmotive, Gestaltung, Speichern und PWA-Update-Erkennung bleiben unverändert.
 
 Versionshistorie:
@@ -22,4 +22,4 @@ Versionshistorie:
 2.0.0 Update-Rückmeldungen im Einstellungsfenster überarbeitet.
 2.1.0 Versionsbezogene Bestätigung bei erfolgreicher Prüfung ohne verfügbares Update wiederhergestellt.
 
-2.2.0 Zweizeilige Darstellung der Bestätigung nach erfolgreicher Update-Prüfung; „Es ist kein Update verfügbar.“ steht in einer eigenen zweiten Zeile.
+2.3.0 Zweizeilige Darstellung der Bestätigung nach erfolgreicher Update-Prüfung; „Es ist kein Update verfügbar.“ steht in einer eigenen zweiten Zeile.

@@ -1,5 +1,5 @@
 7-Eleven Solitaire
-Version 2.2.0 | © 2026 7-Eleven Solitaire
+Version 2.3.0 | © 2026 7-Eleven Solitaire
 
 SPIELEN
 - index.html in einem aktuellen Browser öffnen.
@@ -37,8 +37,8 @@ GITHUB PAGES
 4. Auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen.
 
 UPDATES
-- Sichtbare Version: 2.2.0 (wird im Einstellungsmenü angezeigt).
-- Interne Cache-Kennung: 7eleven-solitaire-v2.2.0-build1.
+- Sichtbare Version: 2.3.0 (wird im Einstellungsmenü angezeigt).
+- Interne Cache-Kennung: 7eleven-solitaire-v2.3.0-build1.
 - Die App prüft beim Start und beim Zurückkehren in den Vordergrund auf neue Versionen.
 - Solange die App geöffnet und sichtbar ist, wird alle 30 Sekunden nach Updates gesucht.
 - Die Service-Worker-Datei wird mit updateViaCache: none aktualisiert.
@@ -65,4 +65,4 @@ VERSIONSHISTORIE
 2.0.0 — Überarbeitung der Update-Rückmeldungen im Einstellungsfenster.
 2.1.0 — Versionsbezogene Bestätigung bei erfolgreicher Prüfung ohne verfügbares Update wiederhergestellt.
 
-2.2.0 — Die Bestätigung nach einer erfolgreichen Update-Prüfung wird bewusst zweizeilig dargestellt: Versionsbestätigung in der ersten Zeile, „Es ist kein Update verfügbar.“ direkt darunter. Service-Worker- und App-Version aktualisiert.
+2.3.0 — Die Bestätigung nach einer erfolgreichen Update-Prüfung wird bewusst zweizeilig dargestellt: Versionsbestätigung in der ersten Zeile, „Es ist kein Update verfügbar.“ direkt darunter. Service-Worker- und App-Version aktualisiert.
