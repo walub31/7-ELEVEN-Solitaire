@@ -1,13 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="86" fill="#00693e"/>
-  <rect x="28" y="24" width="456" height="464" rx="58" fill="#fffdf8"/>
-  <path d="M92 83 H424 L354 174 H92 Z" fill="#ff6c00"/>
-  <path d="M410 83 H445 V157 C445 184 431 203 408 220 C360 254 325 290 303 333 H215 C241 273 285 232 351 183 C379 163 397 126 410 83 Z" fill="#ed1b2d"/>
-  <text x="256" y="383" text-anchor="middle" textLength="344" lengthAdjust="spacingAndGlyphs"
-        font-family="Arial, Helvetica, sans-serif" font-size="63" font-weight="900"
-        letter-spacing="-2" fill="#14734f">ELEVEN</text>
-  <rect x="214" y="400" width="84" height="60" fill="#ed1b2d"/>
-  <circle cx="414" cy="391" r="11" fill="none" stroke="#14734f" stroke-width="5"/>
-  <text x="414" y="396" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
-        font-size="14" font-weight="900" fill="#14734f">R</text>
+  <title>7-Eleven</title>
+  <image href="icon-512.png" x="0" y="0" width="512" height="512" />
 </svg>
