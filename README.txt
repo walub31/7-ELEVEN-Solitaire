@@ -53,6 +53,7 @@ KARTENMOTIVE / HINWEIS
 - Dies ist eine eigenständige Solitaire-Umsetzung und keine offizielle 7-Eleven-Anwendung.
 
 VERSIONSHISTORIE
+2.8.2 — Pausenfenster nach App-Rückkehr oder erneutem Öffnen; Spielzeit läuft erst nach „Fortfahren“ weiter.
 2.8.1 — Logo-Anzeige auf iOS korrigiert: Spielkopf, Kartenrückseiten und Weihnachtsgruß laden das PNG direkt; Spielmechanik und Layout unverändert.
 2.8.0 — 7-Eleven-Markenlogo im Spielkopf, auf Kartenrückseiten und im Weihnachtsbereich vereinheitlicht. Neue passende PWA- und Home-Bildschirm-Symbole; keine Änderungen an Spielmechanik oder Kartenmotiven.
 2.7.0 — Fehlerkorrekturen für das Wiederherstellen gewonnener Spiele, robuste Bestzeit-Speicherung, abgesicherte Prüfung gespeicherter Spielstände und genauere Erfassung der aktiven Spielzeit. Versionsangaben vereinheitlicht und FAQ an das automatische Aufdecken angepasst; keine optischen Änderungen.
