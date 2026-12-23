@@ -1,6 +1,11 @@
 7-Eleven Solitaire
-Version 2.8.1
+Version 2.8.2
 © 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED
+
+Änderungen in Version 2.8.2:
+- Beim Verlassen der App wird ein laufendes Spiel automatisch pausiert und gespeichert.
+- Beim Zurückkehren oder erneuten Öffnen erscheint ein Resume-Fenster mit Zügen und Spielzeit; die Uhr läuft erst nach „Fortfahren“ weiter.
+- Neue Spiele starten wie gewohnt ohne Pause-Abfrage; bestehende Spielstände und Karten bleiben erhalten.
 
 Änderungen in Version 2.8.0:
 - 7-Eleven-Markenlogo im Spielkopf, auf Kartenrückseiten und im Weihnachtsbereich vereinheitlicht.
@@ -16,6 +21,7 @@ Version 2.8.1
 - Keine Änderungen an Optik, Layout, Farben oder Kartenmotiven.
 
 Versionshistorie:
+2.8.2 Pausenfenster bei Rückkehr; Spielzeit startet erst nach „Fortfahren“.
 2.8.1 Logo-Anzeige auf iOS korrigiert; direkte PNG-Einbindung, keine Änderungen an Spielmechanik oder Layout.
 2.8.0 Logo und App-Symbole aktualisiert; Spielmechanik und Kartenmotive unverändert.
 2.7.0 Fehlerkorrekturen für Spielstand-Wiederherstellung, Bestzeit-Speicherung und aktive Spielzeit; robustere Speicherprüfung und einheitliche Versionsangaben.

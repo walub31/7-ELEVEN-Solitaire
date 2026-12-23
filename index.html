@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#0c4d39">
-  <meta name="description" content="7-Eleven Solitaire – klassisches Klondike im Thailand-Look, Version 2.8.1.">
+  <meta name="description" content="7-Eleven Solitaire – klassisches Klondike im Thailand-Look, Version 2.8.2.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="7-Eleven Solitaire">
@@ -161,6 +161,15 @@
     .modal .modal-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }
     .modal .tool-btn { color:#17543d; border-color:#b8cdbb; background:#e9f1e6; }
     .modal .tool-btn.primary { background:#f18a2a; color:#2e2a21; border-color:#e67c20; }
+    .resume-modal { text-align:center; border:1px solid #e4cf98; }
+    .resume-mark { width:54px; height:54px; margin:0 auto 12px; display:grid; place-items:center; border-radius:16px; background:linear-gradient(145deg,#11764f,#064430); color:#fff8e9; border:1px solid #e7c66e; box-shadow:inset 0 0 0 3px #ffffff12,0 5px 15px #001c1433; font-size:25px; font-weight:900; }
+    .resume-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin:15px 0 10px; }
+    .resume-stats > div { padding:11px 8px; border:1px solid #e6d6ad; border-radius:12px; background:#fffdf7; }
+    .resume-stats span { display:block; margin-bottom:3px; color:#718078; font-size:10px; letter-spacing:1.2px; text-transform:uppercase; font-weight:750; }
+    .resume-stats strong { color:#15563e; font-size:19px; font-variant-numeric:tabular-nums; }
+    .resume-note { color:#66766d; margin:8px 0 0; }
+    .resume-modal .modal-actions { justify-content:center; }
+    .resume-modal .tool-btn.primary { width:100%; min-height:46px; font-weight:800; }
     .settings-version { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 12px; border:1px solid #b8cdbb; border-radius:10px; background:#eef4e9; color:#244638; font-size:13px; }
     .settings-version strong { color:#0d6044; font-size:17px; font-variant-numeric:tabular-nums; }
     .settings-copyright { margin:8px 0 10px !important; color:#64796c; font-size:9px !important; letter-spacing:.7px; text-align:center; }
@@ -299,12 +308,26 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
+    <div class="modal resume-modal">
+      <div class="resume-mark" aria-hidden="true">Ⅱ</div>
+      <h2 id="resumeTitle">Spiel pausiert</h2>
+      <p>Willkommen zurück! Dein Spielstand ist sicher gespeichert.</p>
+      <div class="resume-stats" aria-label="Dein aktueller Spielstand">
+        <div><span>Züge</span><strong id="resumeMoves">0</strong></div>
+        <div><span>Spielzeit</span><strong id="resumeTime">00:00</strong></div>
+      </div>
+      <p class="resume-note">Die Spielzeit läuft erst weiter, wenn du fortfährst.</p>
+      <div class="modal-actions"><button class="tool-btn primary" id="resumeContinue" type="button">Fortfahren</button></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
   (() => {
     'use strict';
-    const VERSION = '2.8.1';
+    const VERSION = '2.8.2';
     const SAVE_KEY = 'sevenElevenSolitaire.save.v1';
     const UI_SAVE_KEY = 'sevenElevenSolitaire.ui.v1';
     const BEST_KEY = 'sevenElevenSolitaire.best.v1';
@@ -325,6 +348,7 @@
     let suppressClickUntil = 0;
     let hintVisualTimer = null;
     let activeStartedAt = null;
+    let resumeRequired = false;
 
     function deepCopy(value) { return JSON.parse(JSON.stringify(value)); }
     function rankText(rank) { return ({1:'A',11:'J',12:'Q',13:'K'})[rank] || String(rank); }
@@ -344,10 +368,12 @@
         }
       }
       game={stock:deck,waste:[],tableau,foundations:{hearts:[],diamonds:[],clubs:[],spades:[]},drawMode:mode,moves:0,elapsed:0,startedAt:Date.now(),won:false};
-      history=[]; selected=null; activeStartedAt=document.hidden ? null : Date.now(); saveGame(); render();
+      history=[]; selected=null; resumeRequired=false;
+      $('app').removeAttribute('inert'); $('app').removeAttribute('aria-hidden'); closeModal('resumeModal');
+      activeStartedAt=document.hidden ? null : Date.now(); saveGame(); render();
     }
-    function syncElapsed() {
-      if(!game || game.won || document.hidden || activeStartedAt===null) return;
+    function syncElapsed(allowHidden=false) {
+      if(!game || game.won || (document.hidden && !allowHidden) || activeStartedAt===null) return;
       const now=Date.now();
       const seconds=Math.floor(Math.max(0,now-activeStartedAt)/1000);
       if(seconds>0) {
@@ -393,8 +419,9 @@
           game=saved.game;
           history=Array.isArray(saved.history)?saved.history.filter(isValidSavedGame).slice(-80):[];
           selected=null;
-          activeStartedAt=game.won || document.hidden ? null : Date.now();
-          game.startedAt=activeStartedAt ?? Date.now();
+          activeStartedAt=null;
+          resumeRequired=!game.won;
+          game.startedAt=Date.now();
           return true;
         }
       } catch(e) { /* damaged or unavailable save is ignored */ }
@@ -418,6 +445,7 @@
       if(history.length>80) history.shift();
     }
     function undo() {
+      if(resumeRequired || document.hidden) return;
       syncElapsed();
       if(!history.length) { showToast('Noch kein Zug zum Rückgängigmachen.'); return; }
       const elapsed=Math.max(0,Number(game.elapsed)||0);
@@ -541,6 +569,7 @@
       updateStats(); $('undo').disabled=history.length===0; $('undo').style.opacity=history.length===0?'.48':'1';
     }
     function drawFromStock() {
+      if(resumeRequired || document.hidden) return;
       if(game.stock.length) {
         pushHistory();
         const count=Math.min(game.drawMode,game.stock.length);
@@ -604,6 +633,7 @@
       pushHistory(); const [moved]=removeSelectedCards(); moved.faceUp=true; pile.push(moved); saveMove(); return true;
     }
     function selectCard(cardEl) {
+      if(resumeRequired || document.hidden) return;
       const pile=cardEl.dataset.pile;
       if(pile==='tableau') {
         const col=Number(cardEl.dataset.column), index=Number(cardEl.dataset.index);
@@ -637,6 +667,7 @@
       return false;
     }
     function handleClick(event) {
+      if(resumeRequired || document.hidden) { event.preventDefault(); event.stopPropagation(); return; }
       if(performance.now() < suppressClickUntil) { event.preventDefault(); event.stopPropagation(); return; }
       const cardEl=event.target.closest('.playing-card');
       if(cardEl && cardEl.dataset.pile) { selectCard(cardEl); return; }
@@ -691,6 +722,7 @@
     document.addEventListener('dragstart', event=>{ if(event.target.closest?.('.playing-card')) event.preventDefault(); });
     document.addEventListener('contextmenu', event=>{ if(event.target.closest?.('.playing-card')) event.preventDefault(); });
     document.addEventListener('pointerdown', event=>{
+      if(resumeRequired || document.hidden) return;
       if(event.button!==undefined && event.button!==0) return;
       const cardEl=event.target.closest?.('.playing-card.face-up');
       if(!cardEl || !cardEl.dataset.pile) return;
@@ -826,6 +858,7 @@
       hintVisualTimer=setTimeout(clearHintHighlights,3200);
     }
     function hint() {
+      if(resumeRequired || document.hidden) return;
       const h=findHint();
       if(!h) { clearHintHighlights(); selected=null; showToast('Keine offensichtlichen Züge mehr. Prüfe, ob noch Karten im Nachziehstapel liegen.'); return; }
       selected=null;
@@ -855,6 +888,8 @@
       if(total===52 && !game.won) {
         syncElapsed();
         game.won=true;
+        resumeRequired=false;
+        $('app').removeAttribute('inert'); $('app').removeAttribute('aria-hidden');
         activeStartedAt=null;
         let best=null;
         try {
@@ -869,7 +904,41 @@
     }
     function openModal(id) { $(id).classList.add('show'); }
     function closeModal(id) { $(id).classList.remove('show'); }
-    function setDrawMode(mode) { game.drawMode=mode; selected=null; saveGame(); render(); }
+    function pauseForBackground() {
+      if(!game || game.won) return;
+      syncElapsed(true);
+      activeStartedAt=null;
+      resumeRequired=true;
+      selected=null;
+      if(dragState) { clearDragVisuals(); dragState=null; }
+      saveGame();
+      saveUiPrefs();
+    }
+    function showResumeModal() {
+      if(!game || game.won || !resumeRequired || document.hidden) return;
+      $('resumeMoves').textContent=String(game.moves);
+      $('resumeTime').textContent=elapsedString(game.elapsed);
+      $('app').setAttribute('inert','');
+      $('app').setAttribute('aria-hidden','true');
+      openModal('resumeModal');
+      $('resumeContinue').focus();
+    }
+    function continueSavedGame() {
+      if(!game || game.won) {
+        resumeRequired=false;
+        $('app').removeAttribute('inert'); $('app').removeAttribute('aria-hidden');
+        closeModal('resumeModal');
+        return;
+      }
+      resumeRequired=false;
+      $('app').removeAttribute('inert'); $('app').removeAttribute('aria-hidden');
+      closeModal('resumeModal');
+      activeStartedAt=document.hidden ? null : Date.now();
+      game.startedAt=activeStartedAt ?? Date.now();
+      saveGame();
+      updateStats();
+    }
+    function setDrawMode(mode) { if(resumeRequired || document.hidden) return; game.drawMode=mode; selected=null; saveGame(); render(); }
 
     // Tap support, including tap-to-move on small screens.
     $('topPiles').addEventListener('click',handleClick);
@@ -909,25 +978,34 @@
     });
     loadUiPrefs();
     window.addEventListener('pagehide',()=>{
-      syncElapsed(); activeStartedAt=null; saveGame(); saveUiPrefs();
+      if(game && !game.won) pauseForBackground();
+      else { syncElapsed(true); activeStartedAt=null; saveGame(); saveUiPrefs(); }
     });
     document.addEventListener('visibilitychange',()=>{
       if(document.hidden) {
-        syncElapsed(); activeStartedAt=null; saveGame(); saveUiPrefs();
+        if(game && !game.won) pauseForBackground();
       } else if(game && !game.won) {
-        activeStartedAt=Date.now();
+        if(resumeRequired) showResumeModal();
+        else if(activeStartedAt===null) activeStartedAt=Date.now();
       }
     });
     window.addEventListener('pageshow',()=>{
-      if(game && !game.won && !document.hidden && activeStartedAt===null) activeStartedAt=Date.now();
+      if(game && !game.won && !document.hidden) {
+        if(resumeRequired) showResumeModal();
+        else if(activeStartedAt===null) activeStartedAt=Date.now();
+      }
     });
     $('winNew').addEventListener('click',()=>{ closeModal('winModal'); makeNewGame(game?.drawMode||1); });
+    $('resumeContinue').addEventListener('click',continueSavedGame);
     ['settingsModal','rulesModal','confirmModal','winModal'].forEach(id=>$(id).addEventListener('click',e=>{ if(e.target.id===id) closeModal(id); }));
 
     if(!loadGame()) makeNewGame(1); else {
       render();
       if(game.won) $('winModal').classList.add('show');
-      else checkWin();
+      else {
+        checkWin();
+        if(!game.won) showResumeModal();
+      }
     }
     if(timerId) clearInterval(timerId);
     timerId=setInterval(()=>{

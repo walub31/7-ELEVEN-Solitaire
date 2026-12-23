@@ -1,5 +1,5 @@
 7-Eleven Solitaire
-Version 2.8.1 | © 2026 7-Eleven Solitaire
+Version 2.8.2 | © 2026 7-Eleven Solitaire
 
 SPIELEN
 - index.html in einem aktuellen Browser öffnen.
@@ -25,6 +25,7 @@ KLONDIKE-REGELN
 - Drei-Karten-Modus legt drei Karten in Reihenfolge auf den Ablagestapel; nur die oberste ist spielbar.
 
 SPEICHERN
+- Beim Verlassen der App wird ein laufendes Spiel automatisch pausiert und gespeichert. Beim Zurückkehren oder erneuten Öffnen erscheint „Spiel pausiert“; die Spielzeit läuft erst nach Antippen von „Fortfahren“ weiter.
 - Spielstand, Zugverlauf und Spielzeit werden in localStorage gespeichert. Die Spielzeit läuft nur, solange die App sichtbar aktiv ist; Pausen im Hintergrund werden nicht mitgezählt.
 - Beim erneuten Öffnen wird der letzte Spielstand wiederhergestellt.
 - Speichern erfolgt nach Spielzügen, regelmäßig während des Spiels sowie beim Wechsel in den Hintergrund und beim Verlassen.
@@ -37,8 +38,8 @@ GITHUB PAGES
 4. Auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen.
 
 UPDATES
-- Sichtbare Version: 2.8.1 (wird im Einstellungsmenü angezeigt).
-- Interne Cache-Kennung: 7eleven-solitaire-v2.8.1-build1.
+- Sichtbare Version: 2.8.2 (wird im Einstellungsmenü angezeigt).
+- Interne Cache-Kennung: 7eleven-solitaire-v2.8.2-build1.
 - Die App prüft beim Start und beim Zurückkehren in den Vordergrund auf neue Versionen.
 - Solange die App geöffnet und sichtbar ist, wird alle 30 Sekunden nach Updates gesucht.
 - Die Service-Worker-Datei wird mit updateViaCache: none aktualisiert.
