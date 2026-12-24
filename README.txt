@@ -1,5 +1,5 @@
 7-Eleven Solitaire
-Version 2.8.4 | © 2026 7-Eleven Solitaire
+Version 2.8.5 | © 2026 7-Eleven Solitaire
 
 SPIELEN
 - index.html in einem aktuellen Browser öffnen.
@@ -38,8 +38,8 @@ GITHUB PAGES
 4. Auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen.
 
 UPDATES
-- Sichtbare Version: 2.8.4 (wird im Einstellungsmenü angezeigt).
-- Interne Cache-Kennung: 7eleven-solitaire-v2.8.4-build1.
+- Sichtbare Version: 2.8.5 (wird im Einstellungsmenü angezeigt).
+- Interne Cache-Kennung: 7eleven-solitaire-v2.8.5-build1.
 - Die App prüft beim Start und beim Zurückkehren in den Vordergrund auf neue Versionen.
 - Solange die App geöffnet und sichtbar ist, wird alle 30 Sekunden nach Updates gesucht.
 - Die Service-Worker-Datei wird mit updateViaCache: none aktualisiert.
@@ -53,6 +53,7 @@ KARTENMOTIVE / HINWEIS
 - Dies ist eine eigenständige Solitaire-Umsetzung und keine offizielle 7-Eleven-Anwendung.
 
 VERSIONSHISTORIE
+2.8.5 — Kartenanzahl unten rechts auf der Kartenrückseite, halbtransparent und gut lesbar.
 2.8.4 — Anzahl der verbleibenden Karten sitzt jetzt innerhalb der inneren Rahmenlinie des Nachziehstapels, rechts mittig ausgerichtet.
 2.8.3 — Doppelte Darstellung während des Ziehens behoben. Die nächste Ablage- bzw. Zielstapelkarte wird im passenden Modus sichtbar; verschobene Tableau-Kartenfolgen werden als zusammenhängende Drag-Vorschau dargestellt.
 2.8.2 — Pausenfenster nach App-Rückkehr oder erneutem Öffnen; Spielzeit läuft erst nach „Fortfahren“ weiter.
