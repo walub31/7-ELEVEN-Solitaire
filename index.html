@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#0c4d39">
-  <meta name="description" content="7-Eleven Solitaire – klassisches Klondike im Thailand-Look, Version 2.8.2.">
+  <meta name="description" content="7-Eleven Solitaire – klassisches Klondike im Thailand-Look, Version 2.8.3.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="7-Eleven Solitaire">
@@ -186,6 +186,8 @@
     .update-banner { display:none; flex:none; width:100%; margin:0 0 6px; padding:9px 10px; border:1px solid #ffbd65; border-radius:10px; color:#2d2b22; background:linear-gradient(90deg,#ffb14d,#f28a27); font-size:12px; font-weight:850; text-align:center; box-shadow:0 3px 10px #001c1466; }
     .update-banner.show { display:block; }
     .drag-ghost { position:fixed !important; z-index:3000 !important; pointer-events:none !important; opacity:.96; transform:rotate(2deg) scale(1.03); box-shadow:0 12px 28px #00170f99 !important; }
+    .playing-card.drag-source-hidden { visibility:hidden !important; }
+    .drag-ghost-stack { position:fixed !important; z-index:3000 !important; pointer-events:none !important; filter:drop-shadow(0 12px 12px #00170f99); transform:rotate(2deg) scale(1.03); transform-origin:top left; }
     .drag-target { outline:3px solid #ffce75 !important; outline-offset:1px; background-color:#f5bf5a24 !important; }
     #rotateNotice { display:none; position:fixed; inset:0; z-index:2000; background:#0b4d38; color:#fff6e3; align-items:center; justify-content:center; text-align:center; padding:30px; }
     #rotateNotice .inner { max-width:300px; }
@@ -260,7 +262,7 @@
   <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal settings-modal">
       <h2 id="settingsTitle">Einstellungen</h2>
-      <div class="settings-version"><span>Installierte Version</span><strong id="appVersion">2.8.1</strong></div>
+      <div class="settings-version"><span>Installierte Version</span><strong id="appVersion">2.8.3</strong></div>
       <p class="settings-copyright">© 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED</p>
       <div class="settings-actions">
         <button class="tool-btn primary" id="checkUpdatesNow" type="button">↻　Auf Updates prüfen</button>
@@ -327,7 +329,7 @@
   <script>
   (() => {
     'use strict';
-    const VERSION = '2.8.2';
+    const VERSION = '2.8.3';
     const SAVE_KEY = 'sevenElevenSolitaire.save.v1';
     const UI_SAVE_KEY = 'sevenElevenSolitaire.ui.v1';
     const BEST_KEY = 'sevenElevenSolitaire.best.v1';
@@ -698,19 +700,77 @@
       if(pile==='foundation') return {pile:'foundation',suit:cardEl.dataset.suit,cardId:cardEl.dataset.cardId};
       return null;
     }
+    function cardsForDragSource(source) {
+      if(source.pile==='tableau') return game.tableau[source.column]?.slice(source.index) || [];
+      if(source.pile==='waste') return game.waste.length ? [game.waste[game.waste.length-1]] : [];
+      if(source.pile==='foundation') {
+        const pile=game.foundations[source.suit];
+        return pile?.length ? [pile[pile.length-1]] : [];
+      }
+      return [];
+    }
+    function revealNextCardUnderDrag(source, sourceElement) {
+      let nextCard=null;
+      if(source.pile==='waste' && game.drawMode===1 && game.waste.length>1) {
+        nextCard=game.waste[game.waste.length-2];
+      } else if(source.pile==='foundation') {
+        const pile=game.foundations[source.suit];
+        if(pile.length>1) nextCard=pile[pile.length-2];
+      }
+      if(!nextCard) return;
+      const details=source.pile==='foundation' ? {suit:source.suit} : {};
+      const reveal=createFaceCard(nextCard,source.pile,details);
+      reveal.classList.add('drag-source-reveal');
+      if(source.pile==='waste') {
+        reveal.classList.add('fan');
+        reveal.style.left=sourceElement.style.left || '0px';
+      }
+      reveal.style.zIndex='19';
+      reveal.style.pointerEvents='none';
+      sourceElement.parentElement.insertBefore(reveal,sourceElement);
+    }
     function beginDragGhost(state, x, y) {
       const source=state.element;
-      const ghost=source.cloneNode(true);
-      ghost.classList.remove('selected');
-      ghost.classList.add('drag-ghost');
-      const rect=source.getBoundingClientRect();
-      ghost.style.width=`${rect.width}px`; ghost.style.height=`${rect.height}px`;
-      ghost.style.left=`${x-rect.width/2}px`; ghost.style.top=`${y-rect.height/2}px`;
+      const cards=cardsForDragSource(state.source);
+      let sourceElements=[source];
+      if(state.source.pile==='tableau') {
+        sourceElements=cards.map(card=>Array.from(document.querySelectorAll('.playing-card')).find(el=>el.dataset.cardId===card.id)).filter(Boolean);
+      }
+      if(!sourceElements.length) return;
+      const firstRect=sourceElements[0].getBoundingClientRect();
+      const ghost=document.createElement('div');
+      ghost.className='drag-ghost-stack';
+      let bottom=firstRect.bottom;
+      sourceElements.forEach((element,index)=>{
+        const rect=element.getBoundingClientRect();
+        const clone=element.cloneNode(true);
+        clone.classList.remove('selected','hint-source','drag-source-hidden');
+        clone.style.position='absolute';
+        clone.style.left='0';
+        clone.style.top=`${rect.top-firstRect.top}px`;
+        clone.style.width=`${rect.width}px`;
+        clone.style.height=`${rect.height}px`;
+        clone.style.zIndex=String(index+1);
+        clone.style.transform='none';
+        clone.style.visibility='visible';
+        ghost.appendChild(clone);
+        element.classList.add('drag-source-hidden');
+        bottom=Math.max(bottom,rect.bottom);
+      });
+      ghost.style.width=`${firstRect.width}px`;
+      ghost.style.height=`${Math.max(firstRect.height,bottom-firstRect.top)}px`;
+      ghost.style.left=`${x-firstRect.width/2}px`;
+      ghost.style.top=`${y-firstRect.height/2}px`;
       document.body.appendChild(ghost);
-      state.ghost=ghost; state.started=true;
+      state.hiddenElements=sourceElements;
+      state.ghost=ghost;
+      state.started=true;
+      revealNextCardUnderDrag(state.source,source);
     }
     function clearDragVisuals() {
       document.querySelectorAll('.drag-target').forEach(el=>el.classList.remove('drag-target'));
+      document.querySelectorAll('.drag-source-hidden').forEach(el=>el.classList.remove('drag-source-hidden'));
+      document.querySelectorAll('.drag-source-reveal').forEach(el=>el.remove());
       if(dragState?.ghost) dragState.ghost.remove();
     }
     function updateDragTarget(x,y) {

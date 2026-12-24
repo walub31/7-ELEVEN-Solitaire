@@ -1,6 +1,13 @@
 7-Eleven Solitaire
-Version 2.8.2
+Version 2.8.3
 © 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED
+
+Änderungen in Version 2.8.3:
+- Während des Ziehens wird die gezogene Karte am Ursprungsplatz ausgeblendet, damit sie nicht doppelt erscheint.
+- Beim Ziehen aus dem Ablagestapel wird im Ein-Karten-Modus sofort die darunterliegende Karte sichtbar.
+- Beim Ziehen von Tableau-Kartenfolgen folgt die komplette Kartenfolge als Drag-Vorschau; die ursprünglichen Karten werden bis zum Ablegen ausgeblendet.
+- Beim Ziehen aus einem Zielstapel wird die darunterliegende Karte vorübergehend sichtbar.
+- Spielstand, Rückgängig-Funktion, Regeln und Kartenverteilung bleiben erhalten.
 
 Änderungen in Version 2.8.2:
 - Beim Verlassen der App wird ein laufendes Spiel automatisch pausiert und gespeichert.
@@ -21,6 +28,7 @@ Version 2.8.2
 - Keine Änderungen an Optik, Layout, Farben oder Kartenmotiven.
 
 Versionshistorie:
+2.8.3 Fehlerhafte Doppelanzeige beim Ziehen behoben; nächste Ablage-/Zielstapelkarte wird während des Ziehens sichtbar, Tableau-Kartenfolgen werden gemeinsam dargestellt.
 2.8.2 Pausenfenster bei Rückkehr; Spielzeit startet erst nach „Fortfahren“.
 2.8.1 Logo-Anzeige auf iOS korrigiert; direkte PNG-Einbindung, keine Änderungen an Spielmechanik oder Layout.
 2.8.0 Logo und App-Symbole aktualisiert; Spielmechanik und Kartenmotive unverändert.
