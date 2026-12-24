@@ -1,6 +1,9 @@
 7-Eleven Solitaire
-Version 2.8.5
+Version 2.8.6
 © 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED
+
+Änderungen in Version 2.8.6:
+- Die weiße Kartenanzahl sitzt schlicht und ohne zusätzliche Plakette zentriert auf dem rechten roten Abschnitt des unteren Farbbalkens, direkt links am weißen Innenrand.
 
 Änderungen in Version 2.8.5:
 - Die Kartenanzahl sitzt unten rechts auf der Kartenrückseite an der markierten Position. Dezenter, halbtransparenter Hintergrund für gute Lesbarkeit.
@@ -34,6 +37,7 @@ Version 2.8.5
 - Keine Änderungen an Optik, Layout, Farben oder Kartenmotiven.
 
 Versionshistorie:
+2.8.6 Zahl auf dem Nachziehstapel schlicht auf dem rechten roten Abschnitt des unteren Farbbalkens ausgerichtet.
 2.8.5 Kartenanzahl unten rechts an der markierten Position; dezente halbtransparente Darstellung.
 2.8.4 Anzeige der verbleibenden Karten auf dem Nachziehstapel nach innen verlegt und rechts mittig ausgerichtet.
 2.8.3 Fehlerhafte Doppelanzeige beim Ziehen behoben; nächste Ablage-/Zielstapelkarte wird während des Ziehens sichtbar, Tableau-Kartenfolgen werden gemeinsam dargestellt.
