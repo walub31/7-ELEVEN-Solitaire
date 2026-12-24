@@ -1,6 +1,9 @@
 7-Eleven Solitaire
-Version 2.8.3
+Version 2.8.4
 © 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED
+
+Änderungen in Version 2.8.4:
+- Die Anzahl der verbleibenden Karten sitzt jetzt direkt auf der Kartenrückseite – innerhalb der inneren Rahmenlinie und rechts mittig ausgerichtet.
 
 Änderungen in Version 2.8.3:
 - Während des Ziehens wird die gezogene Karte am Ursprungsplatz ausgeblendet, damit sie nicht doppelt erscheint.
@@ -28,6 +31,7 @@ Version 2.8.3
 - Keine Änderungen an Optik, Layout, Farben oder Kartenmotiven.
 
 Versionshistorie:
+2.8.4 Anzeige der verbleibenden Karten auf dem Nachziehstapel nach innen verlegt und rechts mittig ausgerichtet.
 2.8.3 Fehlerhafte Doppelanzeige beim Ziehen behoben; nächste Ablage-/Zielstapelkarte wird während des Ziehens sichtbar, Tableau-Kartenfolgen werden gemeinsam dargestellt.
 2.8.2 Pausenfenster bei Rückkehr; Spielzeit startet erst nach „Fortfahren“.
 2.8.1 Logo-Anzeige auf iOS korrigiert; direkte PNG-Einbindung, keine Änderungen an Spielmechanik oder Layout.
