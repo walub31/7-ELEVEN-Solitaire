@@ -1,5 +1,5 @@
-// 7-Eleven Solitaire PWA Service Worker — Version 2.9.0
-const APP_VERSION = '2.9.0';
+// 7-Eleven Solitaire PWA Service Worker — Version 2.9.1
+const APP_VERSION = '2.9.1';
 const CACHE_NAME = `7eleven-solitaire-v${APP_VERSION}-build1`;
 const CORE_FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-512.png', './apple-touch-icon.png'];
 const ART_FILES = Array.from({length:52}, (_,i)=>`./card-${String(i+1).padStart(2,'0')}.jpg`);
