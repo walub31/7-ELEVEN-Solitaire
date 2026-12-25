@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#0c4d39">
-  <meta name="description" content="7-Eleven Solitaire – klassisches Klondike im Thailand-Look, Version 2.9.0.">
+  <meta name="description" content="7-Eleven Solitaire – klassisches Klondike im Thailand-Look, Version 2.9.1.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="7-Eleven Solitaire">
@@ -275,7 +275,7 @@
   <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal settings-modal">
       <h2 id="settingsTitle">Einstellungen</h2>
-      <div class="settings-version"><span>Installierte Version</span><strong id="appVersion">2.9.0</strong></div>
+      <div class="settings-version"><span>Installierte Version</span><strong id="appVersion">2.9.1</strong></div>
       <p class="settings-copyright">© 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED</p>
       <section class="difficulty-picker" aria-labelledby="difficultyTitle">
         <div class="difficulty-heading"><strong id="difficultyTitle">Schwierigkeit</strong><span>Gilt ab dem nächsten Spiel</span></div>
@@ -363,7 +363,7 @@
   <script>
   (() => {
     'use strict';
-    const VERSION = '2.9.0';
+    const VERSION = '2.9.1';
     const SAVE_KEY = 'sevenElevenSolitaire.save.v1';
     const UI_SAVE_KEY = 'sevenElevenSolitaire.ui.v1';
     const BEST_KEY = 'sevenElevenSolitaire.best.v1';
@@ -390,6 +390,7 @@
     let resumeRequired = false;
     let preferredDifficulty = 'medium';
     let hasSavedDifficultyPreference = false;
+    let lastBoardPointerAction = 0;
 
     function deepCopy(value) { return JSON.parse(JSON.stringify(value)); }
     function rankText(rank) { return ({1:'A',11:'J',12:'Q',13:'K'})[rank] || String(rank); }
@@ -763,7 +764,14 @@
       if(pile==='tableau') return tryMoveToTableau(Number(cardEl.dataset.column));
       return false;
     }
-    function handleClick(event) {
+    function handleBoardPointerUp(event) {
+      // iOS PWA: handle finger release directly; the later synthetic click is ignored.
+      if(event.pointerType!=='touch' && event.pointerType!=='pen') return;
+      lastBoardPointerAction=performance.now();
+      handleClick(event,true);
+    }
+    function handleClick(event,fromPointer=false) {
+      if(!fromPointer && performance.now()-lastBoardPointerAction<800) return;
       if(resumeRequired || document.hidden || game?.noMoves) { event.preventDefault(); event.stopPropagation(); return; }
       const cardEl=event.target.closest('.playing-card');
       if(cardEl && cardEl.dataset.pile) { selectCard(cardEl); return; }
@@ -983,8 +991,10 @@
     function setDrawMode(mode) { if(resumeRequired || document.hidden) return; game.drawMode=mode; selected=null; saveGame(); render(); }
 
     // Tap support, including tap-to-move on small screens.
-    $('topPiles').addEventListener('click',handleClick);
-    $('tableau').addEventListener('click',handleClick);
+    $('topPiles').addEventListener('pointerup',handleBoardPointerUp);
+    $('tableau').addEventListener('pointerup',handleBoardPointerUp);
+    $('topPiles').addEventListener('click',event=>handleClick(event,false));
+    $('tableau').addEventListener('click',event=>handleClick(event,false));
     $('newGame').addEventListener('click',()=>openModal('confirmModal'));
     $('confirmNew').addEventListener('click',()=>{ closeModal('confirmModal'); makeNewGame(); showToast('Neues Spiel wurde ausgeteilt.'); });
     $('cancelNew').addEventListener('click',()=>closeModal('confirmModal'));
