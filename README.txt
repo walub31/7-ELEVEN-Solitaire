@@ -1,5 +1,5 @@
 7-Eleven Solitaire
-Version 2.9.0 | © 2026 7-Eleven Solitaire
+Version 2.9.1 | © 2026 7-Eleven Solitaire
 
 SPIELEN
 - index.html in einem aktuellen Browser öffnen.
@@ -46,8 +46,8 @@ PUNKTEWERTUNG
 - Bei ausbleibenden legalen Zügen und aufgebrauchten Nachzieh-Durchgängen erscheint ein Neustart-/Rückgängig-Fenster.
 
 UPDATES
-- Sichtbare Version: 2.9.0 (wird im Einstellungsmenü angezeigt).
-- Interne Cache-Kennung: 7eleven-solitaire-v2.9.0-build1.
+- Sichtbare Version: 2.9.1 (wird im Einstellungsmenü angezeigt).
+- Interne Cache-Kennung: 7eleven-solitaire-v2.9.1-build1.
 - Die App prüft beim Start und beim Zurückkehren in den Vordergrund auf neue Versionen.
 - Solange die App geöffnet und sichtbar ist, wird alle 30 Sekunden nach Updates gesucht.
 - Die Service-Worker-Datei wird mit updateViaCache: none aktualisiert.
@@ -61,6 +61,7 @@ KARTENMOTIVE / HINWEIS
 - Dies ist eine eigenständige Solitaire-Umsetzung und keine offizielle 7-Eleven-Anwendung.
 
 VERSIONSHISTORIE
+2.9.1 — iPhone-Touch wird direkt beim Loslassen verarbeitet; doppelter synthetischer Klick wird unterdrückt.
 2.9.0 — Schwierigkeitsgrade, Punktewertung, Tap-only-Bedienung, saubere Kartenfolgen und Erkennung ohne mögliche Züge.
 2.8.3 — Doppelte Darstellung während des Ziehens behoben. Die nächste Ablage- bzw. Zielstapelkarte wird im passenden Modus sichtbar; verschobene Tableau-Kartenfolgen werden als zusammenhängende Drag-Vorschau dargestellt.
 2.8.2 — Pausenfenster nach App-Rückkehr oder erneutem Öffnen; Spielzeit läuft erst nach „Fortfahren“ weiter.
