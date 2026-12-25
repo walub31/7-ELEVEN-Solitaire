@@ -1,5 +1,5 @@
 7-Eleven Solitaire
-Version 2.8.3 | © 2026 7-Eleven Solitaire
+Version 2.9.0 | © 2026 7-Eleven Solitaire
 
 SPIELEN
 - index.html in einem aktuellen Browser öffnen.
@@ -9,9 +9,9 @@ SPIELEN
 SPIELINHALT
 - Klassisches Klondike-Solitaire mit 52 Karten.
 - Ziehmodus mit 1 oder 3 Karten.
-- Drag-and-Drop mit Finger oder Maus; alternativ Karte antippen und Zielfeld antippen.
-- Ganze offene Kartenfolgen können gemeinsam verschoben werden.
-- Rückgängig, Tipp-Funktion in der Hauptsteuerung, Regeln & FAQ im Einstellungsmenü. Die Tipp-Funktion markiert die konkrete Startkarte und das gültige Zielfeld.
+- Karten werden ausschließlich durch Antippen der Karte/Kartenfolge und anschließend des Zielfelds bewegt; Drag-and-Drop ist deaktiviert.
+- Ganze offene Kartenfolgen können gemeinsam per Antippen ausgewählt und verschoben werden; ihre Kartenabstände bleiben beim Umsetzen erhalten.
+- Rückgängig, Tipp-Funktion in der Hauptsteuerung, Regeln & FAQ sowie Schwierigkeitsauswahl im Einstellungsmenü. Tipps markieren Startkarte und Zielfeld und kosten Punkte.
 - Keine Musik und keine Soundeffekte; das Spiel ist bewusst stumm. Ausschließlich Deutsch.
 - 52 individuelle Sammelmarken-Motive: Jede Karte erhält ein anderes Bild.
 - 7-Eleven-Farben und Emblem auf dem Nachziehstapel; verdeckte Tableau-Karten haben einen schmalen orange-roten Mittelstreifen.
@@ -23,6 +23,7 @@ KLONDIKE-REGELN
 - Aufgedeckte Kartenfolgen müssen vollständig offen, absteigend und farblich abwechselnd sein.
 - Zielstapel beginnen mit dem Ass und steigen in derselben Kartenfarbe bis zum König.
 - Drei-Karten-Modus legt drei Karten in Reihenfolge auf den Ablagestapel; nur die oberste ist spielbar.
+- Schwierigkeitsgrade: Leicht (1 Karte, unbegrenzte Durchgänge), Mittel (3 Karten, bis zu 3 Durchgänge), Schwer (3 Karten, 1 Durchgang).
 
 SPEICHERN
 - Beim Verlassen der App wird ein laufendes Spiel automatisch pausiert und gespeichert. Beim Zurückkehren oder erneuten Öffnen erscheint „Spiel pausiert“; die Spielzeit läuft erst nach Antippen von „Fortfahren“ weiter.
@@ -37,9 +38,16 @@ GITHUB PAGES
 3. Die veröffentlichte Pages-Adresse öffnen.
 4. Auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen.
 
+PUNKTEWERTUNG
+- Tableau-Zug: +5 Punkte; dabei aufgedeckte verdeckte Karte: zusätzlich +5 Punkte.
+- Zug auf den Zielstapel: +10 Punkte; Rückzug einer Zielstapelkarte ins Tableau: −10 Punkte.
+- Tipp- und Rückgängig-Abzüge je nach Schwierigkeit: Leicht −5/−2, Mittel −10/−5, Schwer −15/−10.
+- Beim Rückgängig werden Zugpunkte zurückgesetzt; bereits verwendete Tipps bleiben als Abzug bestehen und der Rückgängig-Abzug kommt hinzu.
+- Bei ausbleibenden legalen Zügen und aufgebrauchten Nachzieh-Durchgängen erscheint ein Neustart-/Rückgängig-Fenster.
+
 UPDATES
-- Sichtbare Version: 2.8.3 (wird im Einstellungsmenü angezeigt).
-- Interne Cache-Kennung: 7eleven-solitaire-v2.8.3-build1.
+- Sichtbare Version: 2.9.0 (wird im Einstellungsmenü angezeigt).
+- Interne Cache-Kennung: 7eleven-solitaire-v2.9.0-build1.
 - Die App prüft beim Start und beim Zurückkehren in den Vordergrund auf neue Versionen.
 - Solange die App geöffnet und sichtbar ist, wird alle 30 Sekunden nach Updates gesucht.
 - Die Service-Worker-Datei wird mit updateViaCache: none aktualisiert.
@@ -53,6 +61,7 @@ KARTENMOTIVE / HINWEIS
 - Dies ist eine eigenständige Solitaire-Umsetzung und keine offizielle 7-Eleven-Anwendung.
 
 VERSIONSHISTORIE
+2.9.0 — Schwierigkeitsgrade, Punktewertung, Tap-only-Bedienung, saubere Kartenfolgen und Erkennung ohne mögliche Züge.
 2.8.3 — Doppelte Darstellung während des Ziehens behoben. Die nächste Ablage- bzw. Zielstapelkarte wird im passenden Modus sichtbar; verschobene Tableau-Kartenfolgen werden als zusammenhängende Drag-Vorschau dargestellt.
 2.8.2 — Pausenfenster nach App-Rückkehr oder erneutem Öffnen; Spielzeit läuft erst nach „Fortfahren“ weiter.
 2.8.1 — Logo-Anzeige auf iOS korrigiert: Spielkopf, Kartenrückseiten und Weihnachtsgruß laden das PNG direkt; Spielmechanik und Layout unverändert.
