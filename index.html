@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#0c4d39">
-  <meta name="description" content="7-Eleven Solitaire – klassisches Klondike im Thailand-Look, Version 2.8.3.">
+  <meta name="description" content="7-Eleven Solitaire – klassisches Klondike im Thailand-Look, Version 2.9.0.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="7-Eleven Solitaire">
@@ -99,7 +99,10 @@
     @keyframes light-twinkle { from { opacity:.45; filter:brightness(.85); } to { opacity:1; filter:brightness(1.45); } }
     @media (prefers-reduced-motion:reduce) { .christmas-greeting-row strong,.christmas-heart,.christmas-side-hearts i,.christmas-lights i { animation:none !important; } }
     @media (max-width:360px) { .christmas-greeting-row { grid-template-columns:23px minmax(0,1fr) 23px; gap:2px; } .christmas-memory-row { gap:4px; } .christmas-memory-text { font-size:9px; } .christmas-heart { font-size:20px; } .christmas-mini-brand { width:18px; height:18px; } }
-    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin:0 0 7px; flex:none; }
+    .stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin:0 0 7px; flex:none; }
+    .stats .stat { min-width:0; padding:6px 3px; }
+    .stats .stat .label { font-size:clamp(7px,2vw,9px); letter-spacing:.8px; }
+    .stats .stat b { font-size:clamp(13px,3.8vw,17px); }
     .stat { border:1px solid #ffffff30; background:#052f257d; border-radius:10px; padding:6px 6px; text-align:center; box-shadow:inset 0 1px #ffffff10; }
     .stat .label { display:block; color:#c7ded1; font-size:9px; letter-spacing:1.15px; text-transform:uppercase; }
     .stat b { display:block; font-size:17px; line-height:1.2; margin-top:3px; font-variant-numeric:tabular-nums; }
@@ -120,7 +123,7 @@
     .draw-count { position:absolute; right:3px; bottom:3px; z-index:8; color:#fff4d8; font-size:9px; font-weight:800; text-shadow:0 1px 3px #002; }
     .tableau { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:var(--gap); align-items:start; flex:1; min-height:0; }
     .column { min-width:0; position:relative; min-height:var(--ch); border:1px dashed #e1efdf35; border-radius:7px; }
-    .playing-card { position:absolute; left:6%; width:88%; height:var(--ch); border-radius:7px; overflow:hidden; user-select:none; -webkit-user-select:none; box-shadow:0 3px 6px #001d14a8; border:1px solid #e9dfcc; touch-action:none; }
+    .playing-card { position:absolute; left:6%; width:88%; height:var(--ch); border-radius:7px; overflow:hidden; user-select:none; -webkit-user-select:none; box-shadow:0 3px 6px #001d14a8; border:1px solid #e9dfcc; touch-action:manipulation; cursor:pointer; }
     .playing-card.face-down { width:88%; left:6%; height:var(--back-ch); border:1px solid #f1e2bd; background:linear-gradient(135deg,#0c754e,#064d39); cursor:pointer; }
     .playing-card.face-down::before { content:""; position:absolute; inset:3px; border:1px solid #f6e6c6a8; border-radius:3px; }
     .playing-card.face-down::after { content:""; position:absolute; inset:0; display:none; }
@@ -128,7 +131,7 @@
     .playing-card.face-up { color:var(--ink); background:var(--paper); border-color:#fff8e9; cursor:pointer; }
     .playing-card.red { color:#c72e32; }
     .playing-card.black { color:#27352f; }
-    .playing-card.selected { outline:3px solid #ffd36e; outline-offset:1px; z-index:90 !important; transform:translateY(-3px); box-shadow:0 0 0 3px #f4ba4e55,0 6px 12px #00231899; }
+    .playing-card.selected { outline:2px solid #ffd36e; outline-offset:1px; z-index:90 !important; transform:none; box-shadow:0 0 0 2px #f4ba4e55,0 6px 12px #00231899; }
     .playing-card.hint-source { outline:3px solid #fff0a8; outline-offset:2px; z-index:95 !important; animation:hintCardPulse .8s ease-in-out infinite alternate; }
     .column.hint-target,.foundation-slot.hint-target,.stock-slot.hint-target { outline:3px solid #ffd36e !important; outline-offset:2px; background-color:#f5bf5a2c !important; animation:hintTargetPulse .8s ease-in-out infinite alternate; }
     @keyframes hintCardPulse { from { box-shadow:0 0 0 2px #ffd36e55,0 3px 6px #001d14a8; } to { box-shadow:0 0 0 6px #ffd36eaa,0 6px 14px #001d14bb; } }
@@ -170,6 +173,14 @@
     .resume-note { color:#66766d; margin:8px 0 0; }
     .resume-modal .modal-actions { justify-content:center; }
     .resume-modal .tool-btn.primary { width:100%; min-height:46px; font-weight:800; }
+    .difficulty-picker { margin:11px 0 13px; padding:11px 10px 9px; border:1px solid #b8cdbb; border-radius:11px; background:#eef4e9; color:#244638; }
+    .difficulty-heading { display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:8px; }
+    .difficulty-heading strong { color:#0d6044; font-size:13px; }
+    .difficulty-heading span { color:#64796c; font-size:9px; }
+    .difficulty-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+    .difficulty-option { min-height:37px; border:1px solid #afc4b4; border-radius:8px; background:#fffdf7; color:#24513e; font-size:12px; font-weight:800; }
+    .difficulty-option.active { background:#0d6044; border-color:#0d6044; color:#fff8e9; box-shadow:inset 0 1px #ffffff38; }
+    .difficulty-description { margin:8px 1px 0!important; color:#52695b; font-size:10px!important; line-height:1.4!important; }
     .settings-version { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 12px; border:1px solid #b8cdbb; border-radius:10px; background:#eef4e9; color:#244638; font-size:13px; }
     .settings-version strong { color:#0d6044; font-size:17px; font-variant-numeric:tabular-nums; }
     .settings-copyright { margin:8px 0 10px !important; color:#64796c; font-size:9px !important; letter-spacing:.7px; text-align:center; }
@@ -211,6 +222,7 @@
     </header>
 
     <section class="stats" aria-label="Spielstatistik">
+      <div class="stat"><span class="label">Punkte</span><b id="score">0</b></div>
       <div class="stat"><span class="label">Züge</span><b id="moves">0</b></div>
       <div class="stat"><span class="label">Zeit</span><b id="time">00:00</b></div>
       <div class="stat"><span class="label">Bestzeit</span><b id="best">—</b></div>
@@ -253,7 +265,7 @@
       </span>
       <span class="christmas-collapsed">Weihnachtsgruß anzeigen <b>♥</b></span>
     </button>
-    <div class="bottom-note">Karten direkt mit dem Finger ziehen oder antippen und das Zielfeld auswählen.</div>
+    <div class="bottom-note">Karte oder Kartenfolge antippen und anschließend das gewünschte Zielfeld antippen.</div>
     <footer class="footer">© 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED</footer>
   </div>
 
@@ -262,8 +274,17 @@
   <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal settings-modal">
       <h2 id="settingsTitle">Einstellungen</h2>
-      <div class="settings-version"><span>Installierte Version</span><strong id="appVersion">2.8.3</strong></div>
+      <div class="settings-version"><span>Installierte Version</span><strong id="appVersion">2.9.0</strong></div>
       <p class="settings-copyright">© 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED</p>
+      <section class="difficulty-picker" aria-labelledby="difficultyTitle">
+        <div class="difficulty-heading"><strong id="difficultyTitle">Schwierigkeit</strong><span>Gilt ab dem nächsten Spiel</span></div>
+        <div class="difficulty-options" role="group" aria-label="Schwierigkeitsgrad">
+          <button class="difficulty-option" data-difficulty="easy" type="button" aria-pressed="false">Leicht</button>
+          <button class="difficulty-option active" data-difficulty="medium" type="button" aria-pressed="true">Mittel</button>
+          <button class="difficulty-option" data-difficulty="hard" type="button" aria-pressed="false">Schwer</button>
+        </div>
+        <p class="difficulty-description" id="difficultyDescription">Mittel: 3 Karten ziehen, bis zu 3 Durchgänge durch den Nachziehstapel.</p>
+      </section>
       <div class="settings-actions">
         <button class="tool-btn primary" id="checkUpdatesNow" type="button">↻　Auf Updates prüfen</button>
         <button class="tool-btn" id="settingsRules" type="button">☷　Regeln &amp; FAQ</button>
@@ -282,11 +303,12 @@
         <li><strong>Verdeckte Karten:</strong> Wird eine verdeckte Karte freigelegt, wird sie automatisch aufgedeckt. Eine allein oben liegende verdeckte Karte kannst du auch antippen.</li>
         <li><strong>Leere Reihe:</strong> In eine leere Tableau-Spalte darf nur ein König oder eine Kartenfolge mit einem König am Anfang.</li>
         <li><strong>Zielstapel:</strong> Beginne mit einem Ass. Danach folgen Karten derselben Farbe aufsteigend bis zum König.</li>
-        <li><strong>Nachziehstapel:</strong> Tippe links oben auf den verdeckten Stapel. Du kannst zwischen einer und drei Karten pro Zug wählen.</li>
+        <li><strong>Nachziehstapel:</strong> Tippe links oben auf den verdeckten Stapel. Du kannst zwischen einer und drei Karten pro Zug wählen. Die Schwierigkeit legt den Standard und die erlaubten Durchgänge fest.</li>
         <li><strong>Ablage:</strong> Die oberste offene Karte des Ablagestapels kann ins Tableau oder auf einen passenden Zielstapel gelegt werden.</li>
-        <li><strong>Rückgängig:</strong> Mit ↶ machst du den letzten Zug rückgängig. Der Spielstand wird automatisch gespeichert.</li>
+        <li><strong>Punkte:</strong> Ein Tableau-Zug bringt 5 Punkte, das Aufdecken einer verdeckten Karte weitere 5 und ein Zug auf den Zielstapel 10 Punkte. Ein Tipp und Rückgängig kosten abhängig von der Schwierigkeit Punkte.</li>
+        <li><strong>Rückgängig:</strong> Mit ↶ machst du den letzten Zug rückgängig. Die Punkte des Zuges werden zurückgesetzt; zusätzlich fällt ein Schwierigkeits-Punktabzug an.</li>
       </ol>
-      <p><strong>Bedienung:</strong> Ziehe eine offene Karte oder Kartenfolge mit dem Finger auf eine passende Reihe oder tippe die Karte und anschließend das Zielfeld an. Das Spiel hat keine Musik und keine Soundeffekte.</p>
+      <p><strong>Bedienung:</strong> Tippe eine offene Karte oder eine Kartenfolge an und danach das passende Zielfeld. Karten werden nicht gezogen oder verschoben. Das Spiel hat keine Musik und keine Soundeffekte.</p>
       <p><strong>Kartenmotive:</strong> Alle 52 Spielkarten besitzen ein eigenes, unterschiedliches Sammelmarkenmotiv. Die Kartenwerte und Symbole bleiben sichtbar; zusätzliche Beschriftungen sind bewusst weggelassen. Die Illustrationen wurden eigens für diese Spielversion gestaltet und sind keine offiziellen Coupon-Reproduktionen.</p>
       <p><strong>Hinweis:</strong> Dies ist eine eigenständige Solitaire-Umsetzung und keine offizielle 7-Eleven-Anwendung.</p>
       <div class="modal-actions"><button class="tool-btn primary" id="closeRules">Alles klar</button></div>
@@ -310,6 +332,17 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="noMovesModal" role="dialog" aria-modal="true" aria-labelledby="noMovesTitle">
+    <div class="modal">
+      <h2 id="noMovesTitle">Keine Spielzüge mehr möglich</h2>
+      <p>Es gibt keinen legalen Zug mehr und der Nachziehstapel kann nicht weiter durchgesehen werden. Du kannst den letzten Zug rückgängig machen oder direkt neu starten.</p>
+      <div class="modal-actions">
+        <button class="tool-btn" id="stuckUndo" type="button">Rückgängig</button>
+        <button class="tool-btn primary" id="stuckNewGame" type="button">Neues Spiel</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
     <div class="modal resume-modal">
       <div class="resume-mark" aria-hidden="true">Ⅱ</div>
@@ -329,11 +362,16 @@
   <script>
   (() => {
     'use strict';
-    const VERSION = '2.8.3';
+    const VERSION = '2.9.0';
     const SAVE_KEY = 'sevenElevenSolitaire.save.v1';
     const UI_SAVE_KEY = 'sevenElevenSolitaire.ui.v1';
     const BEST_KEY = 'sevenElevenSolitaire.best.v1';
     const SUITS = ['hearts','diamonds','clubs','spades'];
+    const DIFFICULTY_RULES = {
+      easy:{label:'Leicht',defaultDraw:1,maxRedeals:Infinity,hintPenalty:5,undoPenalty:2,description:'1 Karte ziehen, unbegrenzt viele Durchgänge. Tipp −5 Punkte, Rückgängig −2 Punkte.'},
+      medium:{label:'Mittel',defaultDraw:3,maxRedeals:3,hintPenalty:10,undoPenalty:5,description:'3 Karten ziehen, bis zu 3 Durchgänge durch den Nachziehstapel. Tipp −10 Punkte, Rückgängig −5 Punkte.'},
+      hard:{label:'Schwer',defaultDraw:3,maxRedeals:1,hintPenalty:15,undoPenalty:10,description:'3 Karten ziehen, nur 1 weiterer Durchgang durch den Nachziehstapel. Tipp −15 Punkte, Rückgängig −10 Punkte.'}
+    };
     const SYMBOL = {hearts:'♥',diamonds:'♦',clubs:'♣',spades:'♠'};
     const RED = new Set(['hearts','diamonds']);
     // 52 unterschiedliche Sammelmarken-Motive: jede Spielkarte hat ein eigenes Bild.
@@ -346,11 +384,11 @@
     let timerId = null;
     let swRegistration = null;
     let manualUpdateCheck = null;
-    let dragState = null;
-    let suppressClickUntil = 0;
     let hintVisualTimer = null;
     let activeStartedAt = null;
     let resumeRequired = false;
+    let preferredDifficulty = 'medium';
+    let hasSavedDifficultyPreference = false;
 
     function deepCopy(value) { return JSON.parse(JSON.stringify(value)); }
     function rankText(rank) { return ({1:'A',11:'J',12:'Q',13:'K'})[rank] || String(rank); }
@@ -361,7 +399,7 @@
       }
       return array;
     }
-    function makeNewGame(mode=1) {
+    function makeNewGame(mode=null,difficulty=preferredDifficulty) {
       const deck = shuffle(SUITS.flatMap(suit => Array.from({length:13},(_,i)=>({id:`${suit}-${i+1}`,suit,rank:i+1,faceUp:false}))));
       const tableau = Array.from({length:7},()=>[]);
       for(let col=0;col<7;col++) {
@@ -369,9 +407,11 @@
           const card=deck.pop(); card.faceUp=(row===col); tableau[col].push(card);
         }
       }
-      game={stock:deck,waste:[],tableau,foundations:{hearts:[],diamonds:[],clubs:[],spades:[]},drawMode:mode,moves:0,elapsed:0,startedAt:Date.now(),won:false};
+      const selectedDifficulty=DIFFICULTY_RULES[difficulty]?difficulty:'medium';
+      const rules=DIFFICULTY_RULES[selectedDifficulty];
+      game={stock:deck,waste:[],tableau,foundations:{hearts:[],diamonds:[],clubs:[],spades:[]},drawMode:[1,3].includes(mode)?mode:rules.defaultDraw,difficulty:selectedDifficulty,redealsUsed:0,pointsEarned:0,hintPenalty:0,undoPenalty:0,noMoves:false,moves:0,elapsed:0,startedAt:Date.now(),won:false};
       history=[]; selected=null; resumeRequired=false;
-      $('app').removeAttribute('inert'); $('app').removeAttribute('aria-hidden'); closeModal('resumeModal');
+      $('app').removeAttribute('inert'); $('app').removeAttribute('aria-hidden'); closeModal('resumeModal'); closeModal('noMovesModal');
       activeStartedAt=document.hidden ? null : Date.now(); saveGame(); render();
     }
     function syncElapsed(allowHidden=false) {
@@ -384,9 +424,44 @@
         game.startedAt=activeStartedAt;
       }
     }
+    function normalizeGameData(candidate) {
+      if(!candidate || typeof candidate!=='object') return candidate;
+      if(!DIFFICULTY_RULES[candidate.difficulty]) candidate.difficulty='easy';
+      if(!Number.isFinite(candidate.pointsEarned)) candidate.pointsEarned=0;
+      if(!Number.isFinite(candidate.hintPenalty) || candidate.hintPenalty<0) candidate.hintPenalty=0;
+      if(!Number.isFinite(candidate.undoPenalty) || candidate.undoPenalty<0) candidate.undoPenalty=0;
+      if(!Number.isInteger(candidate.redealsUsed) || candidate.redealsUsed<0) candidate.redealsUsed=0;
+      if(typeof candidate.noMoves!=='boolean') candidate.noMoves=false;
+      return candidate;
+    }
+    function currentScore() {
+      if(!game) return 0;
+      return Math.max(0,Math.round((Number(game.pointsEarned)||0)-(Number(game.hintPenalty)||0)-(Number(game.undoPenalty)||0)));
+    }
+    function difficultyRules() { return DIFFICULTY_RULES[game?.difficulty] || DIFFICULTY_RULES.easy; }
+    function canRecycleStock() {
+      if(!game || game.stock.length!==0 || game.waste.length===0) return false;
+      const limit=difficultyRules().maxRedeals;
+      return limit===Infinity || (Number(game.redealsUsed)||0)<limit;
+    }
+    function renderDifficultyOptions() {
+      document.querySelectorAll('.difficulty-option').forEach(button=>{
+        const active=button.dataset.difficulty===preferredDifficulty;
+        button.classList.toggle('active',active);
+        button.setAttribute('aria-pressed',String(active));
+      });
+      const description=$('difficultyDescription');
+      if(description) description.textContent=DIFFICULTY_RULES[preferredDifficulty].description;
+    }
     function isValidSavedGame(candidate) {
       if(!candidate || typeof candidate!=='object' || !Array.isArray(candidate.stock) || !Array.isArray(candidate.waste) || !Array.isArray(candidate.tableau) || candidate.tableau.length!==7 || !candidate.foundations || !SUITS.every(s=>Array.isArray(candidate.foundations[s]))) return false;
       if(![1,3].includes(candidate.drawMode) || !Number.isFinite(candidate.moves) || candidate.moves<0 || !Number.isFinite(candidate.elapsed) || candidate.elapsed<0 || typeof candidate.won!=='boolean') return false;
+      if(candidate.difficulty!==undefined && !DIFFICULTY_RULES[candidate.difficulty]) return false;
+      if(candidate.pointsEarned!==undefined && !Number.isFinite(candidate.pointsEarned)) return false;
+      if(candidate.hintPenalty!==undefined && (!Number.isFinite(candidate.hintPenalty) || candidate.hintPenalty<0)) return false;
+      if(candidate.undoPenalty!==undefined && (!Number.isFinite(candidate.undoPenalty) || candidate.undoPenalty<0)) return false;
+      if(candidate.redealsUsed!==undefined && (!Number.isInteger(candidate.redealsUsed) || candidate.redealsUsed<0)) return false;
+      if(candidate.noMoves!==undefined && typeof candidate.noMoves!=='boolean') return false;
       const cards=[...candidate.stock,...candidate.waste,...candidate.tableau.flat(),...SUITS.flatMap(s=>candidate.foundations[s])];
       if(cards.length!==52) return false;
       const expected=new Set(SUITS.flatMap(s=>Array.from({length:13},(_,i)=>s+'-'+(i+1))));
@@ -418,8 +493,9 @@
       try {
         const saved=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');
         if(saved?.game && isValidSavedGame(saved.game)) {
-          game=saved.game;
-          history=Array.isArray(saved.history)?saved.history.filter(isValidSavedGame).slice(-80):[];
+          game=normalizeGameData(saved.game);
+          history=Array.isArray(saved.history)?saved.history.filter(isValidSavedGame).slice(-80).map(normalizeGameData):[];
+          if(!hasSavedDifficultyPreference) preferredDifficulty=game.difficulty;
           selected=null;
           activeStartedAt=null;
           resumeRequired=!game.won;
@@ -431,12 +507,13 @@
       return false;
     }
     function saveUiPrefs() {
-      try { localStorage.setItem(UI_SAVE_KEY,JSON.stringify({christmasCollapsed:$('christmasToggle').classList.contains('collapsed')})); } catch(e) { /* UI preference is optional */ }
+      try { localStorage.setItem(UI_SAVE_KEY,JSON.stringify({christmasCollapsed:$('christmasToggle').classList.contains('collapsed'),difficulty:preferredDifficulty})); } catch(e) { /* UI preference is optional */ }
     }
     function loadUiPrefs() {
       try {
         const prefs=JSON.parse(localStorage.getItem(UI_SAVE_KEY)||'null');
         const collapsed=!!prefs?.christmasCollapsed;
+        if(DIFFICULTY_RULES[prefs?.difficulty]) { preferredDifficulty=prefs.difficulty; hasSavedDifficultyPreference=true; }
         $('christmasToggle').classList.toggle('collapsed',collapsed);
         $('christmasToggle').setAttribute('aria-expanded',String(!collapsed));
       } catch(e) { /* keep the default expanded greeting */ }
@@ -447,28 +524,37 @@
       if(history.length>80) history.shift();
     }
     function undo() {
-      if(resumeRequired || document.hidden) return;
+      if(resumeRequired || document.hidden || !game || game.won) return;
       syncElapsed();
       if(!history.length) { showToast('Noch kein Zug zum Rückgängigmachen.'); return; }
       const elapsed=Math.max(0,Number(game.elapsed)||0);
-      game=history.pop();
+      const hintPenalty=Number(game.hintPenalty)||0;
+      const undoPenalty=Number(game.undoPenalty)||0;
+      const undoCost=DIFFICULTY_RULES[game.difficulty]?.undoPenalty ?? DIFFICULTY_RULES.easy.undoPenalty;
+      game=normalizeGameData(history.pop());
+      game.hintPenalty=hintPenalty;
+      game.undoPenalty=undoPenalty+undoCost;
+      game.noMoves=false;
       game.elapsed=Math.max(elapsed,Number(game.elapsed)||0);
       game.startedAt=Date.now();
       activeStartedAt=game.won || document.hidden ? null : Date.now();
-      selected=null; saveGame(); render(); showToast('Letzter Zug rückgängig gemacht.');
+      selected=null; closeModal('noMovesModal'); saveGame(); render();
+      showToast('Letzter Zug rückgängig · −'+undoCost+' Punkte.');
+      checkWin(); checkNoMoves();
     }
     function elapsedString(seconds) {
       const s=Math.max(0,Math.floor(seconds||0));
       return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
     }
     function updateStats() {
+      $('score').textContent=String(currentScore());
       $('moves').textContent=game?.moves ?? 0;
       $('time').textContent=elapsedString(game?.elapsed ?? 0);
       $('appVersion').textContent=VERSION;
       let best=null; try { best=localStorage.getItem(BEST_KEY); } catch(e) { /* storage may be unavailable */ }
       $('best').textContent=best===null?'—':elapsedString(Number(best));
     }
-    function saveMove() { game.moves++; selected=null; saveGame(); render(); checkWin(); }
+    function saveMove(points=0) { game.moves++; game.pointsEarned=(Number(game.pointsEarned)||0)+points; game.noMoves=false; selected=null; saveGame(); render(); checkWin(); checkNoMoves(); }
     function showToast(message) {
       const node=$('toast'); node.textContent=message; node.classList.add('show');
       clearTimeout(toastTimer); toastTimer=setTimeout(()=>node.classList.remove('show'),2100);
@@ -508,7 +594,7 @@
       if(details.column!==undefined) el.dataset.column=details.column;
       if(details.index!==undefined) el.dataset.index=details.index;
       if(details.suit!==undefined) el.dataset.suit=details.suit;
-      if(selected && selected.cardId===card.id) el.classList.add('selected');
+      if(selected && (selected.cardId===card.id || (selected.pile==='tableau' && selected.column===details.column && Number.isInteger(details.index) && details.index>=selected.index))) el.classList.add('selected');
       const suitIndex=SUITS.indexOf(card.suit);
       // Jede Kombination aus Kartenfarbe und Kartenwert erhält exakt ein eigenes Motiv (0–51).
       const artIndex=suitIndex*13 + (card.rank-1);
@@ -568,20 +654,25 @@
       });
       $('drawOne').classList.toggle('active',game.drawMode===1); $('drawOne').setAttribute('aria-pressed',String(game.drawMode===1));
       $('drawThree').classList.toggle('active',game.drawMode===3); $('drawThree').setAttribute('aria-pressed',String(game.drawMode===3));
+      renderDifficultyOptions();
       updateStats(); $('undo').disabled=history.length===0; $('undo').style.opacity=history.length===0?'.48':'1';
     }
     function drawFromStock() {
-      if(resumeRequired || document.hidden) return;
+      if(resumeRequired || document.hidden || game?.noMoves) return;
       if(game.stock.length) {
         pushHistory();
         const count=Math.min(game.drawMode,game.stock.length);
         for(let i=0;i<count;i++) { const c=game.stock.pop(); c.faceUp=true; game.waste.push(c); }
         saveMove();
-      } else if(game.waste.length) {
+      } else if(canRecycleStock()) {
         pushHistory();
         game.stock=game.waste.reverse().map(c=>({...c,faceUp:false})); game.waste=[];
-        game.moves++; selected=null; saveGame(); render();
-      } else showToast('Der Nachziehstapel ist leer.');
+        game.redealsUsed=(Number(game.redealsUsed)||0)+1;
+        saveMove(0);
+      } else {
+        showToast(game.waste.length?'Keine weiteren Durchgänge auf diesem Schwierigkeitsgrad.':'Der Nachziehstapel ist leer.');
+        checkNoMoves();
+      }
     }
     function sourceCards() {
       if(!selected) return [];
@@ -623,7 +714,10 @@
       if(selected.pile==='tableau' && selected.column===columnIndex) return false;
       const target=game.tableau[columnIndex];
       if(!canPlaceOnTableau(moving[0],target)) return false;
-      pushHistory(); const cards=removeSelectedCards(); game.tableau[columnIndex].push(...cards); saveMove(); return true;
+      const sourceCardsBefore=selected.pile==='tableau'?game.tableau[selected.column]:null;
+      const revealsHidden=!!(sourceCardsBefore && selected.index>0 && !sourceCardsBefore[selected.index-1].faceUp);
+      const points=selected.pile==='foundation'?-10:5+(revealsHidden?5:0);
+      pushHistory(); const cards=removeSelectedCards(); game.tableau[columnIndex].push(...cards); saveMove(points); return true;
     }
     function tryMoveToFoundation(suit) {
       if(!selected) return false;
@@ -632,17 +726,17 @@
       if(!card.faceUp || !pile || card.suit!==suit) return false;
       if(pile.length===0 ? card.rank!==1 : pile[pile.length-1].rank+1!==card.rank) return false;
       if(selected.pile==='foundation' && selected.suit===suit) return false;
-      pushHistory(); const [moved]=removeSelectedCards(); moved.faceUp=true; pile.push(moved); saveMove(); return true;
+      pushHistory(); const [moved]=removeSelectedCards(); moved.faceUp=true; pile.push(moved); saveMove(10); return true;
     }
     function selectCard(cardEl) {
-      if(resumeRequired || document.hidden) return;
+      if(resumeRequired || document.hidden || game?.noMoves) return;
       const pile=cardEl.dataset.pile;
       if(pile==='tableau') {
         const col=Number(cardEl.dataset.column), index=Number(cardEl.dataset.index);
         const card=game.tableau[col]?.[index];
         if(!card) return;
         if(!card.faceUp) {
-          if(index===game.tableau[col].length-1) { pushHistory(); card.faceUp=true; game.moves++; selected=null; saveGame(); render(); }
+          if(index===game.tableau[col].length-1) { pushHistory(); card.faceUp=true; saveMove(5); }
           return;
         }
         const id=card.id;
@@ -669,8 +763,7 @@
       return false;
     }
     function handleClick(event) {
-      if(resumeRequired || document.hidden) { event.preventDefault(); event.stopPropagation(); return; }
-      if(performance.now() < suppressClickUntil) { event.preventDefault(); event.stopPropagation(); return; }
+      if(resumeRequired || document.hidden || game?.noMoves) { event.preventDefault(); event.stopPropagation(); return; }
       const cardEl=event.target.closest('.playing-card');
       if(cardEl && cardEl.dataset.pile) { selectCard(cardEl); return; }
       const target=event.target.closest('[data-target]');
@@ -692,138 +785,7 @@
       }
     }
 
-    // Touch- und Maus-Drag-and-Drop: gezogene Karte(n) folgen dem Finger.
-    function sourceFromCardElement(cardEl) {
-      const pile=cardEl.dataset.pile;
-      if(pile==='tableau') return {pile:'tableau',column:Number(cardEl.dataset.column),index:Number(cardEl.dataset.index),cardId:cardEl.dataset.cardId};
-      if(pile==='waste') return {pile:'waste',cardId:cardEl.dataset.cardId};
-      if(pile==='foundation') return {pile:'foundation',suit:cardEl.dataset.suit,cardId:cardEl.dataset.cardId};
-      return null;
-    }
-    function cardsForDragSource(source) {
-      if(source.pile==='tableau') return game.tableau[source.column]?.slice(source.index) || [];
-      if(source.pile==='waste') return game.waste.length ? [game.waste[game.waste.length-1]] : [];
-      if(source.pile==='foundation') {
-        const pile=game.foundations[source.suit];
-        return pile?.length ? [pile[pile.length-1]] : [];
-      }
-      return [];
-    }
-    function revealNextCardUnderDrag(source, sourceElement) {
-      let nextCard=null;
-      if(source.pile==='waste' && game.drawMode===1 && game.waste.length>1) {
-        nextCard=game.waste[game.waste.length-2];
-      } else if(source.pile==='foundation') {
-        const pile=game.foundations[source.suit];
-        if(pile.length>1) nextCard=pile[pile.length-2];
-      }
-      if(!nextCard) return;
-      const details=source.pile==='foundation' ? {suit:source.suit} : {};
-      const reveal=createFaceCard(nextCard,source.pile,details);
-      reveal.classList.add('drag-source-reveal');
-      if(source.pile==='waste') {
-        reveal.classList.add('fan');
-        reveal.style.left=sourceElement.style.left || '0px';
-      }
-      reveal.style.zIndex='19';
-      reveal.style.pointerEvents='none';
-      sourceElement.parentElement.insertBefore(reveal,sourceElement);
-    }
-    function beginDragGhost(state, x, y) {
-      const source=state.element;
-      const cards=cardsForDragSource(state.source);
-      let sourceElements=[source];
-      if(state.source.pile==='tableau') {
-        sourceElements=cards.map(card=>Array.from(document.querySelectorAll('.playing-card')).find(el=>el.dataset.cardId===card.id)).filter(Boolean);
-      }
-      if(!sourceElements.length) return;
-      const firstRect=sourceElements[0].getBoundingClientRect();
-      const ghost=document.createElement('div');
-      ghost.className='drag-ghost-stack';
-      let bottom=firstRect.bottom;
-      sourceElements.forEach((element,index)=>{
-        const rect=element.getBoundingClientRect();
-        const clone=element.cloneNode(true);
-        clone.classList.remove('selected','hint-source','drag-source-hidden');
-        clone.style.position='absolute';
-        clone.style.left='0';
-        clone.style.top=`${rect.top-firstRect.top}px`;
-        clone.style.width=`${rect.width}px`;
-        clone.style.height=`${rect.height}px`;
-        clone.style.zIndex=String(index+1);
-        clone.style.transform='none';
-        clone.style.visibility='visible';
-        ghost.appendChild(clone);
-        element.classList.add('drag-source-hidden');
-        bottom=Math.max(bottom,rect.bottom);
-      });
-      ghost.style.width=`${firstRect.width}px`;
-      ghost.style.height=`${Math.max(firstRect.height,bottom-firstRect.top)}px`;
-      ghost.style.left=`${x-firstRect.width/2}px`;
-      ghost.style.top=`${y-firstRect.height/2}px`;
-      document.body.appendChild(ghost);
-      state.hiddenElements=sourceElements;
-      state.ghost=ghost;
-      state.started=true;
-      revealNextCardUnderDrag(state.source,source);
-    }
-    function clearDragVisuals() {
-      document.querySelectorAll('.drag-target').forEach(el=>el.classList.remove('drag-target'));
-      document.querySelectorAll('.drag-source-hidden').forEach(el=>el.classList.remove('drag-source-hidden'));
-      document.querySelectorAll('.drag-source-reveal').forEach(el=>el.remove());
-      if(dragState?.ghost) dragState.ghost.remove();
-    }
-    function updateDragTarget(x,y) {
-      document.querySelectorAll('.drag-target').forEach(el=>el.classList.remove('drag-target'));
-      const hit=document.elementFromPoint(x,y);
-      const target=hit?.closest('.column, .foundation-slot');
-      if(target) target.classList.add('drag-target');
-    }
-    document.addEventListener('dragstart', event=>{ if(event.target.closest?.('.playing-card')) event.preventDefault(); });
-    document.addEventListener('contextmenu', event=>{ if(event.target.closest?.('.playing-card')) event.preventDefault(); });
-    document.addEventListener('pointerdown', event=>{
-      if(resumeRequired || document.hidden) return;
-      if(event.button!==undefined && event.button!==0) return;
-      const cardEl=event.target.closest?.('.playing-card.face-up');
-      if(!cardEl || !cardEl.dataset.pile) return;
-      const source=sourceFromCardElement(cardEl); if(!source) return;
-      dragState={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,x:event.clientX,y:event.clientY,source,element:cardEl,started:false,ghost:null};
-      try { cardEl.setPointerCapture(event.pointerId); } catch(e) { /* pointer capture is optional on older browsers */ }
-    }, {passive:true});
-    document.addEventListener('pointermove', event=>{
-      if(!dragState || event.pointerId!==dragState.pointerId) return;
-      dragState.x=event.clientX; dragState.y=event.clientY;
-      const distance=Math.hypot(event.clientX-dragState.startX,event.clientY-dragState.startY);
-      if(!dragState.started && distance>7) beginDragGhost(dragState,event.clientX,event.clientY);
-      if(dragState.started) {
-        event.preventDefault();
-        const rect=dragState.ghost.getBoundingClientRect();
-        dragState.ghost.style.left=`${event.clientX-rect.width/2}px`;
-        dragState.ghost.style.top=`${event.clientY-rect.height/2}px`;
-        updateDragTarget(event.clientX,event.clientY);
-      }
-    }, {passive:false});
-    document.addEventListener('pointerup', event=>{
-      if(!dragState || event.pointerId!==dragState.pointerId) return;
-      const state=dragState;
-      if(!state.started) { dragState=null; return; } // Normaler Tap wird vom Click-Handler verarbeitet.
-      suppressClickUntil=performance.now()+550;
-      clearDragVisuals();
-      dragState=null;
-      selected=state.source;
-      const hit=document.elementFromPoint(event.clientX,event.clientY);
-      const tableauTarget=hit?.closest('.column');
-      const foundationTarget=hit?.closest('.foundation-slot');
-      let moved=false;
-      if(tableauTarget) moved=tryMoveToTableau(Number(tableauTarget.dataset.column));
-      else if(foundationTarget) moved=tryMoveToFoundation(foundationTarget.dataset.suit);
-      if(!moved) { selected=null; render(); showToast('Dort passt diese Karte nicht.'); }
-    }, {passive:true});
-    document.addEventListener('pointercancel', event=>{
-      if(!dragState || event.pointerId!==dragState.pointerId) return;
-      const started=dragState.started; clearDragVisuals(); dragState=null;
-      if(started) { suppressClickUntil=performance.now()+400; selected=null; render(); }
-    }, {passive:true});
+    // Karten werden ausschließlich per Antippen ausgewählt und verschoben.
 
     function findHint() {
       // 1) Look for tableau moves that expose a hidden card or open a useful empty column.
@@ -883,7 +845,8 @@
       }
 
       // 6) No immediate card move: draw the next card or recycle the waste pile.
-      if(game.stock.length || game.waste.length) return {draw:true,recycle:game.stock.length===0};
+      if(game.stock.length) return {draw:true,recycle:false};
+      if(canRecycleStock()) return {draw:true,recycle:true};
       return null;
     }
 
@@ -918,34 +881,51 @@
       hintVisualTimer=setTimeout(clearHintHighlights,3200);
     }
     function hint() {
-      if(resumeRequired || document.hidden) return;
+      if(resumeRequired || document.hidden || game?.noMoves) return;
       const h=findHint();
-      if(!h) { clearHintHighlights(); selected=null; showToast('Keine offensichtlichen Züge mehr. Prüfe, ob noch Karten im Nachziehstapel liegen.'); return; }
+      if(!h) { clearHintHighlights(); selected=null; checkNoMoves(); if(!game.noMoves) showToast('Keine offensichtlichen Züge gefunden.'); return; }
+      const penalty=difficultyRules().hintPenalty;
+      game.hintPenalty=(Number(game.hintPenalty)||0)+penalty;
+      saveGame(); updateStats();
       selected=null;
       render();
       showHintHighlights(h);
       if(h.flip) {
-        showToast('Tipp: Decke die markierte Karte auf.');
+        showToast('Tipp: Decke die markierte Karte auf · −'+penalty+' Punkte.');
         return;
       }
       if(h.draw) {
-        showToast(h.recycle ? 'Tipp: Tippe auf den Nachziehstapel, um die Ablage zurückzulegen.' : 'Tipp: Ziehe die nächste Karte vom markierten Stapel.');
+        showToast((h.recycle ? 'Tipp: Tippe auf den Nachziehstapel, um die Ablage zurückzulegen.' : 'Tipp: Tippe auf den Nachziehstapel, um die nächste Karte aufzudecken.')+' · −'+penalty+' Punkte.');
         return;
       }
       const card=h.src.card;
       if(h.dest==='foundation') {
         const suitText={hearts:'Herz',diamonds:'Karo',clubs:'Kreuz',spades:'Pik'}[h.suit];
-        showToast(`Tipp: ${cardHintLabel(card)} auf den ${suitText}-Zielstapel legen.`);
+        showToast(`Tipp: ${cardHintLabel(card)} auf den ${suitText}-Zielstapel legen · −${penalty} Punkte.`);
       } else {
         const targetPile=game.tableau[h.column];
         const targetCard=targetPile[targetPile.length-1];
         const destination=targetCard ? `${cardHintLabel(targetCard)} in Spalte ${h.column+1}` : `die leere Spalte ${h.column+1}`;
-        showToast(`Tipp: ${cardHintLabel(card)} auf ${destination} legen.`);
+        showToast(`Tipp: ${cardHintLabel(card)} auf ${destination} legen · −${penalty} Punkte.`);
+      }
+    }
+    function checkNoMoves() {
+      if(!game || game.won || resumeRequired || document.hidden) return;
+      const hasMove=!!findHint();
+      if(!hasMove) {
+        if(!game.noMoves) { game.noMoves=true; saveGame(); }
+        $('stuckUndo').classList.toggle('hidden',history.length===0);
+        openModal('noMovesModal');
+      } else if(game.noMoves) {
+        game.noMoves=false;
+        closeModal('noMovesModal');
+        saveGame();
       }
     }
     function checkWin() {
       const total=SUITS.reduce((n,s)=>n+game.foundations[s].length,0);
       if(total===52 && !game.won) {
+        game.noMoves=false; closeModal('noMovesModal');
         syncElapsed();
         game.won=true;
         resumeRequired=false;
@@ -970,7 +950,6 @@
       activeStartedAt=null;
       resumeRequired=true;
       selected=null;
-      if(dragState) { clearDragVisuals(); dragState=null; }
       saveGame();
       saveUiPrefs();
     }
@@ -995,8 +974,10 @@
       closeModal('resumeModal');
       activeStartedAt=document.hidden ? null : Date.now();
       game.startedAt=activeStartedAt ?? Date.now();
+      game.noMoves=false;
       saveGame();
       updateStats();
+      checkNoMoves();
     }
     function setDrawMode(mode) { if(resumeRequired || document.hidden) return; game.drawMode=mode; selected=null; saveGame(); render(); }
 
@@ -1004,10 +985,17 @@
     $('topPiles').addEventListener('click',handleClick);
     $('tableau').addEventListener('click',handleClick);
     $('newGame').addEventListener('click',()=>openModal('confirmModal'));
-    $('confirmNew').addEventListener('click',()=>{ closeModal('confirmModal'); makeNewGame(game?.drawMode||1); showToast('Neues Spiel wurde ausgeteilt.'); });
+    $('confirmNew').addEventListener('click',()=>{ closeModal('confirmModal'); makeNewGame(); showToast('Neues Spiel wurde ausgeteilt.'); });
     $('cancelNew').addEventListener('click',()=>closeModal('confirmModal'));
     $('drawOne').addEventListener('click',()=>setDrawMode(1));
     $('drawThree').addEventListener('click',()=>setDrawMode(3));
+     document.querySelectorAll('.difficulty-option').forEach(button=>button.addEventListener('click',()=>{
+       const next=button.dataset.difficulty;
+       if(!DIFFICULTY_RULES[next]) return;
+       preferredDifficulty=next;
+       saveUiPrefs(); renderDifficultyOptions();
+       showToast('Schwierigkeit „'+DIFFICULTY_RULES[next].label+'“ gilt ab dem nächsten Spiel.');
+     }));
     $('undo').addEventListener('click',undo);
     $('closeRules').addEventListener('click',()=>closeModal('rulesModal'));
     $('openSettings').addEventListener('click',()=>{
@@ -1055,11 +1043,13 @@
         else if(activeStartedAt===null) activeStartedAt=Date.now();
       }
     });
-    $('winNew').addEventListener('click',()=>{ closeModal('winModal'); makeNewGame(game?.drawMode||1); });
+    $('winNew').addEventListener('click',()=>{ closeModal('winModal'); makeNewGame(); });
+     $('stuckUndo').addEventListener('click',undo);
+     $('stuckNewGame').addEventListener('click',()=>{ closeModal('noMovesModal'); makeNewGame(); showToast('Neues Spiel wurde ausgeteilt.'); });
     $('resumeContinue').addEventListener('click',continueSavedGame);
     ['settingsModal','rulesModal','confirmModal','winModal'].forEach(id=>$(id).addEventListener('click',e=>{ if(e.target.id===id) closeModal(id); }));
 
-    if(!loadGame()) makeNewGame(1); else {
+    if(!loadGame()) makeNewGame(); else {
       render();
       if(game.won) $('winModal').classList.add('show');
       else {
@@ -1067,7 +1057,8 @@
         if(!game.won) showResumeModal();
       }
     }
-    if(timerId) clearInterval(timerId);
+    renderDifficultyOptions();
+     if(timerId) clearInterval(timerId);
     timerId=setInterval(()=>{
       if(game && !game.won && !document.hidden) { syncElapsed(); updateStats(); saveGame(); }
     },1000);
