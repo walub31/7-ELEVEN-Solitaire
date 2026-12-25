@@ -1,6 +1,9 @@
 7-Eleven Solitaire
-Version 2.9.0
+Version 2.9.1
 © 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED
+
+Änderungen in Version 2.9.1:
+- iPhone-Touch-Eingaben werden direkt beim Loslassen des Fingers verarbeitet; der nachfolgende iOS-Klick wird unterdrückt, damit ein Antippen genau einen Zug auslöst.
 
 Änderungen in Version 2.9.0:
 - Drei Schwierigkeitsgrade Leicht, Mittel und Schwer mit unterschiedlichen Karten-Ziehmodi, erlaubten Durchgängen und Punktabzügen.
@@ -36,6 +39,7 @@ Version 2.9.0
 - Keine Änderungen an Optik, Layout, Farben oder Kartenmotiven.
 
 Versionshistorie:
+2.9.1 Touch-Eingabe auf iPhone/PWA direkter verarbeitet und doppelte Klickauslösung verhindert.
 2.9.0 Schwierigkeitsgrade, Punktewertung, Tipp-/Rückgängig-Abzüge, Tap-only-Bedienung, saubere Kartenfolgen und Keine-Züge-mehr-Meldung.
 2.8.3 Fehlerhafte Doppelanzeige beim Ziehen behoben; nächste Ablage-/Zielstapelkarte wird während des Ziehens sichtbar, Tableau-Kartenfolgen werden gemeinsam dargestellt.
 2.8.2 Pausenfenster bei Rückkehr; Spielzeit startet erst nach „Fortfahren“.
