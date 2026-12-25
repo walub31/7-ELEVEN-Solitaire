@@ -1,6 +1,14 @@
 7-Eleven Solitaire
-Version 2.8.3
+Version 2.9.0
 © 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED
+
+Änderungen in Version 2.9.0:
+- Drei Schwierigkeitsgrade Leicht, Mittel und Schwer mit unterschiedlichen Karten-Ziehmodi, erlaubten Durchgängen und Punktabzügen.
+- Punktesystem: Tableau-Züge, Aufdecken verdeckter Karten und Zielstapelzüge geben Punkte; Tipps und Rückgängig kosten je nach Schwierigkeit Punkte.
+- Rückgängig stellt die vorherigen erspielten Punkte wieder her, behält aber Tipp-Abzüge bei und berechnet zusätzlich den Rückgängig-Abzug.
+- Karten werden nur noch durch Antippen einer Karte/Kartenfolge und Antippen des Zielfelds bewegt; Drag-and-Drop wurde entfernt.
+- Kartenfolgen erhalten eine einheitliche Auswahlmarkierung ohne vertikalen Versatz.
+- Automatische Erkennung, wenn keine legalen Spielzüge und keine Nachzieh-Durchgänge mehr verfügbar sind; Neustart oder Rückgängig direkt aus dem Hinweisfenster.
 
 Änderungen in Version 2.8.3:
 - Während des Ziehens wird die gezogene Karte am Ursprungsplatz ausgeblendet, damit sie nicht doppelt erscheint.
@@ -28,6 +36,7 @@ Version 2.8.3
 - Keine Änderungen an Optik, Layout, Farben oder Kartenmotiven.
 
 Versionshistorie:
+2.9.0 Schwierigkeitsgrade, Punktewertung, Tipp-/Rückgängig-Abzüge, Tap-only-Bedienung, saubere Kartenfolgen und Keine-Züge-mehr-Meldung.
 2.8.3 Fehlerhafte Doppelanzeige beim Ziehen behoben; nächste Ablage-/Zielstapelkarte wird während des Ziehens sichtbar, Tableau-Kartenfolgen werden gemeinsam dargestellt.
 2.8.2 Pausenfenster bei Rückkehr; Spielzeit startet erst nach „Fortfahren“.
 2.8.1 Logo-Anzeige auf iOS korrigiert; direkte PNG-Einbindung, keine Änderungen an Spielmechanik oder Layout.
