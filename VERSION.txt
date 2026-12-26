@@ -1,6 +1,10 @@
 7-Eleven Solitaire
-Version 2.9.1
+Version 2.9.2
 © 2026 7-ELEVEN SOLITAIRE · ALL RIGHTS RESERVED
+
+Änderungen in Version 2.9.2:
+- Die Kartenbedienung auf iPhone/iOS verwendet jetzt touchend mit Koordinaten-Hit-Test (elementFromPoint), statt Pointerup auf den Board-Containern; der nachfolgende synthetische Klick wird gezielt unterdrückt.
+- Karten- und Zielfeld-Erkennung in eine gemeinsame Funktion ausgelagert, damit Touch- und Maus-/Desktop-Klicks dieselbe Zuglogik verwenden.
 
 Änderungen in Version 2.9.1:
 - iPhone-Touch-Eingaben werden direkt beim Loslassen des Fingers verarbeitet; der nachfolgende iOS-Klick wird unterdrückt, damit ein Antippen genau einen Zug auslöst.
@@ -39,6 +43,7 @@ Version 2.9.1
 - Keine Änderungen an Optik, Layout, Farben oder Kartenmotiven.
 
 Versionshistorie:
+2.9.2 iPhone-Touchbedienung auf touchend/Koordinaten-Hit-Test umgestellt; doppelten Folge-Klick unterdrückt.
 2.9.1 Touch-Eingabe auf iPhone/PWA direkter verarbeitet und doppelte Klickauslösung verhindert.
 2.9.0 Schwierigkeitsgrade, Punktewertung, Tipp-/Rückgängig-Abzüge, Tap-only-Bedienung, saubere Kartenfolgen und Keine-Züge-mehr-Meldung.
 2.8.3 Fehlerhafte Doppelanzeige beim Ziehen behoben; nächste Ablage-/Zielstapelkarte wird während des Ziehens sichtbar, Tableau-Kartenfolgen werden gemeinsam dargestellt.
